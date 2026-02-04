@@ -1,0 +1,148 @@
+/* LEMMA NET - Dark Theme */
+
+:root {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #252526;
+    --bg-elevated: #2d2d30;
+    --text-primary: #d4d4d4;
+    --text-secondary: #858585;
+    --accent-blue: #007acc;
+    --accent-green: #4ec9b0;
+    --accent-red: #f48771;
+    --border-color: #3e3e42;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+#app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Status Bar */
+#status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    height: 40px;
+    flex-shrink: 0;
+}
+
+#note-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#save-status {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+#save-status.saving {
+    color: var(--accent-blue);
+    background-color: rgba(0, 122, 204, 0.1);
+}
+
+#save-status.saved {
+    color: var(--accent-green);
+    background-color: rgba(78, 201, 176, 0.1);
+}
+
+#save-status.error {
+    color: var(--accent-red);
+    background-color: rgba(244, 135, 113, 0.1);
+}
+
+#save-status.ready {
+    color: var(--text-secondary);
+    background-color: transparent;
+}
+
+/* Editor Container */
+#editor-container {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* CodeMirror Customization */
+.cm-editor {
+    height: 100%;
+    font-size: 15px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.cm-scroller {
+    overflow: auto;
+    font-family: inherit;
+}
+
+.cm-content {
+    padding: 16px;
+    font-family: inherit;
+}
+
+.cm-line {
+    padding: 0 4px;
+    line-height: 1.6;
+}
+
+/* Vim Mode Cursor */
+.cm-fat-cursor {
+    background-color: var(--accent-green);
+    opacity: 0.6;
+}
+
+.cm-cursor {
+    border-left-color: var(--accent-blue);
+}
+
+/* Selection */
+.cm-selectionBackground {
+    background-color: rgba(0, 122, 204, 0.3) !important;
+}
+
+/* Gutters */
+.cm-gutters {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.cm-activeLineGutter {
+    background-color: var(--bg-elevated);
+}
+
+/* Active Line */
+.cm-activeLine {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Search Match */
+.cm-searchMatch {
+    background-color: rgba(255, 165, 0, 0.3);
+}
+
+.cm-searchMatch-selected {
+    background-color: rgba(255, 165, 0, 0.5);
+}

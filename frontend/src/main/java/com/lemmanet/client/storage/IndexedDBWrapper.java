@@ -20,21 +20,15 @@ public class IndexedDBWrapper {
     /**
      * Initialize the database with schema
      *
-     * @param onSuccess Callback when database is ready
-     * @param onError Callback on error
+     * @return Promise that resolves to the database when ready
      */
-    public void initialize(Runnable onSuccess, ErrorCallback onError) {
+    public JSPromise<IDBDatabase> initialize() {
         JSPromise<IDBDatabase> promise = IDB.openDB(DB_NAME, DB_VERSION, this::upgradeDatabase);
 
-        promise.then(db -> {
+        return promise.then(db -> {
             this.database = db;
             Utils.log("IndexedDB initialized: " + DB_NAME + " v" + DB_VERSION);
-            onSuccess.run();
-            return null;
-        }).catchError(error -> {
-            Utils.log("IndexedDB initialization failed: " + error);
-            onError.onError("Failed to initialize database");
-            return null;
+            return db;
         });
     }
 
@@ -90,12 +84,5 @@ public class IndexedDBWrapper {
         }
 
         Utils.log("Database schema upgrade complete");
-    }
-
-    /**
-     * Error callback interface
-     */
-    public interface ErrorCallback {
-        void onError(String message);
     }
 }

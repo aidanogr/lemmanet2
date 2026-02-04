@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LEMMA NET Debug</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+        }
+        .status { margin: 10px 0; }
+        .ok { color: #4ec9b0; }
+        .error { color: #f48771; }
+        .waiting { color: #007acc; }
+    </style>
+</head>
+<body>
+    <h1>LEMMA NET - Debug Page</h1>
+
+    <div class="status" id="status1">⏳ Checking idb library...</div>
+    <div class="status" id="status2">⏳ Checking CodeMirror modules...</div>
+    <div class="status" id="status3">⏳ Checking TeaVM JavaScript...</div>
+    <div class="status" id="status4">⏳ Checking classes.js load...</div>
+
+    <hr>
+    <h2>Console Output:</h2>
+    <div id="console" style="background: #252526; padding: 10px; border-radius: 4px;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/idb@8.0.0/build/umd.js"></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "codemirror": "https://esm.sh/codemirror@6.0.1",
+            "@codemirror/state": "https://esm.sh/@codemirror/state@6.4.0",
+            "@replit/codemirror-vim": "https://esm.sh/@replit/codemirror-vim@6.2.1",
+            "@codemirror/lang-markdown": "https://esm.sh/@codemirror/lang-markdown@6.2.4"
+        }
+    }
+    </script>
+
+    <script type="module">
+        const consoleDiv = document.getElementById('console');
+        const originalLog = console.log;
+        const originalError = console.error;
+
+        function logToPage(msg, type = 'log') {
+            const color = type === 'error' ? '#f48771' : '#d4d4d4';
+            consoleDiv.innerHTML += `<div style="color: ${color}">${msg}</div>`;
+        }
+
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            logToPage(args.join(' '));
+        };
+
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            logToPage(args.join(' '), 'error');
+        };
+
+        // Check 1: idb library
+        setTimeout(() => {
+            const status1 = document.getElementById('status1');
+            if (typeof window.idb !== 'undefined') {
+                status1.innerHTML = '✅ idb library loaded';
+                status1.className = 'status ok';
+                console.log('idb library: OK');
+            } else {
+                status1.innerHTML = '❌ idb library NOT loaded';
+                status1.className = 'status error';
+                console.error('idb library: FAILED');
+            }
+        }, 500);
+
+        // Check 2: CodeMirror
+        import { EditorView, basicSetup } from "https://esm.sh/codemirror@6.0.1";
+        import { EditorState } from "https://esm.sh/@codemirror/state@6.4.0";
+        import { vim } from "https://esm.sh/@replit/codemirror-vim@6.2.1";
+        import { markdown } from "https://esm.sh/@codemirror/lang-markdown@6.2.4";
+
+        window.CM = {
+            EditorView,
+            EditorState,
+            basicSetup,
+            vim,
+            markdown
+        };
+
+        const status2 = document.getElementById('status2');
+        status2.innerHTML = '✅ CodeMirror modules loaded';
+        status2.className = 'status ok';
+        console.log('CodeMirror: OK');
+        console.log('- EditorView:', typeof EditorView);
+        console.log('- basicSetup:', typeof basicSetup);
+        console.log('- vim:', typeof vim);
+        console.log('- markdown:', typeof markdown);
+
+        window.dispatchEvent(new Event('codemirror-ready'));
+    </script>
+
+    <script>
+        // Check 3: TeaVM
+        setTimeout(() => {
+            const status3 = document.getElementById('status3');
+            // TeaVM should define main method
+            if (typeof main !== 'undefined') {
+                status3.innerHTML = '✅ TeaVM runtime available';
+                status3.className = 'status ok';
+                console.log('TeaVM: OK');
+            } else {
+                status3.innerHTML = '⚠️  TeaVM runtime not detected (this is normal before classes.js loads)';
+                status3.className = 'status waiting';
+                console.log('TeaVM: Waiting for classes.js...');
+            }
+        }, 1000);
+
+        // Check 4: classes.js
+        const script = document.createElement('script');
+        script.src = 'js/classes.js';
+        script.onload = () => {
+            const status4 = document.getElementById('status4');
+            status4.innerHTML = '✅ classes.js loaded successfully';
+            status4.className = 'status ok';
+            console.log('classes.js: LOADED');
+
+            setTimeout(() => {
+                console.log('Application should be starting now...');
+                console.log('Calling main()...');
+
+                if (typeof main !== 'undefined') {
+                    main([]);
+                    console.log('main() called successfully');
+                } else {
+                    console.error('main function not found!');
+                }
+            }, 500);
+        };
+        script.onerror = () => {
+            const status4 = document.getElementById('status4');
+            status4.innerHTML = '❌ classes.js FAILED to load';
+            status4.className = 'status error';
+            console.error('classes.js: FAILED');
+        };
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>

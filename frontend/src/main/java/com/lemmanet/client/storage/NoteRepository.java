@@ -19,9 +19,11 @@ import java.util.function.Consumer;
 public class NoteRepository {
     private static final String STORE_NAME = "notes";
     private final IDBDatabase database;
+    private final SettingsRepository settingsRepository;
 
-    public NoteRepository(IDBDatabase database) {
+    public NoteRepository(IDBDatabase database, SettingsRepository settingsRepository) {
         this.database = database;
+        this.settingsRepository = settingsRepository;
     }
 
     /**
@@ -34,7 +36,22 @@ public class NoteRepository {
         JSPromise<JSObject> promise = database.put(STORE_NAME, jso);
         promise.then(result -> {
             Utils.log("Note saved: " + note.getId());
-            onSuccess.run();
+
+            // Update MRU note ID in settings
+            settingsRepository.set(
+                SettingsRepository.MRU_NOTE_ID,
+                note.getId(),
+                () -> {
+                    // MRU updated successfully
+                    onSuccess.run();
+                },
+                error -> {
+                    // MRU update failed, but note was saved
+                    Utils.log("Warning: Failed to update MRU note ID: " + error);
+                    onSuccess.run();
+                }
+            );
+
             return null;
         }).catchError(error -> {
             String errorMsg = "Failed to save note: " + error;

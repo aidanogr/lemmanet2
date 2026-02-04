@@ -4,12 +4,14 @@ import com.lemmanet.client.editor.EditorManager;
 import com.lemmanet.client.model.Note;
 import com.lemmanet.client.storage.IndexedDBWrapper;
 import com.lemmanet.client.storage.NoteRepository;
+import com.lemmanet.client.storage.SettingsRepository;
 import com.lemmanet.client.ui.AutoSaveManager;
 import com.lemmanet.client.ui.StatusBar;
+import com.lemmanet.client.interop.indexeddb.IDBDatabase;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.browser.Window;
+import org.teavm.jso.core.JSPromise;
 
-import java.util.List;
 
 /**
  * LEMMA NET - Main Application Entry Point
@@ -25,10 +27,15 @@ public class LemmaNetApp {
 	
     private static StatusBar statusBar;
     private static IndexedDBWrapper indexedDBWrapper;
+    public static SettingsRepository settingsRepository;
     private static NoteRepository noteRepository;
     private static EditorManager editorManager;
     private static AutoSaveManager autoSaveManager;
-    
+
+    /**
+     * Implications: None right now. If indexedDB doesnt load successfully it should gracefully crash.
+     * TODO I don't know that it's worth having an alternative, maybe just manual saving to cloud?
+     */
     private static boolean indexedDBLoadedSuccessfully = false;
 
     /**
@@ -40,17 +47,19 @@ public class LemmaNetApp {
         // Wait for DOM to be ready
 		Window.current().getDocument().addEventListener("DOMContentLoaded", evt -> {
 			initializeStatusBar();
-			initializeDB();
-			if (!indexedDBLoadedSuccessfully) {
-				/*TODO handle failure here? Maybe just keep status variable around and handle elsewhere, localStorage fallback?*/
-				//Im thinking this app should require indexedDB, maybe just display error to user and block attempt to use app
-				return;
-
-			} 
-			noteRepository = new NoteRepository(indexedDBWrapper.getDatabase());
-			autoSaveManager = new AutoSaveManager(editorManager, noteRepository, statusBar);
+			initializeDB().then(db -> {
+				indexedDBLoadedSuccessfully = true;
+				settingsRepository = new SettingsRepository(db);
+				noteRepository = new NoteRepository(db, settingsRepository);
+				initializeEditor();
+				loadInitialNote();
+				return null;
+			}).catchError(error -> {
+				Utils.crashGracefully("Failed to initialize database. Please ensure your browser supports IndexedDB and try refreshing the page.");
+				return null;
+			});
 		});
-    }
+	} 
 
     //INITIALIZATION CHAIN, EXECUTES TOP DOWN
 
@@ -59,62 +68,84 @@ public class LemmaNetApp {
      */
     private static void initializeStatusBar() {
     	Utils.log("DOM loaded");
-    	
         statusBar = new StatusBar();
         statusBar.initialize();
         statusBar.setReady();
     }
     
     /**
-     * Initializes indexedDB, sets indexedDBLoadedSuccessfully to true if successful,
-     * and updates status bar if failure
+     * Initializes indexedDB and returns a promise that resolves to the database.
+     * The promise will reject with an error message if initialization fails.
      */
-    private static void initializeDB() {
-
+    private static JSPromise<IDBDatabase> initializeDB() {
         indexedDBWrapper = new IndexedDBWrapper();
-        indexedDBWrapper.initialize(
-            () -> {
-                // Database ready
-            	indexedDBLoadedSuccessfully = true;
+        return indexedDBWrapper.initialize();
+    }
+
+    
+    /**
+     * Sets up editor and any special saving mechanism using .setOnContentChange()
+     */
+    private static void initializeEditor() {
+        editorManager = new EditorManager("editor-container"); 
+        autoSaveManager = new AutoSaveManager(editorManager, noteRepository, statusBar);
+        //TODO weigh performance of debouncing like this. Updating timeout every change might
+        //be wasteful
+        editorManager.setOnContentChange(() -> {
+			autoSaveManager.scheduleAutosave();
+        });
+    }
+
+    private static void loadInitialNote() {
+        // Try to load the MRU (Most Recently Used) note from settings
+        settingsRepository.get(
+            SettingsRepository.MRU_NOTE_ID,
+            mruNoteId -> {
+                if (mruNoteId != null) {
+                    // Load the MRU note
+                    noteRepository.get(
+                        mruNoteId,
+                        note -> {
+                            editorManager.loadNote(note);
+                        },
+                        error -> {
+                            // MRU note not found, this might be an issue.  
+                        	//TODO test this state
+                            Utils.log("MRU note not found or deleted WARN: " + error);
+                            loadAnyNote();
+                        }
+                    );
+                } else {
+					Utils.log("No MRU note setting OK");
+                    loadAnyNote();
+                }
             },
             error -> {
-                Utils.log("Fatal error initializing indexedDB: " + error);
-                statusBar.setError("Database initialization failed"); //TODO add production message
+            	//this could just mean first time using app. Probably ok
+                Utils.log("Failed to read MRU setting WARN:  " + error);
+                loadAnyNote();
             }
         );
     }
 
-    private static void initializeEditor() {
-
-        editorManager = new EditorManager();
-        editorManager.initialize("editor-container", () -> {
-            if (autoSaveManager != null) {
-                autoSaveManager.scheduleAutosave();
-            }
-        });
-
-    }
-
-    private static void loadInitialNote() {
+    /**
+     * Load any note (fallback when MRU is not available)
+     */
+    private static void loadAnyNote() {
         noteRepository.getAll(
             notes -> {
                 if (notes.isEmpty()) {
                     createWelcomeNote();
                 } else {
-                	//TODO make this an indexedDB field
-                    Note mostRecent = notes.get(0);
-                    for (Note note : notes) {
-                        if (note.getUpdated() > mostRecent.getUpdated()) {
-                            mostRecent = note;
-                        }
-                    }
-                    editorManager.loadNote(mostRecent);
-                    Utils.log("Loaded most recent note: " + mostRecent.getId());
+                    // Find the most recently updated note
+                    Note any = notes.get(0);
+                    editorManager.loadNote(any);
+                    Utils.log("Loaded random note: " + any.getId());
                 }
             },
             error -> {
                 Utils.log("Failed to load notes: " + error);
-                createWelcomeNote();
+                Utils.crashGracefully("Failed to load notes from database. Your browser's storage may be corrupted.");
             }
         );
     }
@@ -150,16 +181,10 @@ public class LemmaNetApp {
             },
             error -> {
                 Utils.log("Failed to create welcome note: " + error);
-                statusBar.setError("Failed to create note");
+                Utils.crashGracefully("Failed to create initial note. Your browser's storage may be full or corrupted.");
             }
         );
     }
-
-    /**
-     * Check if document is ready
-     */
-    @JSBody(script = "return document.readyState === 'complete' || document.readyState === 'interactive';")
-    private static native boolean isDocumentReady();
 
 
 }
