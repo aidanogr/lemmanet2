@@ -1,6 +1,6 @@
 package com.lemmanet.client.ui;
 
-import com.lemmanet.client.Utils;
+import com.lemmanet.client.Logger;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.browser.Window;
 import org.teavm.jso.dom.html.HTMLDocument;
@@ -11,16 +11,32 @@ import org.teavm.jso.dom.html.HTMLElement;
  */
 public class StatusBar {
     private HTMLElement statusElement;
+    private HTMLElement titleElement;
 
     /**
      * Initialize the status bar
      */
     public void initialize() {
+        Logger.enter("StatusBar", "initialize");
         HTMLDocument document = Window.current().getDocument();
         this.statusElement = document.getElementById("save-status");
+        this.titleElement = document.getElementById("note-title");
 
         if (this.statusElement == null) {
-            Utils.log("Warning: Status bar element not found");
+            Logger.warn("StatusBar", "initialize", "Status bar element not found");
+        }
+        if (this.titleElement == null) {
+            Logger.warn("StatusBar", "initialize", "Title element not found");
+        }
+        Logger.exit("StatusBar", "initialize");
+    }
+
+    /**
+     * Set the title in the status bar
+     */
+    public void setTitle(String title) {
+        if (titleElement != null) {
+            setElementText(titleElement, title);
         }
     }
 

@@ -1,6 +1,6 @@
 package com.lemmanet.client.ui;
 
-import com.lemmanet.client.Utils;
+import com.lemmanet.client.Logger;
 import com.lemmanet.client.editor.EditorManager;
 import com.lemmanet.client.model.Note;
 import com.lemmanet.client.storage.NoteRepository;
@@ -47,13 +47,16 @@ public class AutoSaveManager {
      * Perform the actual save operation
      */
     private void performSave() {
+        Logger.enter("AutoSaveManager", "performSave");
         if (!isDirty) {
+            Logger.exit("AutoSaveManager", "performSave");
             return;
         }
 
         Note currentNote = editorManager.getCurrentNote();
         if (currentNote == null) {
-            Utils.log("Warning: No current note to save");
+            Logger.warn("AutoSaveManager", "performSave", "No current note to save");
+            Logger.exit("AutoSaveManager", "performSave");
             return;
         }
 
@@ -71,6 +74,7 @@ public class AutoSaveManager {
                 // Success
                 isDirty = false;
                 statusBar.setSaved();
+                Logger.info("AutoSaveManager", "performSave", "Note saved successfully");
 
                 // Reset to "Ready" after 2 seconds
                 setTimeout(() -> {
@@ -78,11 +82,12 @@ public class AutoSaveManager {
                         statusBar.setReady();
                     }
                 }, 2000);
+                Logger.exit("AutoSaveManager", "performSave");
             },
             error -> {
                 // Error
                 statusBar.setError("Save failed");
-                Utils.log("Save error: " + error);
+                Logger.error("AutoSaveManager", "performSave", "Save error: " + error);
             }
         );
     }

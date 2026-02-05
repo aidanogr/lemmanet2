@@ -1,6 +1,6 @@
 package com.lemmanet.client.storage;
 
-import com.lemmanet.client.Utils;
+import com.lemmanet.client.Logger;
 import com.lemmanet.client.interop.indexeddb.IDB;
 import com.lemmanet.client.interop.indexeddb.IDBDatabase;
 import com.lemmanet.client.interop.indexeddb.IDBObjectStore;
@@ -23,11 +23,13 @@ public class IndexedDBWrapper {
      * @return Promise that resolves to the database when ready
      */
     public JSPromise<IDBDatabase> initialize() {
+        Logger.enter("IndexedDBWrapper", "initialize");
         JSPromise<IDBDatabase> promise = IDB.openDB(DB_NAME, DB_VERSION, this::upgradeDatabase);
 
         return promise.then(db -> {
             this.database = db;
-            Utils.log("IndexedDB initialized: " + DB_NAME + " v" + DB_VERSION);
+            Logger.info("IndexedDBWrapper", "initialize", "IndexedDB initialized: " + DB_NAME + " v" + DB_VERSION);
+            Logger.exit("IndexedDBWrapper", "initialize");
             return db;
         });
     }
@@ -43,46 +45,48 @@ public class IndexedDBWrapper {
      * Upgrade callback - creates schema
      */
     private void upgradeDatabase(IDBUpgradeDB db) {
-        Utils.log("Upgrading database schema...");
+        Logger.enter("IndexedDBWrapper", "upgradeDatabase");
+        Logger.info("IndexedDBWrapper", "upgradeDatabase", "Upgrading database schema...");
 
         // Create notes object store
         if (!db.objectStoreExists("notes")) {
             IDBObjectStore notesStore = db.createObjectStore("notes", "id");
             notesStore.createIndex("parent_id", "parentId");
             notesStore.createIndex("updated", "updated");
-            Utils.log("Created 'notes' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'notes' object store");
         }
 
         // Create attachments object store
         if (!db.objectStoreExists("attachments")) {
             db.createObjectStore("attachments", "id");
-            Utils.log("Created 'attachments' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'attachments' object store");
         }
 
         // Create todos object store
         if (!db.objectStoreExists("todos")) {
             db.createObjectStore("todos", "id");
-            Utils.log("Created 'todos' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'todos' object store");
         }
 
         // Create undoTrees object store
         if (!db.objectStoreExists("undoTrees")) {
             db.createObjectStore("undoTrees", "noteId");
-            Utils.log("Created 'undoTrees' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'undoTrees' object store");
         }
 
         // Create settings object store
         if (!db.objectStoreExists("settings")) {
             db.createObjectStore("settings", "key");
-            Utils.log("Created 'settings' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'settings' object store");
         }
 
         // Create syncMeta object store
         if (!db.objectStoreExists("syncMeta")) {
             db.createObjectStore("syncMeta", "key");
-            Utils.log("Created 'syncMeta' object store");
+            Logger.info("IndexedDBWrapper", "upgradeDatabase", "Created 'syncMeta' object store");
         }
 
-        Utils.log("Database schema upgrade complete");
+        Logger.info("IndexedDBWrapper", "upgradeDatabase", "Database schema upgrade complete");
+        Logger.exit("IndexedDBWrapper", "upgradeDatabase");
     }
 }

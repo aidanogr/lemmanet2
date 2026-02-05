@@ -78,6 +78,135 @@ body {
     background-color: transparent;
 }
 
+/* Main Content Area */
+#main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Tree Sidebar */
+#tree-sidebar {
+    width: 250px;
+    min-width: 200px;
+    max-width: 400px;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#tree-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#tree-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 0;
+    outline: none;
+}
+
+#tree-container:focus {
+    outline: none;
+}
+
+/* Tree Node Styling */
+.tree-node {
+    padding: 6px 16px 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+}
+
+.tree-node:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tree-node.active {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.tree-node.has-children::before {
+    content: '▸';
+    display: inline-block;
+    width: 16px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tree-node.has-children.expanded::before {
+    transform: rotate(90deg);
+}
+
+.tree-node.no-children::before {
+    content: '•';
+    display: inline-block;
+    width: 16px;
+    flex-shrink: 0;
+    opacity: 0.5;
+}
+
+.tree-node-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tree Indentation */
+.tree-node[data-level="0"] {
+    padding-left: 16px;
+}
+
+.tree-node[data-level="1"] {
+    padding-left: 32px;
+}
+
+.tree-node[data-level="2"] {
+    padding-left: 48px;
+}
+
+.tree-node[data-level="3"] {
+    padding-left: 64px;
+}
+
+.tree-node[data-level="4"] {
+    padding-left: 80px;
+}
+
+/* Scrollbar Styling for Tree */
+#tree-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+#tree-container::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+#tree-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+#tree-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
 /* Editor Container */
 #editor-container {
     flex: 1;
@@ -145,4 +274,47 @@ body {
 
 .cm-searchMatch-selected {
     background-color: rgba(255, 165, 0, 0.5);
+}
+
+/* Context Menu */
+.context-menu {
+    position: fixed;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    min-width: 180px;
+    z-index: 10000;
+    padding: 4px 0;
+    font-size: 13px;
+}
+
+.context-menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: background-color 0.1s ease;
+    user-select: none;
+}
+
+.context-menu-item:hover {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.context-menu-item.disabled {
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.context-menu-item.disabled:hover {
+    background-color: transparent;
+    color: var(--text-secondary);
+}
+
+.context-menu-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 0;
 }

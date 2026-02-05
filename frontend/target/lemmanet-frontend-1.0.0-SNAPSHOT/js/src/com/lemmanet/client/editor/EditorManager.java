@@ -1,20 +1,20 @@
 package com.lemmanet.client.editor;
 
-import com.lemmanet.client.LemmaNetApp;
-import com.lemmanet.client.Utils;
+import org.teavm.jso.JSBody;
+import org.teavm.jso.JSObject;
+import org.teavm.jso.browser.Window;
+import org.teavm.jso.core.JSArray;
+import org.teavm.jso.dom.html.HTMLDocument;
+import org.teavm.jso.dom.html.HTMLElement;
+
+import com.lemmanet.client.AppUtilities;
+import com.lemmanet.client.Logger;
+import com.lemmanet.client.JS_Utils;
 import com.lemmanet.client.interop.codemirror.CM;
 import com.lemmanet.client.interop.codemirror.EditorConfig;
 import com.lemmanet.client.interop.codemirror.EditorView;
 import com.lemmanet.client.interop.codemirror.Extensions;
 import com.lemmanet.client.model.Note;
-import com.lemmanet.client.storage.SettingsRepository;
-
-import org.teavm.jso.JSBody;
-import org.teavm.jso.browser.Window;
-import org.teavm.jso.core.JSArray;
-import org.teavm.jso.JSObject;
-import org.teavm.jso.dom.html.HTMLDocument;
-import org.teavm.jso.dom.html.HTMLElement;
 
 /**
  * Manager for CodeMirror editor
@@ -26,24 +26,25 @@ public class EditorManager {
     private HTMLElement titleElement;
 
     /**
-     * Instantiates CodeMirror Editor. 
+     * Instantiates CodeMirror Editor.
      * Does NOT automatically instantiate onContentChange listener.
      */
     public EditorManager(String containerId) {
+        Logger.enter("EditorManager", "constructor");
     	HTMLDocument document = Window.current().getDocument();
         HTMLElement container = document.getElementById(containerId);
         this.titleElement = document.getElementById("note-title");
 
         if (container == null) {
-            Utils.log("Error: Editor container not found: " + containerId);
-            Utils.crashGracefully("Fatal error: Editor container not found. Please reach out to aidan@ogradytech.com with details of your crash.");
+            Logger.error("EditorManager", "constructor", "Editor container not found: " + containerId);
+            JS_Utils.crashGracefully("Fatal error: Editor container not found. Please reach out to aidan@ogradytech.com with details of your crash.");
         }
 
         // Wait for CodeMirror to be ready
         waitForCodeMirror(() -> {
             // Create extensions array
             JSArray<JSObject> extensions = createJSArray();
-            //extensions.push(Extensions.basicSetup());
+            extensions.push(Extensions.basicSetup());
             extensions.push(Extensions.vim());
             extensions.push(Extensions.markdown());
             extensions.push(Extensions.updateListener(() -> {
@@ -58,10 +59,11 @@ public class EditorManager {
             // Create editor view
             this.editorView = CM.createEditorView(config);
 
-            Utils.log("CodeMirror editor initialized with vim mode");
+            Logger.info("EditorManager", "constructor", "CodeMirror editor initialized with vim mode");
 
             // Focus editor
             this.editorView.focus();
+            Logger.exit("EditorManager", "constructor");
         });
     }
 
@@ -76,12 +78,13 @@ public class EditorManager {
      * Load a note into the editor
      */
     public void loadNote(Note note) {
+        Logger.enter("EditorManager", "loadNote");
         this.currentNote = note;
 
         if (this.editorView != null) {
             String content = note.getContent() != null ? note.getContent() : "";
             this.editorView.setValue(content);
-            Utils.log("Loaded note: " + note.getId());
+            Logger.info("EditorManager", "loadNote", "Loaded note: " + note.getTitle());
         }
 
         // Update title in status bar
@@ -89,11 +92,9 @@ public class EditorManager {
             String title = note.getTitle() != null ? note.getTitle() : "Untitled";
             setElementText(this.titleElement, title);
         }
-        LemmaNetApp.settingsRepository.set(
-        		SettingsRepository.MRU_NOTE_ID,
-        		note.getId(),
-        		() -> {},
-        		(evt) -> {}); //TODO should be handled?
+
+        AppUtilities.setMRUNoteSetting(note);
+        Logger.exit("EditorManager", "loadNote");
     }
 
     /**
