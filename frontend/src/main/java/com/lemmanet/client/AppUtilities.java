@@ -1,24 +1,26 @@
 package com.lemmanet.client;
 
+import java.util.List;
+import java.util.function.Consumer;
+
 import com.lemmanet.client.model.Note;
 import com.lemmanet.client.storage.SettingsRepository;
 
 /**
- * Used for app - specific functionality
- * Primarily Utilities and helpers that requires direct reference to LemmaNetApp static instances
+ * Used for app-specific functionality
+ * Primarily utilities and helpers that require direct reference to AppState
  */
-
 public class AppUtilities {
 	/**
      * Load a note into the editor by ID (uses cache if available)
      */
     public static void loadNoteIntoEditor(String noteId) {
         Logger.enter("AppUtilities", "loadNoteIntoEditor");
-        LemmaNetApp.noteRepository.get(
+        AppState.noteRepository.get(
             noteId,
             note -> {
-                LemmaNetApp.editorManager.loadNote(note);
-                LemmaNetApp.statusBar.setTitle(note.getTitle());
+                AppState.editorManager.loadNote(note);
+                AppState.statusBar.setTitle(note.getTitle());
                 Logger.info("AppUtilities", "loadNoteIntoEditor", "Loaded note: " + note.getTitle());
                 Logger.exit("AppUtilities", "loadNoteIntoEditor");
             },
@@ -30,13 +32,13 @@ public class AppUtilities {
 
     public static void setMRUNoteSetting(Note note) {
         Logger.enter("AppUtilities", "setMRUNoteSetting");
-    	LemmaNetApp.settingsRepository.set(
+    	AppState.settingsRepository.set(
         		SettingsRepository.MRU_NOTE_ID,
         		note.getId(),
         		() -> {
                     Logger.exit("AppUtilities", "setMRUNoteSetting");
                 },
-        		(evt) -> {
+        		(error) -> {
                     Logger.warn("AppUtilities", "setMRUNoteSetting", "Failed to update MRU setting");
                     Logger.exit("AppUtilities", "setMRUNoteSetting");
                 }); //TODO should be handled?
@@ -47,9 +49,9 @@ public class AppUtilities {
      */
     public static void refreshTreeView() {
         Logger.enter("AppUtilities", "refreshTreeView");
-        LemmaNetApp.noteRepository.getAll(
+        AppState.noteRepository.getAll(
             notes -> {
-                LemmaNetApp.treeView.render(notes);
+                AppState.treeView.render(notes);
                 Logger.info("AppUtilities", "refreshTreeView", "Tree refreshed with " + notes.size() + " notes");
                 Logger.exit("AppUtilities", "refreshTreeView");
             },
@@ -59,4 +61,7 @@ public class AppUtilities {
         );
     }
 
+    public static void saveMultipleToNoteRepo(List<Note> notes, Runnable onComplete, Consumer<String> onError) {
+    	AppState.noteRepository.saveMultiple(notes, onComplete, onError);
+    }
 }

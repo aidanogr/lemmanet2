@@ -13,10 +13,8 @@ public class StatusBar {
     private HTMLElement statusElement;
     private HTMLElement titleElement;
 
-    /**
-     * Initialize the status bar
-     */
-    public void initialize() {
+    
+    public StatusBar() {
         Logger.enter("StatusBar", "initialize");
         HTMLDocument document = Window.current().getDocument();
         this.statusElement = document.getElementById("save-status");

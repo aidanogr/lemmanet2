@@ -19,12 +19,12 @@ public class Note {
     private double updated;
 
     public Note() {
-        this.id = generateId();
+        this.id = safeGenerateId();
         this.title = "Untitled";
         this.content = "";
         this.tags = new ArrayList<>();
         this.dependencies = new ArrayList<>();
-        this.created = currentTimeMillis();
+        this.created = safeCurrentTimeMillis();
         this.updated = this.created;
     }
 
@@ -34,7 +34,7 @@ public class Note {
         this.content = "";
         this.tags = new ArrayList<>();
         this.dependencies = new ArrayList<>();
-        this.created = currentTimeMillis();
+        this.created = safeCurrentTimeMillis();
         this.updated = this.created;
     }
 
@@ -42,7 +42,7 @@ public class Note {
      * Update the timestamp
      */
     public void touch() {
-        this.updated = currentTimeMillis();
+        this.updated = safeCurrentTimeMillis();
     }
 
     /**
@@ -173,4 +173,36 @@ public class Note {
     @JSBody(script =
         "return 'note_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);")
     private static native String generateId();
+
+    /**
+     * Check if we're running in a test environment
+     */
+    private static boolean isTestEnvironment() {
+        try {
+            Class.forName("org.junit.jupiter.api.Test");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Safe wrapper for currentTimeMillis that works in tests
+     */
+    private static double safeCurrentTimeMillis() {
+        if (isTestEnvironment()) {
+            return System.currentTimeMillis();
+        }
+        return currentTimeMillis();
+    }
+
+    /**
+     * Safe wrapper for generateId that works in tests
+     */
+    private static String safeGenerateId() {
+        if (isTestEnvironment()) {
+            return "note_" + System.currentTimeMillis() + "_" + Math.random();
+        }
+        return generateId();
+    }
 }

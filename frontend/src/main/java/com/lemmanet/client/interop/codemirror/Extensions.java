@@ -35,6 +35,14 @@ public class Extensions {
     public static native JSObject markdown();
 
     /**
+     * Get LaTeX rendering extension
+     *
+     * @return LaTeX extension
+     */
+    @JSBody(script = "return window.CM.latexExtension();")
+    public static native JSObject latex();
+
+    /**
      * Create an update listener extension
      *
      * @param callback Callback for content changes

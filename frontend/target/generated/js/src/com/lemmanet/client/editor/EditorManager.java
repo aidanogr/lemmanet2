@@ -24,6 +24,7 @@ public class EditorManager {
     private Note currentNote;
     private Runnable onContentChange;
     private HTMLElement titleElement;
+    private Runnable onNoteLoaded;
 
     /**
      * Instantiates CodeMirror Editor.
@@ -47,6 +48,7 @@ public class EditorManager {
             extensions.push(Extensions.basicSetup());
             extensions.push(Extensions.vim());
             extensions.push(Extensions.markdown());
+            extensions.push(Extensions.latex());
             extensions.push(Extensions.updateListener(() -> {
                 if (this.onContentChange != null) {
                     this.onContentChange.run();
@@ -75,6 +77,13 @@ public class EditorManager {
     }
 
     /**
+     * @param onNoteLoaded Callback when a note is loaded
+     */
+    public void setOnNoteLoaded(Runnable onNoteLoaded) {
+        this.onNoteLoaded = onNoteLoaded;
+    }
+
+    /**
      * Load a note into the editor
      */
     public void loadNote(Note note) {
@@ -94,6 +103,12 @@ public class EditorManager {
         }
 
         AppUtilities.setMRUNoteSetting(note);
+
+        // Trigger onNoteLoaded callback
+        if (this.onNoteLoaded != null) {
+            this.onNoteLoaded.run();
+        }
+
         Logger.exit("EditorManager", "loadNote");
     }
 
@@ -112,6 +127,15 @@ public class EditorManager {
             return this.editorView.getValue();
         }
         return "";
+    }
+
+    /**
+     * Load content into editor (for undo/redo)
+     */
+    public void loadContent(String content) {
+        if (this.editorView != null) {
+            this.editorView.setValue(content != null ? content : "");
+        }
     }
 
     /**

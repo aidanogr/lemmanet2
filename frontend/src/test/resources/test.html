@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LemmaNet Integration Tests</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; margin-bottom: 30px; }
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .instructions h2 { color: #1976d2; margin-bottom: 15px; }
+        .instructions ul { margin-left: 20px; }
+        .instructions li { margin-bottom: 8px; }
+        code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 LemmaNet Integration Tests</h1>
+        
+        <div class="instructions">
+            <h2>Manual Test Instructions</h2>
+            <p>Please test the following features manually in the main application:</p>
+            <ul>
+                <li><strong>Command Palette:</strong> Press <code>Ctrl+P</code> and verify the command palette opens</li>
+                <li><strong>Focus Management:</strong> Press <code>Ctrl+H</code> for tree focus, <code>Ctrl+L</code> for editor focus</li>
+                <li><strong>Undo/Redo:</strong> Make some edits, then press <code>Ctrl+Z</code> to undo and <code>Ctrl+Shift+Z</code> to redo</li>
+                <li><strong>Temporal Undo:</strong> Press <code>Ctrl+T</code> for temporal undo, <code>Ctrl+Shift+T</code> for temporal redo</li>
+                <li><strong>LaTeX Rendering:</strong> Type <code>$x^2 + y^2$</code> in the editor and verify it renders</li>
+                <li><strong>LaTeX Shortcuts:</strong> Type <code>\frac</code> and press Tab to expand</li>
+                <li><strong>Create Notes:</strong> Create parent and child notes in the tree</li>
+                <li><strong>Attachments:</strong> Try uploading image and PDF files</li>
+                <li><strong>Auto-save:</strong> Make changes and verify they're saved automatically</li>
+                <li><strong>Library Export:</strong> Export a library and verify the JSON file</li>
+            </ul>
+        </div>
+
+        <div class="instructions">
+            <h2>Automated Tests</h2>
+            <p>Run the following command to execute automated tests:</p>
+            <pre><code>mvn test</code></pre>
+            <p>This will run 120+ unit tests covering:</p>
+            <ul>
+                <li>Note model and operations</li>
+                <li>Undo/Redo tree functionality</li>
+                <li>LaTeX shortcuts</li>
+                <li>Command registry</li>
+                <li>Note caching and LRU eviction</li>
+                <li>Attachment handling</li>
+                <li>Library import/export</li>
+                <li>Hierarchical note structures</li>
+                <li>Stress tests with large datasets</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

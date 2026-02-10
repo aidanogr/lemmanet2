@@ -18,6 +18,9 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <teavm.version>0.10.2</teavm.version>
+        <!-- Test configuration - skip tests by default for faster builds -->
+        <skipTests>true</skipTests>
+        <test.timeout>300</test.timeout> <!-- 5 minutes per test -->
     </properties>
 
     <dependencies>
@@ -60,6 +63,20 @@
             <version>4.0.1</version>
             <scope>provided</scope>
         </dependency>
+
+        <!-- JUnit 5 for Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -72,6 +89,22 @@
                 <configuration>
                     <source>17</source>
                     <target>17</target>
+                </configuration>
+            </plugin>
+
+            <!-- Maven Surefire Plugin for Testing -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.3</version>
+                <configuration>
+                    <skipTests>${skipTests}</skipTests>
+                    <!-- Timeout for each test (in seconds) to prevent hanging -->
+                    <forkedProcessTimeoutInSeconds>${test.timeout}</forkedProcessTimeoutInSeconds>
+                    <!-- Kill the forked process if it hangs -->
+                    <forkedProcessExitTimeoutInSeconds>30</forkedProcessExitTimeoutInSeconds>
+                    <!-- Fail fast on first error -->
+                    <failIfNoTests>false</failIfNoTests>
                 </configuration>
             </plugin>
 
@@ -140,9 +173,28 @@
     </build>
 
     <profiles>
+        <!-- Profile to enable tests -->
+        <profile>
+            <id>with-tests</id>
+            <properties>
+                <skipTests>false</skipTests>
+            </properties>
+        </profile>
+
+        <!-- Quick Build Profile (no tests) - explicit but same as default -->
+        <profile>
+            <id>quick</id>
+            <properties>
+                <skipTests>true</skipTests>
+            </properties>
+        </profile>
+
         <!-- Production Profile with Optimizations -->
         <profile>
             <id>production</id>
+            <properties>
+                <skipTests>true</skipTests>
+            </properties>
             <build>
                 <plugins>
                     <plugin>

@@ -202,7 +202,7 @@ public class TreeView {
                 expandedNodes.add(note.getId());
             }
             // Re-render to show expand/collapse
-            List<Note> allNotes = com.lemmanet.client.LemmaNetApp.getCachedNotes();
+            List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
             if (allNotes != null) {
                 render(allNotes);
             }

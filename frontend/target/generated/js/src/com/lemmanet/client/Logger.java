@@ -6,11 +6,25 @@ import org.teavm.jso.JSBody;
  * Enhanced logging with stack traces and function tracking
  */
 public class Logger {
-    private static final boolean ENABLE_FUNCTION_TRACING = !LemmaNetApp.isProduction;
-    private static final boolean ENABLE_STACK_TRACES = !LemmaNetApp.isProduction;
+    private static final boolean IS_TEST_ENV = isTestEnvironment();
+    private static final boolean ENABLE_FUNCTION_TRACING = !IS_TEST_ENV && !LemmaNetApp.isProduction;
+    private static final boolean ENABLE_STACK_TRACES = !IS_TEST_ENV && !LemmaNetApp.isProduction;
 
     /**
-     * Log function entry
+     * Check if we're running JUnit
+     */
+    private static boolean isTestEnvironment() {
+        try {
+            // Check if JUnit is on the classpath
+            Class.forName("org.junit.jupiter.api.Test");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Log entering a function
      */
     public static void enter(String className, String methodName) {
         if (ENABLE_FUNCTION_TRACING) {
@@ -19,7 +33,7 @@ public class Logger {
     }
 
     /**
-     * Log function exit
+     * Log exiting a function 
      */
     public static void exit(String className, String methodName) {
         if (ENABLE_FUNCTION_TRACING) {
@@ -28,7 +42,7 @@ public class Logger {
     }
 
     /**
-     * Log function exit with return value
+     * Log exiting a function with return value 
      */
     public static void exit(String className, String methodName, Object returnValue) {
         if (ENABLE_FUNCTION_TRACING) {
@@ -44,7 +58,7 @@ public class Logger {
         log(fullMsg);
 
         if (ENABLE_STACK_TRACES) {
-            String stackTrace = captureStackTrace();
+            String stackTrace = IS_TEST_ENV ? getJavaTestStackTrace() : getJavascriptStackTrace();
             log("Stack trace:\n" + stackTrace);
         }
     }
@@ -80,17 +94,17 @@ public class Logger {
     }
 
     /**
-     * Basic log (delegates to JS_Utils)
+     * Logs either java stack trace or js stack trace depending on environment
      */
     private static void log(String message) {
-        if (!LemmaNetApp.isProduction) {
+        if (IS_TEST_ENV) {
+            // In test environment, use System.out instead of JS
+            System.out.println("[TEST] " + message);
+        } else if (!LemmaNetApp.isProduction) {
             JS_Utils.log(message);
         }
     }
 
-    /**
-     * Capture JavaScript stack trace
-     */
     @JSBody(script =
         "try {" +
         "  var stack = new Error().stack || '';" +
@@ -98,35 +112,21 @@ public class Logger {
         "} catch (e) {" +
         "  return 'Stack trace unavailable';" +
         "}")
-    private static native String captureStackTrace();
+    private static native String getJavascriptStackTrace();
 
     /**
-     * Create a function tracer for use with try-finally blocks
+     * Stack trace in test (JUnit) environment.
+     * ASSERTS IS_TEST_ENV
      */
-    public static FunctionTrace trace(String className, String methodName) {
-        return new FunctionTrace(className, methodName);
+    private static String getJavaTestStackTrace() {
+    	assert(IS_TEST_ENV);
+		StringBuilder sb = new StringBuilder();
+		StackTraceElement[] elements = Thread.currentThread().getStackTrace();
+		for (int i = 0; i < Math.min(10, elements.length); i++) {
+			sb.append("  at ").append(elements[i].toString()).append("\n");
+		}
+		return sb.toString();
     }
 
-    /**
-     * Helper class for automatic enter/exit logging
-     */
-    public static class FunctionTrace implements AutoCloseable {
-        private final String className;
-        private final String methodName;
 
-        public FunctionTrace(String className, String methodName) {
-            this.className = className;
-            this.methodName = methodName;
-            enter(className, methodName);
-        }
-
-        @Override
-        public void close() {
-            exit(className, methodName);
-        }
-
-        public void exitWith(Object returnValue) {
-            exit(className, methodName, returnValue);
-        }
-    }
 }

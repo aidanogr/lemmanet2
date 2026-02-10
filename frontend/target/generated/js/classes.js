@@ -917,6 +917,24 @@ $rt_createStackElement = (className, methodName, fileName, lineNumber) => {
 },
 $rt_setStack = (e, stack) => {
 },
+$rt_createOutputFunction = outputFunction => {
+    let buffer = "";
+    return msg => {
+        let index = 0;
+        while (true) {
+            let next = msg.indexOf('\n', index);
+            if (next < 0) {
+                break;
+            }
+            outputFunction(buffer + msg.substring(index, next));
+            buffer = "";
+            index = next + 1;
+        }
+        buffer += msg.substring(index);
+    };
+},
+$rt_putStdout = typeof $rt_putStdoutCustom === "function" ? $rt_putStdoutCustom : typeof console === "object" ? $rt_createOutputFunction(msg => console.info(msg)) : () => {
+},
 $rt_packageData = null,
 $rt_packages = data => {
     let i = 0;
@@ -1020,6 +1038,9 @@ jl_Object__init_0 = () => {
 jl_Object_getClass = $this => {
     return jl_Class_getClass($this.constructor);
 },
+jl_Object_equals = ($this, $other) => {
+    return $this !== $other ? 0 : 1;
+},
 jl_Object_toString = $this => {
     let var$1, var$2, var$3;
     var$1 = (jl_Object_getClass($this)).$getName();
@@ -1089,32 +1110,34 @@ jur_AbstractCharClass$LazyCntrl__init_0 = () => {
 jur_AbstractCharClass$LazyCntrl_computeValue = $this => {
     return ((jur_CharClass__init_()).$add0(0, 31)).$add(127);
 },
-jl_Runnable = $rt_classWithoutFields(0);
-function clcl_LibraryManager$saveMultiple$lambda$_3_0() {
-    let a = this; jl_Object.call(a);
-    a.$_019 = null;
-    a.$_16 = null;
-    a.$_23 = null;
-    a.$_31 = null;
-}
-let clcl_LibraryManager$saveMultiple$lambda$_3_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
-    jl_Object__init_(var$0);
-    var$0.$_019 = var$1;
-    var$0.$_16 = var$2;
-    var$0.$_23 = var$3;
-    var$0.$_31 = var$4;
-},
-clcl_LibraryManager$saveMultiple$lambda$_3_0__init_0 = (var_0, var_1, var_2, var_3) => {
-    let var_4 = new clcl_LibraryManager$saveMultiple$lambda$_3_0();
-    clcl_LibraryManager$saveMultiple$lambda$_3_0__init_(var_4, var_0, var_1, var_2, var_3);
-    return var_4;
-},
-clcl_LibraryManager$saveMultiple$lambda$_3_0_run = var$0 => {
-    clcl_LibraryManager_lambda$saveMultiple$0(var$0.$_019, var$0.$_16, var$0.$_23, var$0.$_31);
-},
 otj_JSObject = $rt_classWithoutFields(0),
 otj_JSObject_cast$static = $this => {
     return $this;
+},
+otjf_JSMapping = $rt_classWithoutFields(0);
+function clcs_NoteRepository$getAll$lambda$_5_0() {
+    let a = this; jl_Object.call(a);
+    a.$_027 = null;
+    a.$_17 = null;
+}
+let clcs_NoteRepository$getAll$lambda$_5_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_027 = var$1;
+    var$0.$_17 = var$2;
+},
+clcs_NoteRepository$getAll$lambda$_5_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_NoteRepository$getAll$lambda$_5_0();
+    clcs_NoteRepository$getAll$lambda$_5_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcs_NoteRepository$getAll$lambda$_5_0_apply0 = (var$0, var$1) => {
+    return clcs_NoteRepository$getAll$lambda$_5_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_NoteRepository$getAll$lambda$_5_0_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$getAll$6(var$0.$_027, var$0.$_17, var$1);
+},
+clcs_NoteRepository$getAll$lambda$_5_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 otjde_EventListener = $rt_classWithoutFields(0),
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1 = $rt_classWithoutFields(),
@@ -1132,13 +1155,32 @@ clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1_handleEvent = (var$0, var$1
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1_handleEvent$exported$0 = (var$0, var$1) => {
     var$0.$handleEvent(var$1);
 };
+function clcs_NoteRepository$getAll$lambda$_5_1() {
+    jl_Object.call(this);
+    this.$_059 = null;
+}
+let clcs_NoteRepository$getAll$lambda$_5_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_059 = var$1;
+},
+clcs_NoteRepository$getAll$lambda$_5_1__init_0 = var_0 => {
+    let var_1 = new clcs_NoteRepository$getAll$lambda$_5_1();
+    clcs_NoteRepository$getAll$lambda$_5_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_NoteRepository$getAll$lambda$_5_1_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$getAll$7(var$0.$_059, var$1);
+},
+clcs_NoteRepository$getAll$lambda$_5_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
 function clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0() {
     jl_Object.call(this);
-    this.$_05 = null;
+    this.$_03 = null;
 }
 let clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_05 = var$1;
+    var$0.$_03 = var$1;
 },
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0__init_0 = var_0 => {
     let var_1 = new clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0();
@@ -1146,7 +1188,7 @@ clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent = (var$0, var$1) => {
-    clcu_ContextMenu_lambda$setupGlobalClickHandler$1(var$0.$_05, var$1);
+    clcu_ContextMenu_lambda$setupGlobalClickHandler$1(var$0.$_03, var$1);
 },
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent$exported$0 = (var$0, var$1) => {
     var$0.$handleEvent(var$1);
@@ -1160,32 +1202,6 @@ jt_Format__init_ = $this => {
 jt_Format_format = ($this, $object) => {
     return ($this.$format($object, jl_StringBuffer__init_(), jt_FieldPosition__init_0(0))).$toString();
 },
-juf_Consumer = $rt_classWithoutFields(0);
-function clcl_LibraryManager$saveMultiple$lambda$_3_1() {
-    let a = this; jl_Object.call(a);
-    a.$_035 = null;
-    a.$_111 = null;
-    a.$_26 = null;
-    a.$_32 = null;
-}
-let clcl_LibraryManager$saveMultiple$lambda$_3_1__init_ = (var$0, var$1, var$2, var$3, var$4) => {
-    jl_Object__init_(var$0);
-    var$0.$_035 = var$1;
-    var$0.$_111 = var$2;
-    var$0.$_26 = var$3;
-    var$0.$_32 = var$4;
-},
-clcl_LibraryManager$saveMultiple$lambda$_3_1__init_0 = (var_0, var_1, var_2, var_3) => {
-    let var_4 = new clcl_LibraryManager$saveMultiple$lambda$_3_1();
-    clcl_LibraryManager$saveMultiple$lambda$_3_1__init_(var_4, var_0, var_1, var_2, var_3);
-    return var_4;
-},
-clcl_LibraryManager$saveMultiple$lambda$_3_1_accept0 = (var$0, var$1) => {
-    clcl_LibraryManager$saveMultiple$lambda$_3_1_accept(var$0, var$1);
-},
-clcl_LibraryManager$saveMultiple$lambda$_3_1_accept = (var$0, var$1) => {
-    clcl_LibraryManager_lambda$saveMultiple$1(var$0.$_035, var$0.$_111, var$0.$_26, var$0.$_32, var$1);
-},
 jl_Number = $rt_classWithoutFields(),
 jl_Number__init_ = $this => {
     jl_Object__init_($this);
@@ -1193,7 +1209,7 @@ jl_Number__init_ = $this => {
 jl_Comparable = $rt_classWithoutFields(0);
 function jl_Integer() {
     jl_Number.call(this);
-    this.$value1 = 0;
+    this.$value2 = 0;
 }
 let jl_Integer_TYPE = null,
 jl_Integer_integerCache = null,
@@ -1204,7 +1220,7 @@ jl_Integer_$callClinit = () => {
 jl_Integer__init_ = ($this, $value) => {
     jl_Integer_$callClinit();
     jl_Number__init_($this);
-    $this.$value1 = $value;
+    $this.$value2 = $value;
 },
 jl_Integer__init_0 = var_0 => {
     let var_1 = new jl_Integer();
@@ -1335,19 +1351,19 @@ jl_Integer_ensureIntegerCache = () => {
     }
 },
 jl_Integer_intValue = $this => {
-    return $this.$value1;
+    return $this.$value2;
 },
 jl_Integer_longValue = $this => {
-    return Long_fromInt($this.$value1);
+    return Long_fromInt($this.$value2);
 },
 jl_Integer_doubleValue = $this => {
-    return $this.$value1;
+    return $this.$value2;
 },
 jl_Integer_toString1 = $this => {
-    return jl_Integer_toString($this.$value1);
+    return jl_Integer_toString($this.$value2);
 },
 jl_Integer_hashCode = $this => {
-    return jl_Integer_hashCode0($this.$value1);
+    return jl_Integer_hashCode0($this.$value2);
 },
 jl_Integer_decodeDigit = $c => {
     jl_Integer_$callClinit();
@@ -1446,7 +1462,7 @@ function jur_AbstractSet() {
     a.$next1 = null;
     a.$isSecondPassVisited = 0;
     a.$index5 = null;
-    a.$type = 0;
+    a.$type0 = 0;
 }
 let jur_AbstractSet_counter = 0,
 jur_AbstractSet_$callClinit = () => {
@@ -1493,10 +1509,10 @@ jur_AbstractSet_findBack = ($this, $stringIndex, $startSearch, $testString, $mat
     return $startSearch;
 },
 jur_AbstractSet_setType = ($this, $type) => {
-    $this.$type = $type;
+    $this.$type0 = $type;
 },
 jur_AbstractSet_getType = $this => {
-    return $this.$type;
+    return $this.$type0;
 },
 jur_AbstractSet_getQualifiedName = $this => {
     let var$1, var$2, var$3;
@@ -1715,6 +1731,71 @@ jur_SingleSet_processSecondPass = $this => {
         $this.$kid.$processSecondPass();
     }
 },
+jl_Runnable = $rt_classWithoutFields(0);
+function jl_Thread() {
+    let a = this; jl_Object.call(a);
+    a.$id2 = Long_ZERO;
+    a.$timeSliceStart = Long_ZERO;
+    a.$finishedLock = null;
+    a.$name3 = null;
+    a.$alive = 0;
+    a.$target = null;
+}
+let jl_Thread_mainThread = null,
+jl_Thread_currentThread = null,
+jl_Thread_nextId = 0,
+jl_Thread_activeCount = 0,
+jl_Thread_defaultUncaughtExceptionHandler = null,
+jl_Thread_$callClinit = () => {
+    jl_Thread_$callClinit = $rt_eraseClinit(jl_Thread);
+    jl_Thread__clinit_();
+},
+jl_Thread__init_0 = ($this, $name) => {
+    jl_Thread_$callClinit();
+    jl_Thread__init_($this, null, $name);
+},
+jl_Thread__init_1 = var_0 => {
+    let var_1 = new jl_Thread();
+    jl_Thread__init_0(var_1, var_0);
+    return var_1;
+},
+jl_Thread__init_ = ($this, $target, $name) => {
+    let var$3;
+    jl_Thread_$callClinit();
+    jl_Object__init_($this);
+    $this.$finishedLock = jl_Object__init_0();
+    $this.$alive = 1;
+    $this.$name3 = $name;
+    $this.$target = $target;
+    var$3 = jl_Thread_nextId;
+    jl_Thread_nextId = var$3 + 1 | 0;
+    $this.$id2 = Long_fromInt(var$3);
+},
+jl_Thread__init_2 = (var_0, var_1) => {
+    let var_2 = new jl_Thread();
+    jl_Thread__init_(var_2, var_0, var_1);
+    return var_2;
+},
+jl_Thread_setCurrentThread = $thread_0 => {
+    jl_Thread_$callClinit();
+    if (jl_Thread_currentThread !== $thread_0)
+        jl_Thread_currentThread = $thread_0;
+    jl_Thread_currentThread.$timeSliceStart = jl_System_currentTimeMillis();
+},
+jl_Thread_currentThread0 = () => {
+    jl_Thread_$callClinit();
+    return jl_Thread_currentThread;
+},
+jl_Thread_getStackTrace = $this => {
+    return $rt_createArray(jl_StackTraceElement, 0);
+},
+jl_Thread__clinit_ = () => {
+    jl_Thread_mainThread = jl_Thread__init_1($rt_s(9));
+    jl_Thread_currentThread = jl_Thread_mainThread;
+    jl_Thread_nextId = 1;
+    jl_Thread_activeCount = 1;
+    jl_Thread_defaultUncaughtExceptionHandler = jl_DefaultUncaughtExceptionHandler__init_0();
+},
 jur_AbstractCharClass$LazyAlpha = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyAlpha__init_ = $this => {
     jur_AbstractCharClass$LazyCharClass__init_($this);
@@ -1779,6 +1860,34 @@ jur_BackReferencedSingleSet_findBack = ($this, $stringIndex, $startSearch, $test
 },
 jur_BackReferencedSingleSet_processBackRefReplacement = $this => {
     return null;
+};
+function clcs_UndoTreeRepository$get$lambda$_2_0() {
+    let a = this; jl_Object.call(a);
+    a.$_017 = null;
+    a.$_13 = null;
+    a.$_2 = null;
+    a.$_3 = null;
+}
+let clcs_UndoTreeRepository$get$lambda$_2_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
+    jl_Object__init_(var$0);
+    var$0.$_017 = var$1;
+    var$0.$_13 = var$2;
+    var$0.$_2 = var$3;
+    var$0.$_3 = var$4;
+},
+clcs_UndoTreeRepository$get$lambda$_2_0__init_0 = (var_0, var_1, var_2, var_3) => {
+    let var_4 = new clcs_UndoTreeRepository$get$lambda$_2_0();
+    clcs_UndoTreeRepository$get$lambda$_2_0__init_(var_4, var_0, var_1, var_2, var_3);
+    return var_4;
+},
+clcs_UndoTreeRepository$get$lambda$_2_0_apply0 = (var$0, var$1) => {
+    return clcs_UndoTreeRepository$get$lambda$_2_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_UndoTreeRepository$get$lambda$_2_0_apply = (var$0, var$1) => {
+    return clcs_UndoTreeRepository_lambda$get$2(var$0.$_017, var$0.$_13, var$0.$_2, var$0.$_3, var$1);
+},
+clcs_UndoTreeRepository$get$lambda$_2_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jur_AbstractCharClass$LazyWord = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyWord__init_ = $this => {
@@ -1806,6 +1915,25 @@ jur_AbstractCharClass$LazyNonWord_computeValue = $this => {
     $chCl = (jur_AbstractCharClass$LazyWord_computeValue($this)).$setNegative(1);
     $chCl.$mayContainSupplCodepoints0 = 1;
     return $chCl;
+};
+function clcs_UndoTreeRepository$get$lambda$_2_1() {
+    jl_Object.call(this);
+    this.$_030 = null;
+}
+let clcs_UndoTreeRepository$get$lambda$_2_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_030 = var$1;
+},
+clcs_UndoTreeRepository$get$lambda$_2_1__init_0 = var_0 => {
+    let var_1 = new clcs_UndoTreeRepository$get$lambda$_2_1();
+    clcs_UndoTreeRepository$get$lambda$_2_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_UndoTreeRepository$get$lambda$_2_1_apply = (var$0, var$1) => {
+    return clcs_UndoTreeRepository_lambda$get$3(var$0.$_030, var$1);
+},
+clcs_UndoTreeRepository$get$lambda$_2_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function jur_LeafSet() {
     jur_AbstractSet.call(this);
@@ -1872,7 +2000,7 @@ jur_CISequenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$string2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(9)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(10)), var$1);
     return jl_StringBuilder_toString(var$2);
 },
 otciu_CLDRHelper = $rt_classWithoutFields(),
@@ -1902,7 +2030,7 @@ otciu_CLDRHelper_resolveCountry = ($language, $country) => {
     if ($country.$isEmpty()) {
         $subtags = otciu_CLDRHelper_getLikelySubtags($language);
         $index = $subtags.$lastIndexOf(95);
-        $country = $index <= 0 ? $rt_s(10) : $subtags.$substring($index + 1 | 0);
+        $country = $index <= 0 ? $rt_s(11) : $subtags.$substring($index + 1 | 0);
     }
     return $country;
 },
@@ -2337,7 +2465,7 @@ jur_CIBackReferenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$groupIndex;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(11)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(12)), var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_CIBackReferenceSet_hasConsumed = ($this, $matchResult) => {
@@ -2383,7 +2511,7 @@ jur_UCIBackReferenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$groupIndex1;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(12)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(13)), var$1);
     return jl_StringBuilder_toString(var$2);
 };
 function jur_AbstractCharClass$LazyCategory() {
@@ -2486,7 +2614,7 @@ jur_DotAllQuantifierSet_find = ($this, $stringIndex, $testString, $matchResult) 
     return (-1);
 },
 jur_DotAllQuantifierSet_getName = $this => {
-    return $rt_s(13);
+    return $rt_s(14);
 };
 function jur_FSet() {
     let a = this; jur_AbstractSet.call(a);
@@ -2521,7 +2649,7 @@ jur_FSet_getGroupIndex = $this => {
     return $this.$groupIndex0;
 },
 jur_FSet_getName = $this => {
-    return $rt_s(14);
+    return $rt_s(15);
 },
 jur_FSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -2547,7 +2675,7 @@ jur_BehindFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_BehindFSet_getName = $this => {
-    return $rt_s(15);
+    return $rt_s(16);
 };
 function clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0() {
     jl_Object.call(this);
@@ -2567,50 +2695,79 @@ clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent = (var$0, var$1
 },
 clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
     var$0.$handleEvent(var$1);
-},
-otjf_JSMapping = $rt_classWithoutFields(0);
-function clcs_NoteRepository$getAll$lambda$_4_0() {
-    let a = this; jl_Object.call(a);
-    a.$_025 = null;
-    a.$_17 = null;
-}
-let clcs_NoteRepository$getAll$lambda$_4_0__init_ = (var$0, var$1, var$2) => {
-    jl_Object__init_(var$0);
-    var$0.$_025 = var$1;
-    var$0.$_17 = var$2;
-},
-clcs_NoteRepository$getAll$lambda$_4_0__init_0 = (var_0, var_1) => {
-    let var_2 = new clcs_NoteRepository$getAll$lambda$_4_0();
-    clcs_NoteRepository$getAll$lambda$_4_0__init_(var_2, var_0, var_1);
-    return var_2;
-},
-clcs_NoteRepository$getAll$lambda$_4_0_apply0 = (var$0, var$1) => {
-    return clcs_NoteRepository$getAll$lambda$_4_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
-},
-clcs_NoteRepository$getAll$lambda$_4_0_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$getAll$6(var$0.$_025, var$0.$_17, var$1);
-},
-clcs_NoteRepository$getAll$lambda$_4_0_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
-function clcs_NoteRepository$getAll$lambda$_4_1() {
-    jl_Object.call(this);
-    this.$_042 = null;
+function clcs_NoteRepository$saveMultiple$lambda$_3_0() {
+    let a = this; jl_Object.call(a);
+    a.$_065 = null;
+    a.$_123 = null;
+    a.$_28 = null;
+    a.$_32 = null;
 }
-let clcs_NoteRepository$getAll$lambda$_4_1__init_ = (var$0, var$1) => {
+let clcs_NoteRepository$saveMultiple$lambda$_3_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
     jl_Object__init_(var$0);
-    var$0.$_042 = var$1;
+    var$0.$_065 = var$1;
+    var$0.$_123 = var$2;
+    var$0.$_28 = var$3;
+    var$0.$_32 = var$4;
 },
-clcs_NoteRepository$getAll$lambda$_4_1__init_0 = var_0 => {
-    let var_1 = new clcs_NoteRepository$getAll$lambda$_4_1();
-    clcs_NoteRepository$getAll$lambda$_4_1__init_(var_1, var_0);
+clcs_NoteRepository$saveMultiple$lambda$_3_0__init_0 = (var_0, var_1, var_2, var_3) => {
+    let var_4 = new clcs_NoteRepository$saveMultiple$lambda$_3_0();
+    clcs_NoteRepository$saveMultiple$lambda$_3_0__init_(var_4, var_0, var_1, var_2, var_3);
+    return var_4;
+},
+juf_Consumer = $rt_classWithoutFields(0);
+function clcs_NoteRepository$saveMultiple$lambda$_3_1() {
+    let a = this; jl_Object.call(a);
+    a.$_028 = null;
+    a.$_18 = null;
+    a.$_21 = null;
+    a.$_30 = null;
+}
+let clcs_NoteRepository$saveMultiple$lambda$_3_1__init_ = (var$0, var$1, var$2, var$3, var$4) => {
+    jl_Object__init_(var$0);
+    var$0.$_028 = var$1;
+    var$0.$_18 = var$2;
+    var$0.$_21 = var$3;
+    var$0.$_30 = var$4;
+},
+clcs_NoteRepository$saveMultiple$lambda$_3_1__init_0 = (var_0, var_1, var_2, var_3) => {
+    let var_4 = new clcs_NoteRepository$saveMultiple$lambda$_3_1();
+    clcs_NoteRepository$saveMultiple$lambda$_3_1__init_(var_4, var_0, var_1, var_2, var_3);
+    return var_4;
+},
+clcs_NoteRepository$saveMultiple$lambda$_3_1_accept0 = (var$0, var$1) => {
+    clcs_NoteRepository$saveMultiple$lambda$_3_1_accept(var$0, var$1);
+},
+clcs_NoteRepository$saveMultiple$lambda$_3_1_accept = (var$0, var$1) => {
+    clcs_NoteRepository_lambda$saveMultiple$3(var$0.$_028, var$0.$_18, var$0.$_21, var$0.$_30, var$1);
+},
+jl_AutoCloseable = $rt_classWithoutFields(0),
+ji_Closeable = $rt_classWithoutFields(0),
+ji_Flushable = $rt_classWithoutFields(0),
+ji_OutputStream = $rt_classWithoutFields(),
+ji_OutputStream__init_ = $this => {
+    jl_Object__init_($this);
+};
+function ji_ByteArrayOutputStream() {
+    ji_OutputStream.call(this);
+    this.$buf = null;
+}
+let ji_ByteArrayOutputStream__init_0 = $this => {
+    ji_ByteArrayOutputStream__init_($this, 32);
+},
+ji_ByteArrayOutputStream__init_1 = () => {
+    let var_0 = new ji_ByteArrayOutputStream();
+    ji_ByteArrayOutputStream__init_0(var_0);
+    return var_0;
+},
+ji_ByteArrayOutputStream__init_ = ($this, $size) => {
+    ji_OutputStream__init_($this);
+    $this.$buf = $rt_createByteArray($size);
+},
+ji_ByteArrayOutputStream__init_2 = var_0 => {
+    let var_1 = new ji_ByteArrayOutputStream();
+    ji_ByteArrayOutputStream__init_(var_1, var_0);
     return var_1;
-},
-clcs_NoteRepository$getAll$lambda$_4_1_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$getAll$7(var$0.$_042, var$1);
-},
-clcs_NoteRepository$getAll$lambda$_4_1_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function jur_LowHighSurrogateRangeSet() {
     let a = this; jur_JointSet.call(a);
@@ -2658,10 +2815,10 @@ jur_LowHighSurrogateRangeSet_matches = ($this, $stringIndex, $testString, $match
 },
 jur_LowHighSurrogateRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt1 ? $rt_s(16) : $rt_s(17);
+    var$1 = !$this.$alt1 ? $rt_s(17) : $rt_s(18);
     var$2 = $this.$surrChars.$toString();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(18)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(19)), var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_GroupQuantifierSet = $rt_classWithoutFields(jur_QuantifierSet),
@@ -2683,7 +2840,7 @@ jur_GroupQuantifierSet_matches = ($this, $stringIndex, $testString, $matchResult
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 },
 jur_GroupQuantifierSet_getName = $this => {
-    return $rt_s(19);
+    return $rt_s(20);
 },
 jur_ReluctantGroupQuantifierSet = $rt_classWithoutFields(jur_GroupQuantifierSet),
 jur_ReluctantGroupQuantifierSet__init_ = ($this, $innerSet, $next, $type) => {
@@ -2702,6 +2859,15 @@ jur_ReluctantGroupQuantifierSet_matches = ($this, $stringIndex, $testString, $ma
     if ($res >= 0)
         return $res;
     return $this.$innerSet.$matches($stringIndex, $testString, $matchResult);
+},
+jl_ReflectiveOperationException = $rt_classWithoutFields(jl_Exception),
+jl_ReflectiveOperationException__init_ = $this => {
+    jl_Exception__init_($this);
+},
+jl_ReflectiveOperationException__init_0 = () => {
+    let var_0 = new jl_ReflectiveOperationException();
+    jl_ReflectiveOperationException__init_(var_0);
+    return var_0;
 };
 function ju_Currency() {
     jl_Object.call(this);
@@ -2740,7 +2906,7 @@ ju_Currency_getInstance = $currencyCode => {
         return $currency;
     var$3 = new jl_IllegalArgumentException;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(20)), $currencyCode);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(21)), $currencyCode);
     jl_IllegalArgumentException__init_(var$3, jl_StringBuilder_toString(var$4));
     $rt_throw(var$3);
 },
@@ -2853,7 +3019,7 @@ jl_AbstractStringBuilder_insert1 = ($this, $index, $string) => {
     let $i, var$4, var$5;
     if ($index >= 0 && $index <= $this.$length0) {
         if ($string === null)
-            $string = $rt_s(21);
+            $string = $rt_s(22);
         else if ($string.$isEmpty())
             return $this;
         $this.$ensureCapacity($this.$length0 + $string.$length() | 0);
@@ -3231,7 +3397,7 @@ jl_AbstractStringBuilder_insert2 = ($this, $index, $c) => {
     return $this;
 },
 jl_AbstractStringBuilder_insert4 = ($this, $index, $obj) => {
-    return $this.$insert0($index, $obj === null ? $rt_s(21) : $obj.$toString());
+    return $this.$insert0($index, $obj === null ? $rt_s(22) : $obj.$toString());
 },
 jl_AbstractStringBuilder_ensureCapacity = ($this, $capacity) => {
     let $newLength;
@@ -3565,7 +3731,7 @@ jur_AbstractCharClass$PredefinedCharacterClasses_getObject = ($this, $name) => {
     while (true) {
         jur_AbstractCharClass$PredefinedCharacterClasses_$callClinit();
         if ($i >= jur_AbstractCharClass$PredefinedCharacterClasses_contents.data.length)
-            $rt_throw(ju_MissingResourceException__init_0($rt_s(10), $rt_s(10), $name));
+            $rt_throw(ju_MissingResourceException__init_0($rt_s(11), $rt_s(11), $name));
         $row = jur_AbstractCharClass$PredefinedCharacterClasses_contents.data[$i];
         var$4 = $row.data;
         if ($name.$equals(var$4[0]))
@@ -3582,972 +3748,972 @@ jur_AbstractCharClass$PredefinedCharacterClasses__clinit_ = () => {
     var$2 = var$1.data;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(22);
+    var$4[0] = $rt_s(23);
     var$4[1] = jur_AbstractCharClass$LazyLower__init_0();
     var$2[0] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(23);
+    var$4[0] = $rt_s(24);
     var$4[1] = jur_AbstractCharClass$LazyUpper__init_0();
     var$2[1] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(24);
+    var$4[0] = $rt_s(25);
     var$4[1] = jur_AbstractCharClass$LazyASCII__init_0();
     var$2[2] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(25);
+    var$4[0] = $rt_s(26);
     var$4[1] = jur_AbstractCharClass$LazyAlpha__init_0();
     var$2[3] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(26);
+    var$4[0] = $rt_s(27);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[4] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(27);
+    var$4[0] = $rt_s(28);
     var$4[1] = jur_AbstractCharClass$LazyAlnum__init_0();
     var$2[5] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(28);
+    var$4[0] = $rt_s(29);
     var$4[1] = jur_AbstractCharClass$LazyPunct__init_0();
     var$2[6] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(29);
+    var$4[0] = $rt_s(30);
     var$4[1] = jur_AbstractCharClass$LazyGraph__init_0();
     var$2[7] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(30);
+    var$4[0] = $rt_s(31);
     var$4[1] = jur_AbstractCharClass$LazyPrint__init_0();
     var$2[8] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(31);
+    var$4[0] = $rt_s(32);
     var$4[1] = jur_AbstractCharClass$LazyBlank__init_0();
     var$2[9] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(32);
+    var$4[0] = $rt_s(33);
     var$4[1] = jur_AbstractCharClass$LazyCntrl__init_0();
     var$2[10] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(33);
+    var$4[0] = $rt_s(34);
     var$4[1] = jur_AbstractCharClass$LazyXDigit__init_0();
     var$2[11] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(34);
+    var$4[0] = $rt_s(35);
     var$4[1] = jur_AbstractCharClass$LazyJavaLowerCase__init_0();
     var$2[12] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(35);
+    var$4[0] = $rt_s(36);
     var$4[1] = jur_AbstractCharClass$LazyJavaUpperCase__init_0();
     var$2[13] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(36);
+    var$4[0] = $rt_s(37);
     var$4[1] = jur_AbstractCharClass$LazyJavaWhitespace__init_0();
     var$2[14] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(37);
+    var$4[0] = $rt_s(38);
     var$4[1] = jur_AbstractCharClass$LazyJavaMirrored__init_0();
     var$2[15] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(38);
+    var$4[0] = $rt_s(39);
     var$4[1] = jur_AbstractCharClass$LazyJavaDefined__init_0();
     var$2[16] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(39);
+    var$4[0] = $rt_s(40);
     var$4[1] = jur_AbstractCharClass$LazyJavaDigit__init_0();
     var$2[17] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(40);
+    var$4[0] = $rt_s(41);
     var$4[1] = jur_AbstractCharClass$LazyJavaIdentifierIgnorable__init_0();
     var$2[18] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(41);
+    var$4[0] = $rt_s(42);
     var$4[1] = jur_AbstractCharClass$LazyJavaISOControl__init_0();
     var$2[19] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(42);
+    var$4[0] = $rt_s(43);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierPart__init_0();
     var$2[20] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(43);
+    var$4[0] = $rt_s(44);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierStart__init_0();
     var$2[21] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(44);
+    var$4[0] = $rt_s(45);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetter__init_0();
     var$2[22] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(45);
+    var$4[0] = $rt_s(46);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetterOrDigit__init_0();
     var$2[23] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(46);
+    var$4[0] = $rt_s(47);
     var$4[1] = jur_AbstractCharClass$LazyJavaSpaceChar__init_0();
     var$2[24] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(47);
+    var$4[0] = $rt_s(48);
     var$4[1] = jur_AbstractCharClass$LazyJavaTitleCase__init_0();
     var$2[25] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(48);
+    var$4[0] = $rt_s(49);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart__init_0();
     var$2[26] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(49);
+    var$4[0] = $rt_s(50);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart__init_0();
     var$2[27] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(50);
+    var$4[0] = $rt_s(51);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[28] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(51);
+    var$4[0] = $rt_s(52);
     var$4[1] = jur_AbstractCharClass$LazyWord__init_0();
     var$2[29] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(52);
+    var$4[0] = $rt_s(53);
     var$4[1] = jur_AbstractCharClass$LazyNonWord__init_0();
     var$2[30] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(53);
+    var$4[0] = $rt_s(54);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[31] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(54);
+    var$4[0] = $rt_s(55);
     var$4[1] = jur_AbstractCharClass$LazyNonSpace__init_0();
     var$2[32] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(55);
+    var$4[0] = $rt_s(56);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[33] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(56);
+    var$4[0] = $rt_s(57);
     var$4[1] = jur_AbstractCharClass$LazyNonDigit__init_0();
     var$2[34] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(57);
+    var$4[0] = $rt_s(58);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(0, 127);
     var$2[35] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(58);
+    var$4[0] = $rt_s(59);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(128, 255);
     var$2[36] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(59);
+    var$4[0] = $rt_s(60);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(256, 383);
     var$2[37] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(60);
+    var$4[0] = $rt_s(61);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(384, 591);
     var$2[38] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(61);
+    var$4[0] = $rt_s(62);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(592, 687);
     var$2[39] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(62);
+    var$4[0] = $rt_s(63);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(688, 767);
     var$2[40] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(63);
+    var$4[0] = $rt_s(64);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(768, 879);
     var$2[41] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(64);
+    var$4[0] = $rt_s(65);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(880, 1023);
     var$2[42] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(65);
+    var$4[0] = $rt_s(66);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1024, 1279);
     var$2[43] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(66);
+    var$4[0] = $rt_s(67);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1280, 1327);
     var$2[44] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(67);
+    var$4[0] = $rt_s(68);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1328, 1423);
     var$2[45] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(68);
+    var$4[0] = $rt_s(69);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1424, 1535);
     var$2[46] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(69);
+    var$4[0] = $rt_s(70);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1536, 1791);
     var$2[47] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(70);
+    var$4[0] = $rt_s(71);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1792, 1871);
     var$2[48] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(71);
+    var$4[0] = $rt_s(72);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1872, 1919);
     var$2[49] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(72);
+    var$4[0] = $rt_s(73);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1920, 1983);
     var$2[50] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(73);
+    var$4[0] = $rt_s(74);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2304, 2431);
     var$2[51] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(74);
+    var$4[0] = $rt_s(75);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2432, 2559);
     var$2[52] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(75);
+    var$4[0] = $rt_s(76);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2560, 2687);
     var$2[53] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(76);
+    var$4[0] = $rt_s(77);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2688, 2815);
     var$2[54] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(77);
+    var$4[0] = $rt_s(78);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2816, 2943);
     var$2[55] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(78);
+    var$4[0] = $rt_s(79);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2944, 3071);
     var$2[56] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(79);
+    var$4[0] = $rt_s(80);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3072, 3199);
     var$2[57] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(80);
+    var$4[0] = $rt_s(81);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3200, 3327);
     var$2[58] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(81);
+    var$4[0] = $rt_s(82);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3328, 3455);
     var$2[59] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(82);
+    var$4[0] = $rt_s(83);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3456, 3583);
     var$2[60] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(83);
+    var$4[0] = $rt_s(84);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3584, 3711);
     var$2[61] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(84);
+    var$4[0] = $rt_s(85);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3712, 3839);
     var$2[62] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(85);
+    var$4[0] = $rt_s(86);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3840, 4095);
     var$2[63] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(86);
+    var$4[0] = $rt_s(87);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4096, 4255);
     var$2[64] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(87);
+    var$4[0] = $rt_s(88);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4256, 4351);
     var$2[65] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(88);
+    var$4[0] = $rt_s(89);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4352, 4607);
     var$2[66] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(89);
+    var$4[0] = $rt_s(90);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4608, 4991);
     var$2[67] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(90);
+    var$4[0] = $rt_s(91);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4992, 5023);
     var$2[68] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(91);
+    var$4[0] = $rt_s(92);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5024, 5119);
     var$2[69] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(92);
+    var$4[0] = $rt_s(93);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5120, 5759);
     var$2[70] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(93);
+    var$4[0] = $rt_s(94);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5760, 5791);
     var$2[71] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(94);
+    var$4[0] = $rt_s(95);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5792, 5887);
     var$2[72] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(95);
+    var$4[0] = $rt_s(96);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5888, 5919);
     var$2[73] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(96);
+    var$4[0] = $rt_s(97);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5920, 5951);
     var$2[74] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(97);
+    var$4[0] = $rt_s(98);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5952, 5983);
     var$2[75] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(98);
+    var$4[0] = $rt_s(99);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5984, 6015);
     var$2[76] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(99);
+    var$4[0] = $rt_s(100);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6016, 6143);
     var$2[77] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(100);
+    var$4[0] = $rt_s(101);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6144, 6319);
     var$2[78] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(101);
+    var$4[0] = $rt_s(102);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6400, 6479);
     var$2[79] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(102);
+    var$4[0] = $rt_s(103);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6480, 6527);
     var$2[80] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(103);
+    var$4[0] = $rt_s(104);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6528, 6623);
     var$2[81] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(104);
+    var$4[0] = $rt_s(105);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6624, 6655);
     var$2[82] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(105);
+    var$4[0] = $rt_s(106);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6656, 6687);
     var$2[83] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(106);
+    var$4[0] = $rt_s(107);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7424, 7551);
     var$2[84] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(107);
+    var$4[0] = $rt_s(108);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7552, 7615);
     var$2[85] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(108);
+    var$4[0] = $rt_s(109);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7616, 7679);
     var$2[86] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(109);
+    var$4[0] = $rt_s(110);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7680, 7935);
     var$2[87] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(110);
+    var$4[0] = $rt_s(111);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7936, 8191);
     var$2[88] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(111);
+    var$4[0] = $rt_s(112);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8192, 8303);
     var$2[89] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(112);
+    var$4[0] = $rt_s(113);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8304, 8351);
     var$2[90] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(113);
+    var$4[0] = $rt_s(114);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8352, 8399);
     var$2[91] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(114);
+    var$4[0] = $rt_s(115);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8400, 8447);
     var$2[92] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(115);
+    var$4[0] = $rt_s(116);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8448, 8527);
     var$2[93] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(116);
+    var$4[0] = $rt_s(117);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8528, 8591);
     var$2[94] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(117);
+    var$4[0] = $rt_s(118);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8592, 8703);
     var$2[95] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(118);
+    var$4[0] = $rt_s(119);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8704, 8959);
     var$2[96] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(119);
+    var$4[0] = $rt_s(120);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8960, 9215);
     var$2[97] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(120);
+    var$4[0] = $rt_s(121);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9216, 9279);
     var$2[98] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(121);
+    var$4[0] = $rt_s(122);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9280, 9311);
     var$2[99] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(122);
+    var$4[0] = $rt_s(123);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9312, 9471);
     var$2[100] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(123);
+    var$4[0] = $rt_s(124);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9472, 9599);
     var$2[101] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(124);
+    var$4[0] = $rt_s(125);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9600, 9631);
     var$2[102] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(125);
+    var$4[0] = $rt_s(126);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9632, 9727);
     var$2[103] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(126);
+    var$4[0] = $rt_s(127);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9728, 9983);
     var$2[104] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(127);
+    var$4[0] = $rt_s(128);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9984, 10175);
     var$2[105] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(128);
+    var$4[0] = $rt_s(129);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10176, 10223);
     var$2[106] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(129);
+    var$4[0] = $rt_s(130);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10224, 10239);
     var$2[107] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(130);
+    var$4[0] = $rt_s(131);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10240, 10495);
     var$2[108] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(131);
+    var$4[0] = $rt_s(132);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10496, 10623);
     var$2[109] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(132);
+    var$4[0] = $rt_s(133);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10624, 10751);
     var$2[110] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(133);
+    var$4[0] = $rt_s(134);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10752, 11007);
     var$2[111] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(134);
+    var$4[0] = $rt_s(135);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11008, 11263);
     var$2[112] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(135);
+    var$4[0] = $rt_s(136);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11264, 11359);
     var$2[113] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(136);
+    var$4[0] = $rt_s(137);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11392, 11519);
     var$2[114] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(137);
+    var$4[0] = $rt_s(138);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11520, 11567);
     var$2[115] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(138);
+    var$4[0] = $rt_s(139);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11568, 11647);
     var$2[116] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(139);
+    var$4[0] = $rt_s(140);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11648, 11743);
     var$2[117] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(140);
+    var$4[0] = $rt_s(141);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11776, 11903);
     var$2[118] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(141);
+    var$4[0] = $rt_s(142);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11904, 12031);
     var$2[119] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(142);
+    var$4[0] = $rt_s(143);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12032, 12255);
     var$2[120] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(143);
+    var$4[0] = $rt_s(144);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12272, 12287);
     var$2[121] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(144);
+    var$4[0] = $rt_s(145);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12288, 12351);
     var$2[122] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(145);
+    var$4[0] = $rt_s(146);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12352, 12447);
     var$2[123] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(146);
+    var$4[0] = $rt_s(147);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12448, 12543);
     var$2[124] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(147);
+    var$4[0] = $rt_s(148);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12544, 12591);
     var$2[125] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(148);
+    var$4[0] = $rt_s(149);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12592, 12687);
     var$2[126] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(149);
+    var$4[0] = $rt_s(150);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12688, 12703);
     var$2[127] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(150);
+    var$4[0] = $rt_s(151);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12704, 12735);
     var$2[128] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(151);
+    var$4[0] = $rt_s(152);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12736, 12783);
     var$2[129] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(152);
+    var$4[0] = $rt_s(153);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12784, 12799);
     var$2[130] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(153);
+    var$4[0] = $rt_s(154);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12800, 13055);
     var$2[131] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(154);
+    var$4[0] = $rt_s(155);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13056, 13311);
     var$2[132] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(155);
+    var$4[0] = $rt_s(156);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13312, 19893);
     var$2[133] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(156);
+    var$4[0] = $rt_s(157);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19904, 19967);
     var$2[134] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(157);
+    var$4[0] = $rt_s(158);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19968, 40959);
     var$2[135] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(158);
+    var$4[0] = $rt_s(159);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(40960, 42127);
     var$2[136] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(159);
+    var$4[0] = $rt_s(160);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42128, 42191);
     var$2[137] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(160);
+    var$4[0] = $rt_s(161);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42752, 42783);
     var$2[138] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(161);
+    var$4[0] = $rt_s(162);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(43008, 43055);
     var$2[139] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(162);
+    var$4[0] = $rt_s(163);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(44032, 55203);
     var$2[140] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(163);
+    var$4[0] = $rt_s(164);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(55296, 56191);
     var$2[141] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(164);
+    var$4[0] = $rt_s(165);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56192, 56319);
     var$2[142] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(165);
+    var$4[0] = $rt_s(166);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56320, 57343);
     var$2[143] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(166);
+    var$4[0] = $rt_s(167);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(57344, 63743);
     var$2[144] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(167);
+    var$4[0] = $rt_s(168);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(63744, 64255);
     var$2[145] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(168);
+    var$4[0] = $rt_s(169);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64256, 64335);
     var$2[146] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(169);
+    var$4[0] = $rt_s(170);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64336, 65023);
     var$2[147] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(170);
+    var$4[0] = $rt_s(171);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65024, 65039);
     var$2[148] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(171);
+    var$4[0] = $rt_s(172);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65040, 65055);
     var$2[149] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(172);
+    var$4[0] = $rt_s(173);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65056, 65071);
     var$2[150] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(173);
+    var$4[0] = $rt_s(174);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65072, 65103);
     var$2[151] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(174);
+    var$4[0] = $rt_s(175);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65104, 65135);
     var$2[152] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(175);
+    var$4[0] = $rt_s(176);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65136, 65279);
     var$2[153] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(176);
+    var$4[0] = $rt_s(177);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65280, 65519);
     var$2[154] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(177);
+    var$4[0] = $rt_s(178);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(0, 1114111);
     var$2[155] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(178);
+    var$4[0] = $rt_s(179);
     var$4[1] = jur_AbstractCharClass$LazySpecialsBlock__init_0();
     var$2[156] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(179);
+    var$4[0] = $rt_s(180);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(0, 1);
     var$2[157] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(180);
+    var$4[0] = $rt_s(181);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(62, 1);
     var$2[158] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(181);
+    var$4[0] = $rt_s(182);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(1, 1);
     var$2[159] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(182);
+    var$4[0] = $rt_s(183);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(2, 1);
     var$2[160] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(183);
+    var$4[0] = $rt_s(184);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(3, 0);
     var$2[161] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(184);
+    var$4[0] = $rt_s(185);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(4, 0);
     var$2[162] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(185);
+    var$4[0] = $rt_s(186);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(5, 1);
     var$2[163] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(186);
+    var$4[0] = $rt_s(187);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(448, 1);
     var$2[164] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(187);
+    var$4[0] = $rt_s(188);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(6, 1);
     var$2[165] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(188);
+    var$4[0] = $rt_s(189);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(7, 0);
     var$2[166] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(189);
+    var$4[0] = $rt_s(190);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(8, 1);
     var$2[167] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(190);
+    var$4[0] = $rt_s(191);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(3584, 1);
     var$2[168] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(191);
+    var$4[0] = $rt_s(192);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(9, 1);
     var$2[169] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(192);
+    var$4[0] = $rt_s(193);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(10, 1);
     var$2[170] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(193);
+    var$4[0] = $rt_s(194);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(11, 1);
     var$2[171] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(194);
+    var$4[0] = $rt_s(195);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(28672, 0);
     var$2[172] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(195);
+    var$4[0] = $rt_s(196);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(12, 0);
     var$2[173] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(196);
+    var$4[0] = $rt_s(197);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(13, 0);
     var$2[174] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(197);
+    var$4[0] = $rt_s(198);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(14, 0);
     var$2[175] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(198);
+    var$4[0] = $rt_s(199);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_2(983040, 1, 1);
     var$2[176] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(199);
+    var$4[0] = $rt_s(200);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(15, 0);
     var$2[177] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(200);
+    var$4[0] = $rt_s(201);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(16, 1);
     var$2[178] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(201);
+    var$4[0] = $rt_s(202);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(18, 1);
     var$2[179] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(202);
+    var$4[0] = $rt_s(203);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_2(19, 0, 1);
     var$2[180] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(203);
+    var$4[0] = $rt_s(204);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(1643118592, 1);
     var$2[181] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(204);
+    var$4[0] = $rt_s(205);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(20, 0);
     var$2[182] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(205);
+    var$4[0] = $rt_s(206);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(21, 0);
     var$2[183] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(206);
+    var$4[0] = $rt_s(207);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(22, 0);
     var$2[184] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(207);
+    var$4[0] = $rt_s(208);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(23, 0);
     var$2[185] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(208);
+    var$4[0] = $rt_s(209);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(24, 1);
     var$2[186] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(209);
+    var$4[0] = $rt_s(210);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(2113929216, 1);
     var$2[187] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(210);
+    var$4[0] = $rt_s(211);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(25, 1);
     var$2[188] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(211);
+    var$4[0] = $rt_s(212);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(26, 0);
     var$2[189] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(212);
+    var$4[0] = $rt_s(213);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(27, 0);
     var$2[190] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(213);
+    var$4[0] = $rt_s(214);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(28, 1);
     var$2[191] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(214);
+    var$4[0] = $rt_s(215);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(29, 0);
     var$2[192] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(215);
+    var$4[0] = $rt_s(216);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(30, 0);
     var$2[193] = var$3;
     jur_AbstractCharClass$PredefinedCharacterClasses_contents = var$1;
@@ -4578,8 +4744,7 @@ jur_AbstractCharClass$LazyJavaLetter_computeValue = $this => {
     $chCl = jur_AbstractCharClass$LazyJavaLetter$1__init_0($this);
     $chCl.$mayContainSupplCodepoints0 = 1;
     return $chCl;
-},
-ji_Flushable = $rt_classWithoutFields(0);
+};
 function jur_DecomposedCharSet() {
     let a = this; jur_JointSet.call(a);
     a.$readCharsForCodePoint = 0;
@@ -4681,7 +4846,7 @@ jur_DecomposedCharSet_getName = $this => {
     let var$1, var$2;
     var$1 = jur_DecomposedCharSet_getDecomposedChar($this);
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(216)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(217)), var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_DecomposedCharSet_codePointAt = ($this, $strIndex, $testString, $rightBound) => {
@@ -4727,25 +4892,40 @@ jur_CIDecomposedCharSet__init_0 = (var_0, var_1) => {
     jur_CIDecomposedCharSet__init_(var_2, var_0, var_1);
     return var_2;
 };
+function clcs_UndoTreeRepository$save$lambda$_1_1() {
+    jl_Object.call(this);
+    this.$_033 = null;
+}
+let clcs_UndoTreeRepository$save$lambda$_1_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_033 = var$1;
+},
+clcs_UndoTreeRepository$save$lambda$_1_1__init_0 = var_0 => {
+    let var_1 = new clcs_UndoTreeRepository$save$lambda$_1_1();
+    clcs_UndoTreeRepository$save$lambda$_1_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_UndoTreeRepository$save$lambda$_1_1_apply = (var$0, var$1) => {
+    return clcs_UndoTreeRepository_lambda$save$1(var$0.$_033, var$1);
+},
+clcs_UndoTreeRepository$save$lambda$_1_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
 function clcu_TreeOperations() {
     let a = this; jl_Object.call(a);
-    a.$treeView0 = null;
-    a.$noteRepository = null;
     a.$libraryManager = null;
     a.$enabled0 = 0;
 }
-let clcu_TreeOperations__init_ = ($this, $treeView, $noteRepository) => {
+let clcu_TreeOperations__init_ = $this => {
     jl_Object__init_($this);
     $this.$enabled0 = 1;
-    $this.$treeView0 = $treeView;
-    $this.$noteRepository = $noteRepository;
-    $this.$libraryManager = clcl_LibraryManager__init_0($noteRepository);
+    $this.$libraryManager = clcl_LibraryManager__init_0(clc_AppState_noteRepository);
     clcu_TreeOperations_setupKeyboardHandler($this);
 },
-clcu_TreeOperations__init_0 = (var_0, var_1) => {
-    let var_2 = new clcu_TreeOperations();
-    clcu_TreeOperations__init_(var_2, var_0, var_1);
-    return var_2;
+clcu_TreeOperations__init_0 = () => {
+    let var_0 = new clcu_TreeOperations();
+    clcu_TreeOperations__init_(var_0);
+    return var_0;
 },
 clcu_TreeOperations_setupKeyboardHandler = $this => {
     let var$1, var$2;
@@ -4755,11 +4935,11 @@ clcu_TreeOperations_setupKeyboardHandler = $this => {
 },
 clcu_TreeOperations_appendChild = $this => {
     let $currentId, $title, $childNote;
-    clc_Logger_enter($rt_s(217), $rt_s(218));
-    $currentId = $this.$treeView0.$getSelectedNoteId();
+    clc_Logger_enter($rt_s(218), $rt_s(219));
+    $currentId = clc_AppState_treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_warn($rt_s(217), $rt_s(218), $rt_s(219));
-        clc_Logger_exit($rt_s(217), $rt_s(218), jl_Boolean_valueOf(0));
+        clc_Logger_warn($rt_s(218), $rt_s(219), $rt_s(220));
+        clc_Logger_exit0($rt_s(218), $rt_s(219), jl_Boolean_valueOf(0));
         return 0;
     }
     $title = $rt_str(window.prompt("Enter title for new note:"));
@@ -4767,68 +4947,68 @@ clcu_TreeOperations_appendChild = $this => {
         $childNote = clcm_Note__init_();
         $childNote.$setTitle($title.$trim());
         $childNote.$setParentId($currentId);
-        $this.$noteRepository.$save($childNote, clcu_TreeOperations$appendChild$lambda$_2_0__init_0($childNote), clcu_TreeOperations$appendChild$lambda$_2_1__init_0());
+        clc_AppState_noteRepository.$save($childNote, clcu_TreeOperations$appendChild$lambda$_2_0__init_0($childNote), clcu_TreeOperations$appendChild$lambda$_2_1__init_0());
         return 1;
     }
-    clc_Logger_exit($rt_s(217), $rt_s(218), jl_Boolean_valueOf(0));
+    clc_Logger_exit0($rt_s(218), $rt_s(219), jl_Boolean_valueOf(0));
     return 0;
 },
 clcu_TreeOperations_createNewRoot = $this => {
     let $title, $rootNote;
-    clc_Logger_enter($rt_s(217), $rt_s(220));
+    clc_Logger_enter($rt_s(218), $rt_s(221));
     $title = $rt_str(window.prompt("Enter title for new root note:"));
     if ($title !== null && !($title.$trim()).$isEmpty()) {
         $rootNote = clcm_Note__init_();
         $rootNote.$setTitle($title.$trim());
         $rootNote.$setParentId(null);
-        $this.$noteRepository.$save($rootNote, clcu_TreeOperations$createNewRoot$lambda$_3_0__init_0($rootNote), clcu_TreeOperations$createNewRoot$lambda$_3_1__init_0());
+        clc_AppState_noteRepository.$save($rootNote, clcu_TreeOperations$createNewRoot$lambda$_3_0__init_0($rootNote), clcu_TreeOperations$createNewRoot$lambda$_3_1__init_0());
         return 1;
     }
-    clc_Logger_exit($rt_s(217), $rt_s(220), jl_Boolean_valueOf(0));
+    clc_Logger_exit0($rt_s(218), $rt_s(221), jl_Boolean_valueOf(0));
     return 0;
 },
 clcu_TreeOperations_renameNote = $this => {
     let $currentId, $allNotes, $currentNote, $newTitle;
-    clc_Logger_enter($rt_s(217), $rt_s(221));
-    $currentId = $this.$treeView0.$getSelectedNoteId();
+    clc_Logger_enter($rt_s(218), $rt_s(222));
+    $currentId = clc_AppState_treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_warn($rt_s(217), $rt_s(221), $rt_s(219));
-        clc_Logger_exit($rt_s(217), $rt_s(221), jl_Boolean_valueOf(0));
+        clc_Logger_warn($rt_s(218), $rt_s(222), $rt_s(220));
+        clc_Logger_exit0($rt_s(218), $rt_s(222), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
-    $currentNote = $this.$treeView0.$findNote($allNotes, $currentId);
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
+    $currentNote = clc_AppState_treeView.$findNote($allNotes, $currentId);
     if ($currentNote === null) {
-        clc_Logger_exit($rt_s(217), $rt_s(221), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(218), $rt_s(222), jl_Boolean_valueOf(0));
         return 0;
     }
     $newTitle = $rt_str(window.prompt("Enter new title:", $rt_ustr($currentNote.$getTitle())));
     if ($newTitle !== null && !($newTitle.$trim()).$isEmpty()) {
         $currentNote.$setTitle($newTitle.$trim());
-        $this.$noteRepository.$save($currentNote, clcu_TreeOperations$renameNote$lambda$_4_0__init_0($currentNote), clcu_TreeOperations$renameNote$lambda$_4_1__init_0());
+        clc_AppState_noteRepository.$save($currentNote, clcu_TreeOperations$renameNote$lambda$_4_0__init_0($currentNote), clcu_TreeOperations$renameNote$lambda$_4_1__init_0());
         return 1;
     }
-    clc_Logger_exit($rt_s(217), $rt_s(221), jl_Boolean_valueOf(0));
+    clc_Logger_exit0($rt_s(218), $rt_s(222), jl_Boolean_valueOf(0));
     return 0;
 },
 clcu_TreeOperations_moveNote = $this => {
     let $currentId, $allNotes, $currentNote, $parentTitle, $parent, var$6;
-    clc_Logger_enter($rt_s(217), $rt_s(222));
-    $currentId = $this.$treeView0.$getSelectedNoteId();
+    clc_Logger_enter($rt_s(218), $rt_s(223));
+    $currentId = clc_AppState_treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_warn($rt_s(217), $rt_s(222), $rt_s(219));
-        clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(0));
+        clc_Logger_warn($rt_s(218), $rt_s(223), $rt_s(220));
+        clc_Logger_exit0($rt_s(218), $rt_s(223), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
-    $currentNote = $this.$treeView0.$findNote($allNotes, $currentId);
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
+    $currentNote = clc_AppState_treeView.$findNote($allNotes, $currentId);
     if ($currentNote === null) {
-        clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(218), $rt_s(223), jl_Boolean_valueOf(0));
         return 0;
     }
     $parentTitle = $rt_str(window.prompt("Enter parent note title (leave empty for root):"));
     if ($parentTitle === null) {
-        clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(218), $rt_s(223), jl_Boolean_valueOf(0));
         return 0;
     }
     if (($parentTitle.$trim()).$isEmpty())
@@ -4837,75 +5017,75 @@ clcu_TreeOperations_moveNote = $this => {
         $parent = clcu_TreeOperations_findNoteByTitle($this, $allNotes, $parentTitle.$trim());
         if ($parent === null) {
             var$6 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(223)), $parentTitle);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(224)), $parentTitle);
             window.alert($rt_ustr(jl_StringBuilder_toString(var$6)));
-            clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(0));
+            clc_Logger_exit0($rt_s(218), $rt_s(223), jl_Boolean_valueOf(0));
             return 0;
         }
         if (clcu_TreeOperations_isDescendant($this, $allNotes, $parent.$getId(), $currentId)) {
             window.alert("Cannot move note into its own subtree");
-            clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(0));
+            clc_Logger_exit0($rt_s(218), $rt_s(223), jl_Boolean_valueOf(0));
             return 0;
         }
         $currentNote.$setParentId($parent.$getId());
     }
-    $this.$noteRepository.$save($currentNote, clcu_TreeOperations$moveNote$lambda$_5_0__init_0($currentNote), clcu_TreeOperations$moveNote$lambda$_5_1__init_0());
+    clc_AppState_noteRepository.$save($currentNote, clcu_TreeOperations$moveNote$lambda$_5_0__init_0($currentNote), clcu_TreeOperations$moveNote$lambda$_5_1__init_0());
     return 1;
 },
 clcu_TreeOperations_deleteNote = $this => {
     let $currentId, $allNotes, $currentNote, $descendants, var$5, var$6, $message, var$8;
-    clc_Logger_enter($rt_s(217), $rt_s(224));
-    $currentId = $this.$treeView0.$getSelectedNoteId();
+    clc_Logger_enter($rt_s(218), $rt_s(225));
+    $currentId = clc_AppState_treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_warn($rt_s(217), $rt_s(224), $rt_s(219));
-        clc_Logger_exit($rt_s(217), $rt_s(224), jl_Boolean_valueOf(0));
+        clc_Logger_warn($rt_s(218), $rt_s(225), $rt_s(220));
+        clc_Logger_exit0($rt_s(218), $rt_s(225), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
-    $currentNote = $this.$treeView0.$findNote($allNotes, $currentId);
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
+    $currentNote = clc_AppState_treeView.$findNote($allNotes, $currentId);
     if ($currentNote === null) {
-        clc_Logger_exit($rt_s(217), $rt_s(224), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(218), $rt_s(225), jl_Boolean_valueOf(0));
         return 0;
     }
     $descendants = clcu_TreeOperations_collectDescendants($this, $allNotes, $currentId);
     $descendants.$size();
     var$5 = $currentNote.$getTitle();
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(225)), var$5), 34);
+    jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(226)), var$5), 34);
     $message = jl_StringBuilder_toString(var$6);
     if ($descendants.$size() > 0) {
         var$8 = $descendants.$size();
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $message), $rt_s(226)), var$8), $rt_s(227));
+        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $message), $rt_s(227)), var$8), $rt_s(228));
         $message = jl_StringBuilder_toString(var$6);
     }
     var$6 = jl_StringBuilder__init_();
     jl_StringBuilder_append1(jl_StringBuilder_append(var$6, $message), 63);
     var$6 = jl_StringBuilder_toString(var$6);
     if (window.confirm($rt_ustr(var$6)) ? 1 : 0) {
-        clcu_TreeOperations_deleteRecursive($this, $allNotes, $currentId, clcu_TreeOperations$deleteNote$lambda$_6_0__init_0($this, $descendants, $currentNote, $allNotes));
+        clcu_TreeOperations_deleteRecursive($this, $allNotes, $currentId, clcu_TreeOperations$deleteNote$lambda$_6_0__init_0($descendants, $currentNote, $allNotes));
         return 1;
     }
-    clc_Logger_exit($rt_s(217), $rt_s(224), jl_Boolean_valueOf(0));
+    clc_Logger_exit0($rt_s(218), $rt_s(225), jl_Boolean_valueOf(0));
     return 0;
 },
 clcu_TreeOperations_deleteRecursive = ($this, $allNotes, $noteId, $onComplete) => {
     let $descendants;
-    clc_Logger_enter($rt_s(217), $rt_s(228));
+    clc_Logger_enter($rt_s(218), $rt_s(229));
     $descendants = clcu_TreeOperations_collectDescendants($this, $allNotes, $noteId);
-    clcu_TreeOperations_deleteMultiple($this, $descendants, clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_0($this, $noteId, $onComplete));
+    clcu_TreeOperations_deleteMultiple($this, $descendants, clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_0($noteId, $onComplete));
 },
 clcu_TreeOperations_deleteMultiple = ($this, $noteIds, $onComplete) => {
     let $firstId, $remaining;
-    clc_Logger_enter($rt_s(217), $rt_s(229));
+    clc_Logger_enter($rt_s(218), $rt_s(230));
     if ($noteIds.$isEmpty()) {
-        clc_Logger_exit0($rt_s(217), $rt_s(229));
+        clc_Logger_exit($rt_s(218), $rt_s(230));
         $onComplete.$run();
         return;
     }
     $firstId = $noteIds.$get(0);
     $remaining = $noteIds.$subList(1, $noteIds.$size());
-    $this.$noteRepository.$delete($firstId, clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_0($this, $remaining, $onComplete), clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_0($this, $remaining, $onComplete));
+    clc_AppState_noteRepository.$delete($firstId, clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_0($this, $remaining, $onComplete), clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_0($this, $remaining, $onComplete));
 },
 clcu_TreeOperations_collectDescendants = ($this, $allNotes, $noteId) => {
     let $descendants;
@@ -4953,20 +5133,20 @@ clcu_TreeOperations_findNoteByTitle = ($this, $allNotes, $title) => {
 },
 clcu_TreeOperations_exportLibrary = $this => {
     let $currentId, $allNotes;
-    clc_Logger_enter($rt_s(217), $rt_s(230));
-    $currentId = $this.$treeView0.$getSelectedNoteId();
+    clc_Logger_enter($rt_s(218), $rt_s(231));
+    $currentId = clc_AppState_treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_warn($rt_s(217), $rt_s(230), $rt_s(219));
-        clc_Logger_exit($rt_s(217), $rt_s(230), jl_Boolean_valueOf(0));
+        clc_Logger_warn($rt_s(218), $rt_s(231), $rt_s(220));
+        clc_Logger_exit0($rt_s(218), $rt_s(231), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     $this.$libraryManager.$exportLibrary($currentId, $allNotes, clcu_TreeOperations$exportLibrary$lambda$_13_0__init_0());
-    clc_Logger_exit($rt_s(217), $rt_s(230), jl_Boolean_valueOf(1));
+    clc_Logger_exit0($rt_s(218), $rt_s(231), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_TreeOperations_importLibrary = $this => {
-    clc_Logger_enter($rt_s(217), $rt_s(231));
+    clc_Logger_enter($rt_s(218), $rt_s(232));
     clcu_TreeOperations_openFilePicker$js_body$_22(otji_JS_function(clcu_TreeOperations$importLibrary$lambda$_14_0__init_0($this), "onFileRead"));
     return 1;
 },
@@ -4977,138 +5157,102 @@ clcu_TreeOperations_lambda$importLibrary$18 = ($this, $content) => {
 clcu_TreeOperations_lambda$importLibrary$17 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(232)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(231), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(233)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(232), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(232)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(233)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
 },
 clcu_TreeOperations_lambda$importLibrary$16 = () => {
-    clc_Logger_info($rt_s(217), $rt_s(231), $rt_s(233));
+    clc_Logger_info($rt_s(218), $rt_s(232), $rt_s(234));
     clc_AppUtilities_refreshTreeView();
     window.alert("Library imported successfully!");
-    clc_Logger_exit($rt_s(217), $rt_s(231), jl_Boolean_valueOf(1));
+    clc_Logger_exit0($rt_s(218), $rt_s(232), jl_Boolean_valueOf(1));
 },
 clcu_TreeOperations_lambda$exportLibrary$15 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(234)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(230), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(235)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(231), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(234)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(235)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
 },
 clcu_TreeOperations_lambda$deleteMultiple$14 = ($this, $remaining, $onComplete, $error) => {
     let var$4;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(235)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(229), jl_StringBuilder_toString(var$4));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(236)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(230), jl_StringBuilder_toString(var$4));
     clcu_TreeOperations_deleteMultiple($this, $remaining, $onComplete);
 },
 clcu_TreeOperations_lambda$deleteMultiple$13 = ($this, $remaining, $onComplete) => {
     clcu_TreeOperations_deleteMultiple($this, $remaining, $onComplete);
 },
-clcu_TreeOperations_lambda$deleteRecursive$12 = ($this, $noteId, $onComplete) => {
-    $this.$noteRepository.$delete($noteId, clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_0($onComplete), clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1__init_0());
+clcu_TreeOperations_lambda$deleteRecursive$12 = ($noteId, $onComplete) => {
+    clc_AppState_noteRepository.$delete($noteId, clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_0($onComplete), clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1__init_0());
 },
 clcu_TreeOperations_lambda$deleteRecursive$11 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(235)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(228), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(236)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(229), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(235)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(236)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
 },
 clcu_TreeOperations_lambda$deleteRecursive$10 = $onComplete => {
-    clc_Logger_exit0($rt_s(217), $rt_s(228));
+    clc_Logger_exit($rt_s(218), $rt_s(229));
     $onComplete.$run();
 },
-clcu_TreeOperations_lambda$deleteNote$9 = ($this, $descendants, $currentNote, $allNotes) => {
+clcu_TreeOperations_lambda$deleteNote$9 = ($descendants, $currentNote, $allNotes) => {
     let var$4, var$5, $parent;
     var$4 = $descendants.$size();
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(236)), var$4), $rt_s(237));
-    clc_Logger_info($rt_s(217), $rt_s(224), jl_StringBuilder_toString(var$5));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(237)), var$4), $rt_s(238));
+    clc_Logger_info($rt_s(218), $rt_s(225), jl_StringBuilder_toString(var$5));
     clc_AppUtilities_refreshTreeView();
     if ($currentNote.$getParentId() !== null) {
-        $parent = $this.$treeView0.$findNote($allNotes, $currentNote.$getParentId());
+        $parent = clc_AppState_treeView.$findNote($allNotes, $currentNote.$getParentId());
         if ($parent !== null)
-            $this.$treeView0.$selectNote($parent.$getId());
+            clc_AppState_treeView.$selectNote($parent.$getId());
     }
-    clc_Logger_exit($rt_s(217), $rt_s(224), jl_Boolean_valueOf(1));
+    clc_Logger_exit0($rt_s(218), $rt_s(225), jl_Boolean_valueOf(1));
 },
 clcu_TreeOperations_lambda$moveNote$8 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(238)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(222), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(239)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(223), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(238)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(239)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
-},
-clcu_TreeOperations_lambda$moveNote$7 = $currentNote => {
-    let var$2, var$3;
-    var$2 = $currentNote.$getTitle();
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(239)), var$2);
-    clc_Logger_info($rt_s(217), $rt_s(222), jl_StringBuilder_toString(var$3));
-    clc_AppUtilities_refreshTreeView();
-    clc_Logger_exit($rt_s(217), $rt_s(222), jl_Boolean_valueOf(1));
 },
 clcu_TreeOperations_lambda$renameNote$6 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
     jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(240)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(221), jl_StringBuilder_toString(var$2));
+    clc_Logger_error($rt_s(218), $rt_s(222), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
     jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(240)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
 },
-clcu_TreeOperations_lambda$renameNote$5 = $currentNote => {
-    let var$2, var$3;
-    var$2 = $currentNote.$getTitle();
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(241)), var$2);
-    clc_Logger_info($rt_s(217), $rt_s(221), jl_StringBuilder_toString(var$3));
-    clc_AppUtilities_refreshTreeView();
-    clc_Logger_exit($rt_s(217), $rt_s(221), jl_Boolean_valueOf(1));
-},
 clcu_TreeOperations_lambda$createNewRoot$4 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(242)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(220), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(241)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(221), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(243)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(242)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
-},
-clcu_TreeOperations_lambda$createNewRoot$3 = $rootNote => {
-    let var$2, var$3;
-    var$2 = $rootNote.$getTitle();
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(244)), var$2);
-    clc_Logger_info($rt_s(217), $rt_s(220), jl_StringBuilder_toString(var$3));
-    clc_AppUtilities_refreshTreeView();
-    clc_Logger_exit($rt_s(217), $rt_s(220), jl_Boolean_valueOf(1));
 },
 clcu_TreeOperations_lambda$appendChild$2 = $error => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(245)), $error);
-    clc_Logger_error($rt_s(217), $rt_s(218), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(243)), $error);
+    clc_Logger_error($rt_s(218), $rt_s(219), jl_StringBuilder_toString(var$2));
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(243)), $error);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(242)), $error);
     window.alert($rt_ustr(jl_StringBuilder_toString(var$3)));
-},
-clcu_TreeOperations_lambda$appendChild$1 = $childNote => {
-    let var$2, var$3;
-    var$2 = $childNote.$getTitle();
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(246)), var$2);
-    clc_Logger_info($rt_s(217), $rt_s(218), jl_StringBuilder_toString(var$3));
-    clc_AppUtilities_refreshTreeView();
-    clc_Logger_exit($rt_s(217), $rt_s(218), jl_Boolean_valueOf(1));
 },
 clcu_TreeOperations_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
     let $key, $handled, var$4;
@@ -5122,37 +5266,37 @@ clcu_TreeOperations_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
         var$4 = (-1);
         switch ($key.$hashCode0()) {
             case 68:
-                if (!$key.$equals($rt_s(56)))
+                if (!$key.$equals($rt_s(57)))
                     break a;
                 var$4 = 4;
                 break a;
             case 69:
-                if (!$key.$equals($rt_s(247)))
+                if (!$key.$equals($rt_s(244)))
                     break a;
                 var$4 = 5;
                 break a;
             case 73:
-                if (!$key.$equals($rt_s(248)))
+                if (!$key.$equals($rt_s(245)))
                     break a;
                 var$4 = 6;
                 break a;
             case 77:
-                if (!$key.$equals($rt_s(249)))
+                if (!$key.$equals($rt_s(246)))
                     break a;
                 var$4 = 3;
                 break a;
             case 78:
-                if (!$key.$equals($rt_s(190)))
+                if (!$key.$equals($rt_s(191)))
                     break a;
                 var$4 = 1;
                 break a;
             case 97:
-                if (!$key.$equals($rt_s(250)))
+                if (!$key.$equals($rt_s(247)))
                     break a;
                 var$4 = 0;
                 break a;
             case 114:
-                if (!$key.$equals($rt_s(251)))
+                if (!$key.$equals($rt_s(248)))
                     break a;
                 var$4 = 2;
                 break a;
@@ -5226,19 +5370,119 @@ jur_AheadFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_AheadFSet_getName = $this => {
-    return $rt_s(252);
+    return $rt_s(249);
+};
+function clcu_Modal() {
+    let a = this; jl_Object.call(a);
+    a.$overlay = null;
+    a.$content0 = null;
+    a.$isOpen = 0;
+    a.$previouslyFocused = null;
+}
+let clcu_Modal__init_ = $this => {
+    jl_Object__init_($this);
+    $this.$isOpen = 0;
 },
-clc_LemmaNetApp$initializeTreeView$lambda$_4_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$initializeTreeView$lambda$_4_0__init_ = var$0 => {
+clcu_Modal_createModal = $this => {
+    clc_Logger_enter($rt_s(250), $rt_s(251));
+    $this.$overlay = document.createElement("div");
+    $this.$overlay.classList.add("modal-overlay");
+    $this.$overlay.style["display"] = "none";
+    $this.$content0 = document.createElement("div");
+    $this.$content0.classList.add("modal-content");
+    $this.$buildContent();
+    $this.$overlay.appendChild($this.$content0);
+    $this.$setupEventHandlers();
+    document.body.appendChild($this.$overlay);
+    clc_Logger_exit($rt_s(250), $rt_s(251));
+},
+clcu_Modal_setupEventHandlers = $this => {
+    let var$1, var$2, var$3, var$4;
+    var$1 = $this.$overlay;
+    var$2 = clcu_Modal$setupEventHandlers$lambda$_3_0__init_0($this);
+    var$1.addEventListener("click", otji_JS_function(var$2, "handleEvent"));
+    var$3 = $this.$overlay;
+    var$4 = clcu_Modal$setupEventHandlers$lambda$_3_1__init_0($this);
+    var$3.addEventListener("keydown", otji_JS_function(var$4, "handleEvent"));
+},
+clcu_Modal_open = $this => {
+    if ($this.$isOpen)
+        return;
+    clc_Logger_info($rt_s(250), $rt_s(252), $rt_s(253));
+    $this.$previouslyFocused = document.activeElement;
+    $this.$overlay.style["display"] = "flex";
+    $this.$isOpen = 1;
+    $this.$onOpen();
+},
+clcu_Modal_close = $this => {
+    if (!$this.$isOpen)
+        return;
+    clc_Logger_info($rt_s(250), $rt_s(254), $rt_s(255));
+    $this.$overlay.style["display"] = "none";
+    $this.$isOpen = 0;
+    if ($this.$previouslyFocused !== null)
+        $this.$previouslyFocused.focus();
+    $this.$onClose();
+},
+clcu_Modal_lambda$setupEventHandlers$1 = ($this, $evt) => {
+    let $keyEvent;
+    $keyEvent = $evt;
+    if ($rt_s(256).$equals($rt_str($keyEvent.key))) {
+        $this.$close();
+        $evt.preventDefault();
+    }
+},
+clcu_Modal_lambda$setupEventHandlers$0 = ($this, $evt) => {
+    if ($evt.target === $this.$overlay)
+        $this.$close();
+};
+function clcs_UndoTreeRepository$save$lambda$_1_0() {
+    let a = this; jl_Object.call(a);
+    a.$_053 = null;
+    a.$_120 = null;
+}
+let clcs_UndoTreeRepository$save$lambda$_1_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
+    var$0.$_053 = var$1;
+    var$0.$_120 = var$2;
 },
-clc_LemmaNetApp$initializeTreeView$lambda$_4_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$initializeTreeView$lambda$_4_0();
-    clc_LemmaNetApp$initializeTreeView$lambda$_4_0__init_(var_0);
-    return var_0;
+clcs_UndoTreeRepository$save$lambda$_1_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_UndoTreeRepository$save$lambda$_1_0();
+    clcs_UndoTreeRepository$save$lambda$_1_0__init_(var_2, var_0, var_1);
+    return var_2;
 },
-clc_LemmaNetApp$initializeTreeView$lambda$_4_0_run = var$0 => {
-    clc_LemmaNetApp_lambda$initializeTreeView$3();
+clcs_UndoTreeRepository$save$lambda$_1_0_apply0 = (var$0, var$1) => {
+    return clcs_UndoTreeRepository$save$lambda$_1_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_UndoTreeRepository$save$lambda$_1_0_apply = (var$0, var$1) => {
+    return clcs_UndoTreeRepository_lambda$save$0(var$0.$_053, var$0.$_120, var$1);
+},
+clcs_UndoTreeRepository$save$lambda$_1_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
+function clcs_AttachmentRepository$save$lambda$_1_0() {
+    let a = this; jl_Object.call(a);
+    a.$_031 = null;
+    a.$_110 = null;
+}
+let clcs_AttachmentRepository$save$lambda$_1_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_031 = var$1;
+    var$0.$_110 = var$2;
+},
+clcs_AttachmentRepository$save$lambda$_1_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_AttachmentRepository$save$lambda$_1_0();
+    clcs_AttachmentRepository$save$lambda$_1_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcs_AttachmentRepository$save$lambda$_1_0_apply0 = (var$0, var$1) => {
+    return clcs_AttachmentRepository$save$lambda$_1_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_AttachmentRepository$save$lambda$_1_0_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$save$0(var$0.$_031, var$0.$_110, var$1);
+},
+clcs_AttachmentRepository$save$lambda$_1_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jur_NonCapJointSet = $rt_classWithoutFields(jur_JointSet),
 jur_NonCapJointSet__init_ = ($this, $children, $fSet) => {
@@ -5267,9 +5511,9 @@ jur_NonCapJointSet_matches = ($this, $stringIndex, $testString, $matchResult) =>
         $i = $i + 1 | 0;
     }
     return $shift;
-};
-let jur_NonCapJointSet_getName = $this => {
-    return $rt_s(253);
+},
+jur_NonCapJointSet_getName = $this => {
+    return $rt_s(257);
 },
 jur_NonCapJointSet_hasConsumed = ($this, $matchResult) => {
     let $cons;
@@ -5305,7 +5549,7 @@ jur_AtomicJointSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
 },
 jur_AtomicJointSet_getName = $this => {
-    return $rt_s(253);
+    return $rt_s(257);
 },
 jur_PositiveLookAhead = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_PositiveLookAhead__init_ = ($this, $children, $fSet) => {
@@ -5333,7 +5577,26 @@ jur_PositiveLookAhead_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PositiveLookAhead_getName = $this => {
-    return $rt_s(254);
+    return $rt_s(258);
+};
+function clcs_AttachmentRepository$save$lambda$_1_1() {
+    jl_Object.call(this);
+    this.$_046 = null;
+}
+let clcs_AttachmentRepository$save$lambda$_1_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_046 = var$1;
+},
+clcs_AttachmentRepository$save$lambda$_1_1__init_0 = var_0 => {
+    let var_1 = new clcs_AttachmentRepository$save$lambda$_1_1();
+    clcs_AttachmentRepository$save$lambda$_1_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_AttachmentRepository$save$lambda$_1_1_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$save$1(var$0.$_046, var$1);
+},
+clcs_AttachmentRepository$save$lambda$_1_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jur_NegativeLookAhead = $rt_classWithoutFields(jur_AtomicJointSet),
 jur_NegativeLookAhead__init_ = ($this, $children, $fSet) => {
@@ -5362,37 +5625,7 @@ jur_NegativeLookAhead_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_NegativeLookAhead_getName = $this => {
-    return $rt_s(255);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0();
-    clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0_accept(var$0, var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$7(var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1();
-    clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1_accept(var$0, var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$8(var$1);
+    return $rt_s(259);
 },
 jlr_Array = $rt_classWithoutFields(),
 jlr_Array_getLength = var$1 => {
@@ -5417,8 +5650,55 @@ jlr_Array_newInstanceImpl = (var$1, var$2) => {
         ;
     }
     return $rt_createArray(var$1, var$2);
+};
+function clcs_NoteRepository$get$lambda$_4_0() {
+    let a = this; jl_Object.call(a);
+    a.$_048 = null;
+    a.$_118 = null;
+    a.$_25 = null;
+    a.$_31 = null;
+}
+let clcs_NoteRepository$get$lambda$_4_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
+    jl_Object__init_(var$0);
+    var$0.$_048 = var$1;
+    var$0.$_118 = var$2;
+    var$0.$_25 = var$3;
+    var$0.$_31 = var$4;
+},
+clcs_NoteRepository$get$lambda$_4_0__init_0 = (var_0, var_1, var_2, var_3) => {
+    let var_4 = new clcs_NoteRepository$get$lambda$_4_0();
+    clcs_NoteRepository$get$lambda$_4_0__init_(var_4, var_0, var_1, var_2, var_3);
+    return var_4;
+},
+clcs_NoteRepository$get$lambda$_4_0_apply0 = (var$0, var$1) => {
+    return clcs_NoteRepository$get$lambda$_4_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_NoteRepository$get$lambda$_4_0_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$get$4(var$0.$_048, var$0.$_118, var$0.$_25, var$0.$_31, var$1);
+},
+clcs_NoteRepository$get$lambda$_4_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 clcu_TreeOperations$FileContentCallback = $rt_classWithoutFields(0);
+function clcs_NoteRepository$get$lambda$_4_1() {
+    jl_Object.call(this);
+    this.$_041 = null;
+}
+let clcs_NoteRepository$get$lambda$_4_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_041 = var$1;
+},
+clcs_NoteRepository$get$lambda$_4_1__init_0 = var_0 => {
+    let var_1 = new clcs_NoteRepository$get$lambda$_4_1();
+    clcs_NoteRepository$get$lambda$_4_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_NoteRepository$get$lambda$_4_1_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$get$5(var$0.$_041, var$1);
+},
+clcs_NoteRepository$get$lambda$_4_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
 function otcit_DoubleAnalyzer$Result() {
     let a = this; jl_Object.call(a);
     a.$mantissa = Long_ZERO;
@@ -5456,6 +5736,16 @@ ju_AbstractCollection__init_ = $this => {
 },
 ju_AbstractCollection_isEmpty = $this => {
     return $this.$size() ? 0 : 1;
+},
+ju_AbstractCollection_contains = ($this, $o) => {
+    let $iter, $e;
+    $iter = $this.$iterator();
+    while ($iter.$hasNext()) {
+        $e = $iter.$next();
+        if (ju_Objects_equals($e, $o))
+            return 1;
+    }
+    return 0;
 },
 ju_AbstractCollection_toArray = ($this, $a) => {
     let var$2, $i, var$4, $iter;
@@ -5499,14 +5789,14 @@ ju_AbstractCollection_toString = $this => {
     if ($iter.$hasNext()) {
         $e = $iter.$next();
         if ($e === $this)
-            $e = $rt_s(256);
+            $e = $rt_s(260);
         $sb.$append($e);
     }
     while ($iter.$hasNext()) {
         $e = $iter.$next();
-        var$4 = $sb.$append12($rt_s(257));
+        var$4 = $sb.$append12($rt_s(261));
         if ($e === $this)
-            $e = $rt_s(256);
+            $e = $rt_s(260);
         var$4.$append($e);
     }
     $sb.$append0(93);
@@ -5516,7 +5806,7 @@ otci_IntegerUtil = $rt_classWithoutFields(),
 otci_IntegerUtil_toUnsignedLogRadixString = ($value, $radixLog2) => {
     let $radix, $mask, $sz, $chars, $pos, $target, var$9, $target_0;
     if (!$value)
-        return $rt_s(258);
+        return $rt_s(262);
     $radix = 1 << $radixLog2;
     $mask = $radix - 1 | 0;
     $sz = (((32 - jl_Integer_numberOfLeadingZeros($value) | 0) + $radixLog2 | 0) - 1 | 0) / $radixLog2 | 0;
@@ -5535,7 +5825,7 @@ otci_IntegerUtil_toUnsignedLogRadixString = ($value, $radixLog2) => {
 otci_IntegerUtil_toUnsignedLogRadixString0 = ($value, $radixLog2) => {
     let $radix, $mask, $sz, $chars, $pos, $target, var$9, $target_0;
     if (Long_eq($value, Long_ZERO))
-        return $rt_s(258);
+        return $rt_s(262);
     $radix = 1 << $radixLog2;
     $mask = $radix - 1 | 0;
     $sz = (((64 - jl_Long_numberOfLeadingZeros($value) | 0) + $radixLog2 | 0) - 1 | 0) / $radixLog2 | 0;
@@ -5588,7 +5878,7 @@ jur_LeafQuantifierSet_matches = ($this, $stringIndex, $testString, $matchResult)
     return var$5;
 },
 jur_LeafQuantifierSet_getName = $this => {
-    return $rt_s(259);
+    return $rt_s(263);
 },
 jur_AltQuantifierSet = $rt_classWithoutFields(jur_LeafQuantifierSet),
 jur_AltQuantifierSet__init_ = ($this, $innerSet, $next, $type) => {
@@ -5628,7 +5918,26 @@ jur_PossessiveAltQuantifierSet_matches = ($this, $stringIndex, $testString, $mat
     }
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 },
-otjc_JSObjects = $rt_classWithoutFields(),
+otjc_JSObjects = $rt_classWithoutFields();
+function clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0() {
+    jl_Object.call(this);
+    this.$_04 = null;
+}
+let clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_04 = var$1;
+},
+clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0__init_0 = var_0 => {
+    let var_1 = new clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0();
+    clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0__init_(var_1, var_0);
+    return var_1;
+},
+clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0_handleEvent = (var$0, var$1) => {
+    clce_UndoTreeManager_lambda$setupKeyboardHandler$6(var$0.$_04, var$1);
+},
+clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
+},
 otji_JS = $rt_classWithoutFields(),
 otji_JS_unwrapArray = ($type, $array) => {
     let $result, $i, var$5;
@@ -5675,10 +5984,10 @@ otji_JSWrapper$_clinit_$lambda$_33_0_accept$exported$0 = (var$0, var$1) => {
 };
 function jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$039 = null;
+    this.$this$041 = null;
 }
 let jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1__init_ = ($this, $this$0) => {
-    $this.$this$039 = $this$0;
+    $this.$this$041 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1__init_0 = var_0 => {
@@ -5692,13 +6001,13 @@ jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1_contains = ($this, $ch) =
 clcu_TreeView$ClickHandler = $rt_classWithoutFields(0);
 function clcu_TreeView$createNodeElement$lambda$_8_0() {
     let a = this; jl_Object.call(a);
-    a.$_047 = null;
-    a.$_114 = null;
+    a.$_060 = null;
+    a.$_122 = null;
 }
 let clcu_TreeView$createNodeElement$lambda$_8_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_047 = var$1;
-    var$0.$_114 = var$2;
+    var$0.$_060 = var$1;
+    var$0.$_122 = var$2;
 },
 clcu_TreeView$createNodeElement$lambda$_8_0__init_0 = (var_0, var_1) => {
     let var_2 = new clcu_TreeView$createNodeElement$lambda$_8_0();
@@ -5706,7 +6015,7 @@ clcu_TreeView$createNodeElement$lambda$_8_0__init_0 = (var_0, var_1) => {
     return var_2;
 },
 clcu_TreeView$createNodeElement$lambda$_8_0_onClick = var$0 => {
-    clcu_TreeView_lambda$createNodeElement$0(var$0.$_047, var$0.$_114);
+    clcu_TreeView_lambda$createNodeElement$0(var$0.$_060, var$0.$_122);
 },
 clcu_TreeView$createNodeElement$lambda$_8_0_onClick$exported$0 = var$0 => {
     var$0.$onClick();
@@ -5853,13 +6162,13 @@ otciu_UnicodeHelper_extractRle = $encoded => {
 clcu_TreeView$ContextMenuHandler = $rt_classWithoutFields(0);
 function clcu_TreeView$createNodeElement$lambda$_8_1() {
     let a = this; jl_Object.call(a);
-    a.$_015 = null;
-    a.$_13 = null;
+    a.$_025 = null;
+    a.$_16 = null;
 }
 let clcu_TreeView$createNodeElement$lambda$_8_1__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_015 = var$1;
-    var$0.$_13 = var$2;
+    var$0.$_025 = var$1;
+    var$0.$_16 = var$2;
 },
 clcu_TreeView$createNodeElement$lambda$_8_1__init_0 = (var_0, var_1) => {
     let var_2 = new clcu_TreeView$createNodeElement$lambda$_8_1();
@@ -5867,7 +6176,7 @@ clcu_TreeView$createNodeElement$lambda$_8_1__init_0 = (var_0, var_1) => {
     return var_2;
 },
 clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu = (var$0, var$1) => {
-    clcu_TreeView_lambda$createNodeElement$1(var$0.$_015, var$0.$_13, var$1);
+    clcu_TreeView_lambda$createNodeElement$1(var$0.$_025, var$0.$_16, var$1);
 },
 clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu$exported$0 = (var$0, var$1) => {
     var$0.$onContextMenu(var$1);
@@ -5968,7 +6277,7 @@ jur_PositiveLookBehind_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PositiveLookBehind_getName = $this => {
-    return $rt_s(260);
+    return $rt_s(264);
 };
 function jur_SequenceSet() {
     let a = this; jur_LeafSet.call(a);
@@ -6031,7 +6340,7 @@ jur_SequenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$string0;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(261)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(265)), var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_SequenceSet_first = ($this, $set) => {
@@ -6365,66 +6674,82 @@ jur_UCIRangeSet_accepts = ($this, $strIndex, $testString) => {
 },
 jur_UCIRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt2 ? $rt_s(16) : $rt_s(17);
+    var$1 = !$this.$alt2 ? $rt_s(17) : $rt_s(18);
     var$2 = $this.$chars1.$toString();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(262)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(266)), var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 };
-function clcs_NoteRepository$get$lambda$_3_0() {
-    let a = this; jl_Object.call(a);
-    a.$_01 = null;
-    a.$_1 = null;
-    a.$_2 = null;
-    a.$_3 = null;
+function ji_FilterOutputStream() {
+    ji_OutputStream.call(this);
+    this.$out2 = null;
 }
-let clcs_NoteRepository$get$lambda$_3_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
-    jl_Object__init_(var$0);
-    var$0.$_01 = var$1;
-    var$0.$_1 = var$2;
-    var$0.$_2 = var$3;
-    var$0.$_3 = var$4;
+let ji_FilterOutputStream__init_ = ($this, $out) => {
+    ji_OutputStream__init_($this);
+    $this.$out2 = $out;
 },
-clcs_NoteRepository$get$lambda$_3_0__init_0 = (var_0, var_1, var_2, var_3) => {
-    let var_4 = new clcs_NoteRepository$get$lambda$_3_0();
-    clcs_NoteRepository$get$lambda$_3_0__init_(var_4, var_0, var_1, var_2, var_3);
-    return var_4;
-},
-clcs_NoteRepository$get$lambda$_3_0_apply0 = (var$0, var$1) => {
-    return clcs_NoteRepository$get$lambda$_3_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
-},
-clcs_NoteRepository$get$lambda$_3_0_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$get$4(var$0.$_01, var$0.$_1, var$0.$_2, var$0.$_3, var$1);
-},
-clcs_NoteRepository$get$lambda$_3_0_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+ji_FilterOutputStream__init_0 = var_0 => {
+    let var_1 = new ji_FilterOutputStream();
+    ji_FilterOutputStream__init_(var_1, var_0);
+    return var_1;
 };
-function clcs_NoteRepository$get$lambda$_3_1() {
-    jl_Object.call(this);
-    this.$_046 = null;
+function ji_PrintStream() {
+    let a = this; ji_FilterOutputStream.call(a);
+    a.$autoFlush = 0;
+    a.$sb = null;
+    a.$buffer0 = null;
+    a.$charset = null;
 }
-let clcs_NoteRepository$get$lambda$_3_1__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_046 = var$1;
+let ji_PrintStream__init_0 = ($this, $out, $autoFlush) => {
+    ji_FilterOutputStream__init_($this, $out);
+    $this.$sb = jl_StringBuilder__init_();
+    $this.$buffer0 = $rt_createCharArray(32);
+    $this.$autoFlush = $autoFlush;
+    jnci_UTF8Charset_$callClinit();
+    $this.$charset = jnci_UTF8Charset_INSTANCE;
 },
-clcs_NoteRepository$get$lambda$_3_1__init_0 = var_0 => {
-    let var_1 = new clcs_NoteRepository$get$lambda$_3_1();
-    clcs_NoteRepository$get$lambda$_3_1__init_(var_1, var_0);
+ji_PrintStream__init_1 = (var_0, var_1) => {
+    let var_2 = new ji_PrintStream();
+    ji_PrintStream__init_0(var_2, var_0, var_1);
+    return var_2;
+},
+ji_PrintStream__init_ = ($this, $out) => {
+    ji_PrintStream__init_0($this, $out, 0);
+},
+ji_PrintStream__init_2 = var_0 => {
+    let var_1 = new ji_PrintStream();
+    ji_PrintStream__init_(var_1, var_0);
     return var_1;
 },
-clcs_NoteRepository$get$lambda$_3_1_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$get$5(var$0.$_046, var$1);
+otcic_JsConsolePrintStream = $rt_classWithoutFields(ji_PrintStream),
+otcic_JsConsolePrintStream__init_ = $this => {
+    ji_PrintStream__init_($this, ji_ByteArrayOutputStream__init_1());
 },
-clcs_NoteRepository$get$lambda$_3_1_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+otcic_JsConsolePrintStream_println = ($this, $s) => {
+    $this.$print($s);
+    $this.$print($rt_s(267));
+},
+otcic_JSStdoutPrintStream = $rt_classWithoutFields(otcic_JsConsolePrintStream),
+otcic_JSStdoutPrintStream__init_ = $this => {
+    otcic_JsConsolePrintStream__init_($this);
+},
+otcic_JSStdoutPrintStream__init_0 = () => {
+    let var_0 = new otcic_JSStdoutPrintStream();
+    otcic_JSStdoutPrintStream__init_(var_0);
+    return var_0;
+},
+otcic_JSStdoutPrintStream_print = ($this, $s) => {
+    if ($s === null)
+        $s = $rt_s(22);
+    $rt_putStdout($rt_ustr($s));
 };
 function clcs_SettingsRepository$get$lambda$_1_1() {
     jl_Object.call(this);
-    this.$_09 = null;
+    this.$_016 = null;
 }
 let clcs_SettingsRepository$get$lambda$_1_1__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_09 = var$1;
+    var$0.$_016 = var$1;
 },
 clcs_SettingsRepository$get$lambda$_1_1__init_0 = var_0 => {
     let var_1 = new clcs_SettingsRepository$get$lambda$_1_1();
@@ -6432,20 +6757,20 @@ clcs_SettingsRepository$get$lambda$_1_1__init_0 = var_0 => {
     return var_1;
 },
 clcs_SettingsRepository$get$lambda$_1_1_apply = (var$0, var$1) => {
-    return clcs_SettingsRepository_lambda$get$1(var$0.$_09, var$1);
+    return clcs_SettingsRepository_lambda$get$1(var$0.$_016, var$1);
 },
 clcs_SettingsRepository$get$lambda$_1_1_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function clcs_SettingsRepository$get$lambda$_1_0() {
     let a = this; jl_Object.call(a);
-    a.$_027 = null;
-    a.$_18 = null;
+    a.$_038 = null;
+    a.$_112 = null;
 }
 let clcs_SettingsRepository$get$lambda$_1_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_027 = var$1;
-    var$0.$_18 = var$2;
+    var$0.$_038 = var$1;
+    var$0.$_112 = var$2;
 },
 clcs_SettingsRepository$get$lambda$_1_0__init_0 = (var_0, var_1) => {
     let var_2 = new clcs_SettingsRepository$get$lambda$_1_0();
@@ -6456,18 +6781,18 @@ clcs_SettingsRepository$get$lambda$_1_0_apply0 = (var$0, var$1) => {
     return clcs_SettingsRepository$get$lambda$_1_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
 },
 clcs_SettingsRepository$get$lambda$_1_0_apply = (var$0, var$1) => {
-    return clcs_SettingsRepository_lambda$get$0(var$0.$_027, var$0.$_18, var$1);
+    return clcs_SettingsRepository_lambda$get$0(var$0.$_038, var$0.$_112, var$1);
 },
 clcs_SettingsRepository$get$lambda$_1_0_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_0() {
     jl_Object.call(this);
-    this.$_037 = null;
+    this.$_051 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_037 = var$1;
+    var$0.$_051 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_0();
@@ -6475,7 +6800,7 @@ clcu_TreeView$handleContextMenu$lambda$_11_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_0_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$2(var$0.$_037);
+    clcu_TreeView_lambda$handleContextMenu$2(var$0.$_051);
 },
 juf_Function = $rt_classWithoutFields(0);
 function jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1() {
@@ -6493,14 +6818,45 @@ jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1__init_0 = var_0 => {
 },
 jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1_contains = ($this, $ch) => {
     return jl_Character_isJavaIdentifierPart($ch);
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1 = $rt_classWithoutFields(),
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1__init_0 = () => {
+    let var_0 = new clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1();
+    clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1__init_(var_0);
+    return var_0;
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1_accept0 = (var$0, var$1) => {
+    clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1_accept(var$0, var$1);
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1_accept = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$handleUpload$6(var$1);
+};
+function clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0() {
+    jl_Object.call(this);
+    this.$_08 = null;
+}
+let clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_08 = var$1;
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0__init_0 = var_0 => {
+    let var_1 = new clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0();
+    clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0_run = var$0 => {
+    clcu_AttachmentPanel_lambda$handleUpload$5(var$0.$_08);
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_4() {
     jl_Object.call(this);
-    this.$_014 = null;
+    this.$_023 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_4__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_014 = var$1;
+    var$0.$_023 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_4__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_4();
@@ -6508,15 +6864,15 @@ clcu_TreeView$handleContextMenu$lambda$_11_4__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_4_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$6(var$0.$_014);
+    clcu_TreeView_lambda$handleContextMenu$6(var$0.$_023);
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_3() {
     jl_Object.call(this);
-    this.$_07 = null;
+    this.$_011 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_3__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_07 = var$1;
+    var$0.$_011 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_3__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_3();
@@ -6524,15 +6880,15 @@ clcu_TreeView$handleContextMenu$lambda$_11_3__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_3_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$5(var$0.$_07);
+    clcu_TreeView_lambda$handleContextMenu$5(var$0.$_011);
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_2() {
     jl_Object.call(this);
-    this.$_026 = null;
+    this.$_036 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_2__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_026 = var$1;
+    var$0.$_036 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_2__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_2();
@@ -6540,15 +6896,15 @@ clcu_TreeView$handleContextMenu$lambda$_11_2__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_2_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$4(var$0.$_026);
+    clcu_TreeView_lambda$handleContextMenu$4(var$0.$_036);
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_1() {
     jl_Object.call(this);
-    this.$_020 = null;
+    this.$_032 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_1__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_020 = var$1;
+    var$0.$_032 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_1__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_1();
@@ -6556,7 +6912,7 @@ clcu_TreeView$handleContextMenu$lambda$_11_1__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_1_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$3(var$0.$_020);
+    clcu_TreeView_lambda$handleContextMenu$3(var$0.$_032);
 },
 otp_Platform = $rt_classWithoutFields(),
 otp_Platform_clone = var$1 => {
@@ -6593,13 +6949,77 @@ otp_Platform_getArrayItem = $cls => {
 otp_Platform_getName = $cls => {
     return $rt_str($cls.$meta.name);
 };
+function jnc_Charset() {
+    let a = this; jl_Object.call(a);
+    a.$canonicalName = null;
+    a.$aliases = null;
+}
+let jnc_Charset__init_ = ($this, $canonicalName, $aliases) => {
+    let var$3, var$4, var$5, $alias;
+    var$3 = $aliases.data;
+    jl_Object__init_($this);
+    jnc_Charset_checkCanonicalName($canonicalName);
+    var$4 = var$3.length;
+    var$5 = 0;
+    while (var$5 < var$4) {
+        $alias = var$3[var$5];
+        jnc_Charset_checkCanonicalName($alias);
+        var$5 = var$5 + 1 | 0;
+    }
+    $this.$canonicalName = $canonicalName;
+    $this.$aliases = $aliases.$clone0();
+},
+jnc_Charset_checkCanonicalName = $name => {
+    let $i, $c;
+    if ($name.$isEmpty())
+        $rt_throw(jnc_IllegalCharsetNameException__init_($name));
+    if (!jnc_Charset_isValidCharsetStart($name.$charAt(0)))
+        $rt_throw(jnc_IllegalCharsetNameException__init_($name));
+    $i = 1;
+    while ($i < $name.$length()) {
+        a: {
+            $c = $name.$charAt($i);
+            switch ($c) {
+                case 43:
+                case 45:
+                case 46:
+                case 58:
+                case 95:
+                    break;
+                default:
+                    if (jnc_Charset_isValidCharsetStart($c))
+                        break a;
+                    else
+                        $rt_throw(jnc_IllegalCharsetNameException__init_($name));
+            }
+        }
+        $i = $i + 1 | 0;
+    }
+},
+jnc_Charset_isValidCharsetStart = $c => {
+    let var$2;
+    a: {
+        b: {
+            if (!($c >= 48 && $c <= 57) && !($c >= 97 && $c <= 122)) {
+                if ($c < 65)
+                    break b;
+                if ($c > 90)
+                    break b;
+            }
+            var$2 = 1;
+            break a;
+        }
+        var$2 = 0;
+    }
+    return var$2;
+};
 function clcu_TreeView$handleContextMenu$lambda$_11_6() {
     jl_Object.call(this);
-    this.$_011 = null;
+    this.$_018 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_6__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_011 = var$1;
+    var$0.$_018 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_6__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_6();
@@ -6607,15 +7027,15 @@ clcu_TreeView$handleContextMenu$lambda$_11_6__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_6_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$8(var$0.$_011);
+    clcu_TreeView_lambda$handleContextMenu$8(var$0.$_018);
 };
 function clcu_TreeView$handleContextMenu$lambda$_11_5() {
     jl_Object.call(this);
-    this.$_041 = null;
+    this.$_054 = null;
 }
 let clcu_TreeView$handleContextMenu$lambda$_11_5__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_041 = var$1;
+    var$0.$_054 = var$1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_5__init_0 = var_0 => {
     let var_1 = new clcu_TreeView$handleContextMenu$lambda$_11_5();
@@ -6623,7 +7043,7 @@ clcu_TreeView$handleContextMenu$lambda$_11_5__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeView$handleContextMenu$lambda$_11_5_run = var$0 => {
-    clcu_TreeView_lambda$handleContextMenu$7(var$0.$_041);
+    clcu_TreeView_lambda$handleContextMenu$7(var$0.$_054);
 };
 function jl_Boolean() {
     jl_Object.call(this);
@@ -6652,7 +7072,7 @@ jl_Boolean_valueOf = $value => {
 },
 jl_Boolean_toString = $value => {
     jl_Boolean_$callClinit();
-    return !$value ? $rt_s(263) : $rt_s(264);
+    return !$value ? $rt_s(268) : $rt_s(269);
 },
 jl_Boolean_toString0 = $this => {
     return jl_Boolean_toString($this.$value3);
@@ -6661,6 +7081,36 @@ jl_Boolean__clinit_ = () => {
     jl_Boolean_TRUE = jl_Boolean__init_(1);
     jl_Boolean_FALSE = jl_Boolean__init_(0);
     jl_Boolean_TYPE = $rt_cls($rt_booleancls);
+},
+jl_IllegalArgumentException = $rt_classWithoutFields(jl_RuntimeException),
+jl_IllegalArgumentException__init_1 = $this => {
+    jl_RuntimeException__init_($this);
+},
+jl_IllegalArgumentException__init_0 = () => {
+    let var_0 = new jl_IllegalArgumentException();
+    jl_IllegalArgumentException__init_1(var_0);
+    return var_0;
+},
+jl_IllegalArgumentException__init_ = ($this, $message) => {
+    jl_RuntimeException__init_0($this, $message);
+},
+jl_IllegalArgumentException__init_2 = var_0 => {
+    let var_1 = new jl_IllegalArgumentException();
+    jl_IllegalArgumentException__init_(var_1, var_0);
+    return var_1;
+};
+function jnc_IllegalCharsetNameException() {
+    jl_IllegalArgumentException.call(this);
+    this.$charsetName = null;
+}
+let jnc_IllegalCharsetNameException__init_0 = ($this, $charsetName) => {
+    jl_IllegalArgumentException__init_1($this);
+    $this.$charsetName = $charsetName;
+},
+jnc_IllegalCharsetNameException__init_ = var_0 => {
+    let var_1 = new jnc_IllegalCharsetNameException();
+    jnc_IllegalCharsetNameException__init_0(var_1, var_0);
+    return var_1;
 },
 otji_JSWrapper$_clinit_$lambda$_33_1 = $rt_classWithoutFields(),
 otji_JSWrapper$_clinit_$lambda$_33_1__init_ = var$0 => {
@@ -6692,24 +7142,22 @@ function clcu_StatusBar() {
     a.$titleElement = null;
 }
 let clcu_StatusBar__init_ = $this => {
+    let $document;
     jl_Object__init_($this);
+    clc_Logger_enter($rt_s(270), $rt_s(271));
+    $document = window.document;
+    $this.$statusElement = $document.getElementById("save-status");
+    $this.$titleElement = $document.getElementById("note-title");
+    if ($this.$statusElement === null)
+        clc_Logger_warn($rt_s(270), $rt_s(271), $rt_s(272));
+    if ($this.$titleElement === null)
+        clc_Logger_warn($rt_s(270), $rt_s(271), $rt_s(273));
+    clc_Logger_exit($rt_s(270), $rt_s(271));
 },
 clcu_StatusBar__init_0 = () => {
     let var_0 = new clcu_StatusBar();
     clcu_StatusBar__init_(var_0);
     return var_0;
-},
-clcu_StatusBar_initialize = $this => {
-    let $document;
-    clc_Logger_enter($rt_s(265), $rt_s(266));
-    $document = window.document;
-    $this.$statusElement = $document.getElementById("save-status");
-    $this.$titleElement = $document.getElementById("note-title");
-    if ($this.$statusElement === null)
-        clc_Logger_warn($rt_s(265), $rt_s(266), $rt_s(267));
-    if ($this.$titleElement === null)
-        clc_Logger_warn($rt_s(265), $rt_s(266), $rt_s(268));
-    clc_Logger_exit0($rt_s(265), $rt_s(266));
 },
 clcu_StatusBar_setTitle = ($this, $title) => {
     if ($this.$titleElement !== null)
@@ -6718,19 +7166,13 @@ clcu_StatusBar_setTitle = ($this, $title) => {
 clcu_StatusBar_setSaving = $this => {
     if ($this.$statusElement !== null) {
         $this.$statusElement.textContent = "Saving...";
-        clcu_StatusBar_setClassName$js_body$_8($this.$statusElement, "saving");
-    }
-},
-clcu_StatusBar_setSaved = $this => {
-    if ($this.$statusElement !== null) {
-        $this.$statusElement.textContent = "Saved ✓";
-        clcu_StatusBar_setClassName$js_body$_8($this.$statusElement, "saved");
+        clcu_StatusBar_setClassName$js_body$_7($this.$statusElement, "saving");
     }
 },
 clcu_StatusBar_setReady = $this => {
     if ($this.$statusElement !== null) {
         $this.$statusElement.textContent = "Ready";
-        clcu_StatusBar_setClassName$js_body$_8($this.$statusElement, "ready");
+        clcu_StatusBar_setClassName$js_body$_7($this.$statusElement, "ready");
     }
 },
 clcu_StatusBar_setError = ($this, $message) => {
@@ -6738,12 +7180,12 @@ clcu_StatusBar_setError = ($this, $message) => {
     if ($this.$statusElement !== null) {
         var$2 = $this.$statusElement;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(269)), $message);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(274)), $message);
         var$2.textContent = $rt_ustr(jl_StringBuilder_toString(var$3));
-        clcu_StatusBar_setClassName$js_body$_8($this.$statusElement, "error");
+        clcu_StatusBar_setClassName$js_body$_7($this.$statusElement, "error");
     }
 },
-clcu_StatusBar_setClassName$js_body$_8 = (var$1, var$2) => {
+clcu_StatusBar_setClassName$js_body$_7 = (var$1, var$2) => {
     var$1.className = var$2;
 },
 jt_DecimalFormat$Constants = $rt_classWithoutFields(),
@@ -6786,7 +7228,7 @@ jur_NegativeLookBehind_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_NegativeLookBehind_getName = $this => {
-    return $rt_s(270);
+    return $rt_s(275);
 },
 jur_BackReferenceSet = $rt_classWithoutFields(jur_CIBackReferenceSet),
 jur_BackReferenceSet__init_ = ($this, $groupIndex, $consCounter) => {
@@ -6859,7 +7301,7 @@ jur_BackReferenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$groupIndex;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(271)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(276)), var$1);
     return jl_StringBuilder_toString(var$2);
 };
 function jur_DotQuantifierSet() {
@@ -6922,7 +7364,7 @@ jur_DotQuantifierSet_findBackLineTerminator = ($this, $from, $i, $testString) =>
     return $i;
 },
 jur_DotQuantifierSet_getName = $this => {
-    return $rt_s(272);
+    return $rt_s(277);
 },
 jur_AbstractCharClass$LazyJavaJavaIdentifierPart = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyJavaJavaIdentifierPart__init_ = $this => {
@@ -6938,23 +7380,6 @@ jur_AbstractCharClass$LazyJavaJavaIdentifierPart_computeValue = $this => {
     $chCl = jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1__init_0($this);
     $chCl.$mayContainSupplCodepoints0 = 1;
     return $chCl;
-},
-jl_IllegalArgumentException = $rt_classWithoutFields(jl_RuntimeException),
-jl_IllegalArgumentException__init_1 = $this => {
-    jl_RuntimeException__init_($this);
-},
-jl_IllegalArgumentException__init_0 = () => {
-    let var_0 = new jl_IllegalArgumentException();
-    jl_IllegalArgumentException__init_1(var_0);
-    return var_0;
-},
-jl_IllegalArgumentException__init_ = ($this, $message) => {
-    jl_RuntimeException__init_0($this, $message);
-},
-jl_IllegalArgumentException__init_2 = var_0 => {
-    let var_1 = new jl_IllegalArgumentException();
-    jl_IllegalArgumentException__init_(var_1, var_0);
-    return var_1;
 },
 ju_IllegalFormatException = $rt_classWithoutFields(jl_IllegalArgumentException),
 ju_IllegalFormatException__init_ = ($this, $s) => {
@@ -6972,7 +7397,7 @@ function ju_UnknownFormatConversionException() {
 let ju_UnknownFormatConversionException__init_0 = ($this, $conversion) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(273)), $conversion);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(278)), $conversion);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$conversion1 = $conversion;
 },
@@ -7112,7 +7537,7 @@ jt_DecimalFormat__init_ = ($this, $pattern, $value) => {
     jt_NumberFormat__init_($this);
     $this.$positivePrefix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
     var$3 = $rt_createArray(jt_DecimalFormat$FormatField, 1);
-    var$3.data[0] = jt_DecimalFormat$TextField__init_($rt_s(274));
+    var$3.data[0] = jt_DecimalFormat$TextField__init_($rt_s(279));
     $this.$negativePrefix = var$3;
     $this.$positiveSuffix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
     $this.$negativeSuffix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
@@ -7668,7 +8093,7 @@ jt_DecimalFormat_applyRounding0 = ($this, $mantissa, $mantissaLength, $exponent,
             case 5:
                 if (Long_eq(Long_rem($mantissa, $rounding), Long_ZERO))
                     break a;
-                $rt_throw(jl_ArithmeticException__init_($rt_s(275)));
+                $rt_throw(jl_ArithmeticException__init_($rt_s(280)));
             case 6:
                 var$6 = Long_rem($mantissa, $rounding);
                 var$7 = Long_div($rounding, Long_fromInt(2));
@@ -7733,7 +8158,7 @@ jt_DecimalFormat_applyRounding = ($this, $mantissa, $mantissaLength, $exponent) 
             case 5:
                 if (!($mantissa.$remainder($rounding)).$equals(jm_BigInteger_ZERO))
                     break a;
-                $rt_throw(jl_ArithmeticException__init_($rt_s(275)));
+                $rt_throw(jl_ArithmeticException__init_($rt_s(280)));
             case 6:
                 if (($mantissa.$remainder($rounding)).$equals($signedRounding.$divide(jm_BigInteger_valueOf(Long_fromInt(2))))) {
                     $mantissa = ($mantissa.$divide($rounding)).$multiply0($rounding);
@@ -7843,6 +8268,9 @@ jt_DecimalFormat$PerMillField__init_0 = () => {
 jt_DecimalFormat$PerMillField_render = ($this, $format, $buffer) => {
     $buffer.$append14($format.$symbols.$getPerMill());
 },
+jt_DecimalFormat$PerMillField_equals = ($this, $obj) => {
+    return $obj instanceof jt_DecimalFormat$PerMillField;
+},
 clcic_EditorView = $rt_classWithoutFields(0),
 clcic_EditorView_setValue$js_body$_1 = (var$1, var$2) => {
     var$1.dispatch({ changes : { from : 0, to : var$1.state.doc.length, insert : var$2 } });
@@ -7854,7 +8282,7 @@ function ju_IllegalFormatCodePointException() {
 let ju_IllegalFormatCodePointException__init_ = ($this, var$1) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(276)), var$1), $rt_s(277));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(281)), var$1), $rt_s(282));
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$codePoint = var$1;
 },
@@ -7862,6 +8290,21 @@ ju_IllegalFormatCodePointException__init_0 = var_0 => {
     let var_1 = new ju_IllegalFormatCodePointException();
     ju_IllegalFormatCodePointException__init_(var_1, var_0);
     return var_1;
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0();
+    clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0_accept(var$0, var$1);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$6(var$1);
 };
 function ju_HashMap$AbstractMapIterator() {
     let a = this; jl_Object.call(a);
@@ -7929,7 +8372,22 @@ ju_HashMap$ValueIterator__init_0 = var_0 => {
 },
 ju_HashMap$ValueIterator_next = $this => {
     ju_HashMap$AbstractMapIterator_makeNext($this);
-    return $this.$currentEntry.$value;
+    return $this.$currentEntry.$value0;
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1();
+    clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1_accept(var$0, var$1);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$7(var$1);
 },
 jur_UnifiedQuantifierSet = $rt_classWithoutFields(jur_LeafQuantifierSet),
 jur_UnifiedQuantifierSet__init_ = ($this, $quant) => {
@@ -7994,7 +8452,7 @@ jl_Class_getClass = $cls => {
 },
 jl_Class_toString = $this => {
     let var$1, var$2, var$3;
-    var$1 = $this.$isInterface() ? $rt_s(278) : !$this.$isPrimitive() ? $rt_s(279) : $rt_s(10);
+    var$1 = $this.$isInterface() ? $rt_s(283) : !$this.$isPrimitive() ? $rt_s(284) : $rt_s(11);
     var$2 = $this.$getName();
     var$3 = jl_StringBuilder__init_();
     jl_StringBuilder_append(jl_StringBuilder_append(var$3, var$1), var$2);
@@ -8019,6 +8477,9 @@ jl_Class_isInterface = $this => {
 },
 jl_Class_getComponentType = $this => {
     return jl_Class_getClass(otp_Platform_getArrayItem($this.$platformClass));
+},
+jl_Class_desiredAssertionStatus = $this => {
+    return 1;
 };
 function ju_BitSet() {
     let a = this; jl_Object.call(a);
@@ -8284,10 +8745,10 @@ ju_BitSet_isEmpty = $this => {
 };
 function jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$028 = null;
+    this.$this$029 = null;
 }
 let jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1__init_ = ($this, $this$0) => {
-    $this.$this$028 = $this$0;
+    $this.$this$029 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1__init_0 = var_0 => {
@@ -8641,10 +9102,10 @@ function jur_CharClass$4() {
     a.$val$curAlt2 = 0;
     a.$val$nb2 = null;
     a.$val$cc0 = null;
-    a.$this$037 = null;
+    a.$this$039 = null;
 }
 let jur_CharClass$4__init_ = ($this, $this$0, var$2, var$3, var$4) => {
-    $this.$this$037 = $this$0;
+    $this.$this$039 = $this$0;
     $this.$val$curAlt2 = var$2;
     $this.$val$nb2 = var$3;
     $this.$val$cc0 = var$4;
@@ -8661,10 +9122,10 @@ jur_CharClass$4_contains = ($this, $ch) => {
 function jur_CharClass$1() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$cc1 = null;
-    a.$this$025 = null;
+    a.$this$026 = null;
 }
 let jur_CharClass$1__init_ = ($this, $this$0, var$2) => {
-    $this.$this$025 = $this$0;
+    $this.$this$026 = $this$0;
     $this.$val$cc1 = var$2;
     jur_AbstractCharClass__init_($this);
 },
@@ -8699,10 +9160,10 @@ jur_CharClass$2_contains = ($this, $ch) => {
 function jur_CharClass$7() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$clazz2 = null;
-    a.$this$038 = null;
+    a.$this$040 = null;
 }
 let jur_CharClass$7__init_ = ($this, $this$0, var$2) => {
-    $this.$this$038 = $this$0;
+    $this.$this$040 = $this$0;
     $this.$val$clazz2 = var$2;
     jur_AbstractCharClass__init_($this);
 },
@@ -8735,7 +9196,7 @@ let clcu_TreeView__init_ = $this => {
         $this.$contextMenu = clcu_ContextMenu__init_0();
         return;
     }
-    $rt_throw(jl_RuntimeException__init_1($rt_s(280)));
+    $rt_throw(jl_RuntimeException__init_1($rt_s(285)));
 },
 clcu_TreeView__init_0 = () => {
     let var_0 = new clcu_TreeView();
@@ -8760,11 +9221,11 @@ clcu_TreeView_selectNote = ($this, $noteId) => {
 },
 clcu_TreeView_render = ($this, $allNotes) => {
     let var$2, var$3, var$4, $note, $parentId, $children, $rootNotes, $root;
-    clc_Logger_enter($rt_s(281), $rt_s(282));
+    clc_Logger_enter($rt_s(286), $rt_s(287));
     var$2 = $allNotes.$size();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(283)), var$2), $rt_s(284));
-    clc_Logger_info($rt_s(281), $rt_s(282), jl_StringBuilder_toString(var$3));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(288)), var$2), $rt_s(289));
+    clc_Logger_info($rt_s(286), $rt_s(287), jl_StringBuilder_toString(var$3));
     clcu_TreeView_clearContainer($this);
     $this.$childrenCache.$clear();
     var$4 = $allNotes.$iterator();
@@ -8792,8 +9253,8 @@ clcu_TreeView_render = ($this, $allNotes) => {
             }
         }
     }
-    clc_Logger_info($rt_s(281), $rt_s(282), $rt_s(285));
-    clc_Logger_exit0($rt_s(281), $rt_s(282));
+    clc_Logger_info($rt_s(286), $rt_s(287), $rt_s(290));
+    clc_Logger_exit($rt_s(286), $rt_s(287));
 },
 clcu_TreeView_renderNode = ($this, $note, $level) => {
     let $nodeElement, $children, var$5, $child;
@@ -8836,25 +9297,25 @@ clcu_TreeView_createNodeElement = ($this, $note, $level) => {
 },
 clcu_TreeView_getNodeClasses = ($this, $note) => {
     let $classes, $children;
-    $classes = jl_StringBuilder__init_4($rt_s(286));
+    $classes = jl_StringBuilder__init_4($rt_s(291));
     $children = $this.$childrenCache.$get0($note.$getId());
     if ($children !== null && !$children.$isEmpty()) {
-        $classes.$append12($rt_s(287));
+        $classes.$append12($rt_s(292));
         if ($this.$expandedNodes.$contains0($note.$getId()))
-            $classes.$append12($rt_s(288));
+            $classes.$append12($rt_s(293));
     } else
-        $classes.$append12($rt_s(289));
+        $classes.$append12($rt_s(294));
     if (($note.$getId()).$equals($this.$selectedNoteId))
-        $classes.$append12($rt_s(290));
+        $classes.$append12($rt_s(295));
     return $classes.$toString();
 },
 clcu_TreeView_handleNodeClick = ($this, $note) => {
     let var$2, var$3, $children, $allNotes;
-    clc_Logger_enter($rt_s(281), $rt_s(291));
+    clc_Logger_enter($rt_s(286), $rt_s(296));
     var$2 = $note.$getTitle();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(292)), var$2);
-    clc_Logger_info($rt_s(281), $rt_s(291), jl_StringBuilder_toString(var$3));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(297)), var$2);
+    clc_Logger_info($rt_s(286), $rt_s(296), jl_StringBuilder_toString(var$3));
     $this.$selectedNoteId = $note.$getId();
     $children = $this.$childrenCache.$get0($note.$getId());
     if ($children !== null && !$children.$isEmpty()) {
@@ -8862,13 +9323,13 @@ clcu_TreeView_handleNodeClick = ($this, $note) => {
             $this.$expandedNodes.$add2($note.$getId());
         else
             $this.$expandedNodes.$remove1($note.$getId());
-        $allNotes = clc_LemmaNetApp_getCachedNotes();
+        $allNotes = clc_AppState_noteRepository.$getCachedNotes();
         if ($allNotes !== null)
             $this.$render0($allNotes);
     }
     if ($this.$onNoteSelected !== null)
         $this.$onNoteSelected.$run();
-    clc_Logger_exit0($rt_s(281), $rt_s(291));
+    clc_Logger_exit($rt_s(286), $rt_s(296));
 },
 clcu_TreeView_handleContextMenu = ($this, $event, $note) => {
     let $allNotes, $items, $children;
@@ -8881,15 +9342,15 @@ clcu_TreeView_handleContextMenu = ($this, $event, $note) => {
         $items = ju_ArrayList__init_();
         $children = $this.$childrenCache.$get0($note.$getId());
         $children !== null && !$children.$isEmpty();
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(293), clcu_TreeView$handleContextMenu$lambda$_11_0__init_0($this)));
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(294), clcu_TreeView$handleContextMenu$lambda$_11_1__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(298), clcu_TreeView$handleContextMenu$lambda$_11_0__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(299), clcu_TreeView$handleContextMenu$lambda$_11_1__init_0($this)));
         $items.$add2(clcu_ContextMenu$MenuItem_divider());
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(295), clcu_TreeView$handleContextMenu$lambda$_11_2__init_0($this)));
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(296), clcu_TreeView$handleContextMenu$lambda$_11_3__init_0($this)));
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(297), clcu_TreeView$handleContextMenu$lambda$_11_4__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(300), clcu_TreeView$handleContextMenu$lambda$_11_2__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(301), clcu_TreeView$handleContextMenu$lambda$_11_3__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(302), clcu_TreeView$handleContextMenu$lambda$_11_4__init_0($this)));
         $items.$add2(clcu_ContextMenu$MenuItem_divider());
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(298), clcu_TreeView$handleContextMenu$lambda$_11_5__init_0($this)));
-        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(299), clcu_TreeView$handleContextMenu$lambda$_11_6__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(303), clcu_TreeView$handleContextMenu$lambda$_11_5__init_0($this)));
+        $items.$add2(clcu_ContextMenu$MenuItem__init_($rt_s(304), clcu_TreeView$handleContextMenu$lambda$_11_6__init_0($this)));
         $this.$contextMenu.$show($event.clientX, $event.clientY, $items);
     }
 },
@@ -9024,6 +9485,35 @@ jur_CharClass$8__init_0 = (var_0, var_1, var_2) => {
 },
 jur_CharClass$8_contains = ($this, $ch) => {
     return !$this.$val$clazz5.$contains($ch) && !($this.$val$curAlt5 ^ $this.$this$05.$bits.$get2($ch)) ? 1 : 0;
+},
+clcuc_Command = $rt_classWithoutFields(0),
+clcuc_Command_isEnabled = $this => {
+    return 1;
+};
+function clcuc_CommandRegistry$1() {
+    jl_Object.call(this);
+    this.$this$031 = null;
+}
+let clcuc_CommandRegistry$1__init_ = ($this, $this$0) => {
+    $this.$this$031 = $this$0;
+    jl_Object__init_($this);
+},
+clcuc_CommandRegistry$1__init_0 = var_0 => {
+    let var_1 = new clcuc_CommandRegistry$1();
+    clcuc_CommandRegistry$1__init_(var_1, var_0);
+    return var_1;
+},
+clcuc_CommandRegistry$1_getLabel = $this => {
+    return $rt_s(305);
+},
+clcuc_CommandRegistry$1_getDescription = $this => {
+    return $rt_s(306);
+},
+clcuc_CommandRegistry$1_getShortcut = $this => {
+    return $rt_s(307);
+},
+clcuc_CommandRegistry$1_execute = $this => {
+    clcu_FocusManager_focusTreeStatic();
 };
 function jur_CharClass$5() {
     let a = this; jur_AbstractCharClass.call(a);
@@ -9046,6 +9536,31 @@ jur_CharClass$5__init_0 = (var_0, var_1, var_2, var_3) => {
 },
 jur_CharClass$5_contains = ($this, $ch) => {
     return $this.$val$curAlt10 ^ (!$this.$val$nb4.$contains($ch) && !$this.$val$cc2.$contains($ch) ? 0 : 1);
+};
+function clcuc_CommandRegistry$2() {
+    jl_Object.call(this);
+    this.$this$021 = null;
+}
+let clcuc_CommandRegistry$2__init_ = ($this, $this$0) => {
+    $this.$this$021 = $this$0;
+    jl_Object__init_($this);
+},
+clcuc_CommandRegistry$2__init_0 = var_0 => {
+    let var_1 = new clcuc_CommandRegistry$2();
+    clcuc_CommandRegistry$2__init_(var_1, var_0);
+    return var_1;
+},
+clcuc_CommandRegistry$2_getLabel = $this => {
+    return $rt_s(308);
+},
+clcuc_CommandRegistry$2_getDescription = $this => {
+    return $rt_s(309);
+},
+clcuc_CommandRegistry$2_getShortcut = $this => {
+    return $rt_s(310);
+},
+clcuc_CommandRegistry$2_execute = $this => {
+    clcu_FocusManager_focusEditorStatic();
 };
 function jur_CharClass$6() {
     let a = this; jur_AbstractCharClass.call(a);
@@ -9235,10 +9750,10 @@ jm_BigDecimal_aproxPrecision = $this => {
 jm_BigDecimal_toIntScale = $longScale => {
     jm_BigDecimal_$callClinit();
     if (Long_lt($longScale, Long_fromInt(-2147483648)))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(300)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(311)));
     if (Long_le($longScale, Long_fromInt(2147483647)))
         return Long_lo($longScale);
-    $rt_throw(jl_ArithmeticException__init_($rt_s(301)));
+    $rt_throw(jl_ArithmeticException__init_($rt_s(312)));
 },
 jm_BigDecimal_zeroScaledBy = $longScale => {
     let var$2;
@@ -9345,7 +9860,7 @@ jur_DotSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$lt0.$isLineTerminator($high) ? (-1) : $this.$next1.$matches(var$5, $testString, $matchResult);
 },
 jur_DotSet_getName = $this => {
-    return $rt_s(302);
+    return $rt_s(313);
 },
 jur_DotSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
@@ -9965,15 +10480,15 @@ jl_Character_obtainClasses$$create = () => {
 };
 function clcu_TreeOperations$deleteMultiple$lambda$_8_0() {
     let a = this; jl_Object.call(a);
-    a.$_032 = null;
-    a.$_110 = null;
-    a.$_25 = null;
+    a.$_044 = null;
+    a.$_115 = null;
+    a.$_23 = null;
 }
 let clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_ = (var$0, var$1, var$2, var$3) => {
     jl_Object__init_(var$0);
-    var$0.$_032 = var$1;
-    var$0.$_110 = var$2;
-    var$0.$_25 = var$3;
+    var$0.$_044 = var$1;
+    var$0.$_115 = var$2;
+    var$0.$_23 = var$3;
 },
 clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_0 = (var_0, var_1, var_2) => {
     let var_3 = new clcu_TreeOperations$deleteMultiple$lambda$_8_0();
@@ -9981,7 +10496,7 @@ clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_0 = (var_0, var_1, var_2) =
     return var_3;
 },
 clcu_TreeOperations$deleteMultiple$lambda$_8_0_run = var$0 => {
-    clcu_TreeOperations_lambda$deleteMultiple$13(var$0.$_032, var$0.$_110, var$0.$_25);
+    clcu_TreeOperations_lambda$deleteMultiple$13(var$0.$_044, var$0.$_115, var$0.$_23);
 };
 function jur_CICharSet() {
     let a = this; jur_LeafSet.call(a);
@@ -10005,7 +10520,7 @@ jur_CICharSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$ch4;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append(var$2, $rt_s(303)), var$1);
+    jl_StringBuilder_append1(jl_StringBuilder_append(var$2, $rt_s(314)), var$1);
     return jl_StringBuilder_toString(var$2);
 };
 function jur_SupplCharSet() {
@@ -10103,15 +10618,15 @@ jur_SupplCharSet_first = ($this, $set) => {
 };
 function clcu_TreeOperations$deleteMultiple$lambda$_8_1() {
     let a = this; jl_Object.call(a);
-    a.$_036 = null;
-    a.$_112 = null;
-    a.$_27 = null;
+    a.$_049 = null;
+    a.$_119 = null;
+    a.$_26 = null;
 }
 let clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_ = (var$0, var$1, var$2, var$3) => {
     jl_Object__init_(var$0);
-    var$0.$_036 = var$1;
-    var$0.$_112 = var$2;
-    var$0.$_27 = var$3;
+    var$0.$_049 = var$1;
+    var$0.$_119 = var$2;
+    var$0.$_26 = var$3;
 },
 clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_0 = (var_0, var_1, var_2) => {
     let var_3 = new clcu_TreeOperations$deleteMultiple$lambda$_8_1();
@@ -10122,49 +10637,7 @@ clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept0 = (var$0, var$1) => {
     clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept(var$0, var$1);
 },
 clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept = (var$0, var$1) => {
-    clcu_TreeOperations_lambda$deleteMultiple$14(var$0.$_036, var$0.$_112, var$0.$_27, var$1);
-},
-clcii_IDBDatabase$UpgradeCallback = $rt_classWithoutFields(0);
-function clcs_IndexedDBWrapper$initialize$lambda$_1_0() {
-    jl_Object.call(this);
-    this.$_039 = null;
-}
-let clcs_IndexedDBWrapper$initialize$lambda$_1_0__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_039 = var$1;
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_0__init_0 = var_0 => {
-    let var_1 = new clcs_IndexedDBWrapper$initialize$lambda$_1_0();
-    clcs_IndexedDBWrapper$initialize$lambda$_1_0__init_(var_1, var_0);
-    return var_1;
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_0_onUpgrade = (var$0, var$1) => {
-    clcs_IndexedDBWrapper_upgradeDatabase(var$0.$_039, var$1);
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_0_onUpgrade$exported$0 = (var$0, var$1) => {
-    var$0.$onUpgrade(var$1);
-};
-function clcs_IndexedDBWrapper$initialize$lambda$_1_1() {
-    jl_Object.call(this);
-    this.$_023 = null;
-}
-let clcs_IndexedDBWrapper$initialize$lambda$_1_1__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_023 = var$1;
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_1__init_0 = var_0 => {
-    let var_1 = new clcs_IndexedDBWrapper$initialize$lambda$_1_1();
-    clcs_IndexedDBWrapper$initialize$lambda$_1_1__init_(var_1, var_0);
-    return var_1;
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply0 = (var$0, var$1) => {
-    return otji_JSWrapper_wrap(clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply(var$0, otji_JSWrapper_unwrap(var$1)));
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply = (var$0, var$1) => {
-    return clcs_IndexedDBWrapper_lambda$initialize$0(var$0.$_023, var$1);
-},
-clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+    clcu_TreeOperations_lambda$deleteMultiple$14(var$0.$_049, var$0.$_119, var$0.$_26, var$1);
 };
 function jur_AbstractCharClass$LazyCategoryScope() {
     let a = this; jur_AbstractCharClass$LazyCharClass.call(a);
@@ -10200,6 +10673,37 @@ jur_AbstractCharClass$LazyCategoryScope_computeValue = $this => {
         $chCl.$lowHighSurrogates.$set(0, 2048);
     $chCl.$mayContainSupplCodepoints0 = $this.$mayContainSupplCodepoints2;
     return $chCl;
+};
+function clcu_AttachmentPanel$handleDelete$lambda$_6_0() {
+    jl_Object.call(this);
+    this.$_042 = null;
+}
+let clcu_AttachmentPanel$handleDelete$lambda$_6_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_042 = var$1;
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_0__init_0 = var_0 => {
+    let var_1 = new clcu_AttachmentPanel$handleDelete$lambda$_6_0();
+    clcu_AttachmentPanel$handleDelete$lambda$_6_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_0_run = var$0 => {
+    clcu_AttachmentPanel_lambda$handleDelete$8(var$0.$_042);
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_1 = $rt_classWithoutFields(),
+clcu_AttachmentPanel$handleDelete$lambda$_6_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_1__init_0 = () => {
+    let var_0 = new clcu_AttachmentPanel$handleDelete$lambda$_6_1();
+    clcu_AttachmentPanel$handleDelete$lambda$_6_1__init_(var_0);
+    return var_0;
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_1_accept0 = (var$0, var$1) => {
+    clcu_AttachmentPanel$handleDelete$lambda$_6_1_accept(var$0, var$1);
+},
+clcu_AttachmentPanel$handleDelete$lambda$_6_1_accept = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$handleDelete$9(var$1);
 },
 jur_AbstractLineTerminator = $rt_classWithoutFields(),
 jur_AbstractLineTerminator_unixLT = null,
@@ -10221,10 +10725,10 @@ jur_AbstractLineTerminator_getInstance = $flag => {
 };
 function jur_AbstractCharClass$LazyJavaTitleCase$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$029 = null;
+    this.$this$030 = null;
 }
 let jur_AbstractCharClass$LazyJavaTitleCase$1__init_ = ($this, $this$0) => {
-    $this.$this$029 = $this$0;
+    $this.$this$030 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaTitleCase$1__init_0 = var_0 => {
@@ -10251,32 +10755,77 @@ jur_AbstractCharClass$LazyJavaMirrored$1__init_0 = var_0 => {
 jur_AbstractCharClass$LazyJavaMirrored$1_contains = ($this, $ch) => {
     return 0;
 },
-clcic_Extensions$UpdateCallback = $rt_classWithoutFields(0);
-function clce_EditorManager$lambda$new$1$lambda$_11_0() {
+clcu_AttachmentPanel$FileUploadCallback = $rt_classWithoutFields(0);
+function clcu_AttachmentPanel$handleUpload$lambda$_5_0() {
     jl_Object.call(this);
-    this.$_021 = null;
+    this.$_07 = null;
 }
-let clce_EditorManager$lambda$new$1$lambda$_11_0__init_ = (var$0, var$1) => {
+let clcu_AttachmentPanel$handleUpload$lambda$_5_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_021 = var$1;
+    var$0.$_07 = var$1;
 },
-clce_EditorManager$lambda$new$1$lambda$_11_0__init_0 = var_0 => {
-    let var_1 = new clce_EditorManager$lambda$new$1$lambda$_11_0();
-    clce_EditorManager$lambda$new$1$lambda$_11_0__init_(var_1, var_0);
+clcu_AttachmentPanel$handleUpload$lambda$_5_0__init_0 = var_0 => {
+    let var_1 = new clcu_AttachmentPanel$handleUpload$lambda$_5_0();
+    clcu_AttachmentPanel$handleUpload$lambda$_5_0__init_(var_1, var_0);
     return var_1;
 },
-clce_EditorManager$lambda$new$1$lambda$_11_0_onUpdate = var$0 => {
-    clce_EditorManager_lambda$new$0(var$0.$_021);
+clcu_AttachmentPanel$handleUpload$lambda$_5_0_onFileSelected = (var$0, var$1, var$2, var$3) => {
+    clcu_AttachmentPanel_lambda$handleUpload$7(var$0.$_07, var$1, var$2, var$3);
 },
-clce_EditorManager$lambda$new$1$lambda$_11_0_onUpdate$exported$0 = var$0 => {
-    var$0.$onUpdate();
+clcu_AttachmentPanel$handleUpload$lambda$_5_0_onFileSelected$exported$0 = (var$0, var$1, var$2, var$3) => {
+    var$0.$onFileSelected($rt_str(var$1), $rt_str(var$2), $rt_str(var$3));
+};
+function clcs_NoteRepository$delete$lambda$_6_1() {
+    jl_Object.call(this);
+    this.$_062 = null;
+}
+let clcs_NoteRepository$delete$lambda$_6_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_062 = var$1;
+},
+clcs_NoteRepository$delete$lambda$_6_1__init_0 = var_0 => {
+    let var_1 = new clcs_NoteRepository$delete$lambda$_6_1();
+    clcs_NoteRepository$delete$lambda$_6_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_NoteRepository$delete$lambda$_6_1_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$delete$9(var$0.$_062, var$1);
+},
+clcs_NoteRepository$delete$lambda$_6_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
+function clcs_NoteRepository$delete$lambda$_6_0() {
+    let a = this; jl_Object.call(a);
+    a.$_040 = null;
+    a.$_114 = null;
+    a.$_22 = null;
+}
+let clcs_NoteRepository$delete$lambda$_6_0__init_ = (var$0, var$1, var$2, var$3) => {
+    jl_Object__init_(var$0);
+    var$0.$_040 = var$1;
+    var$0.$_114 = var$2;
+    var$0.$_22 = var$3;
+},
+clcs_NoteRepository$delete$lambda$_6_0__init_0 = (var_0, var_1, var_2) => {
+    let var_3 = new clcs_NoteRepository$delete$lambda$_6_0();
+    clcs_NoteRepository$delete$lambda$_6_0__init_(var_3, var_0, var_1, var_2);
+    return var_3;
+},
+clcs_NoteRepository$delete$lambda$_6_0_apply0 = (var$0, var$1) => {
+    return clcs_NoteRepository$delete$lambda$_6_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_NoteRepository$delete$lambda$_6_0_apply = (var$0, var$1) => {
+    return clcs_NoteRepository_lambda$delete$8(var$0.$_040, var$0.$_114, var$0.$_22, var$1);
+},
+clcs_NoteRepository$delete$lambda$_6_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function jur_AbstractCharClass$LazyJavaISOControl$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$024 = null;
+    this.$this$025 = null;
 }
 let jur_AbstractCharClass$LazyJavaISOControl$1__init_ = ($this, $this$0) => {
-    $this.$this$024 = $this$0;
+    $this.$this$025 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaISOControl$1__init_0 = var_0 => {
@@ -10320,7 +10869,19 @@ jur_UEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_UEOLSet_getName = $this => {
-    return $rt_s(304);
+    return $rt_s(315);
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$initializeEditor$lambda$_7_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$initializeEditor$lambda$_7_0();
+    clc_LemmaNetApp$initializeEditor$lambda$_7_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_0_run = var$0 => {
+    clc_LemmaNetApp_lambda$initializeEditor$4();
 };
 function jur_UCICharSet() {
     jur_LeafSet.call(this);
@@ -10342,8 +10903,20 @@ jur_UCICharSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$ch2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append(var$2, $rt_s(305)), var$1);
+    jl_StringBuilder_append1(jl_StringBuilder_append(var$2, $rt_s(316)), var$1);
     return jl_StringBuilder_toString(var$2);
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$initializeEditor$lambda$_7_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$initializeEditor$lambda$_7_1();
+    clc_LemmaNetApp$initializeEditor$lambda$_7_1__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$initializeEditor$lambda$_7_1_run = var$0 => {
+    clc_LemmaNetApp_lambda$initializeEditor$5();
 };
 function jur_AtomicFSet() {
     jur_FSet.call(this);
@@ -10368,7 +10941,7 @@ jur_AtomicFSet_getIndex = $this => {
     return $this.$index6;
 },
 jur_AtomicFSet_getName = $this => {
-    return $rt_s(306);
+    return $rt_s(317);
 },
 jur_AtomicFSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -10483,12 +11056,20 @@ jur_LowSurrogateCharSet_hasConsumed = ($this, $matchResult) => {
     return 1;
 },
 jl_Error = $rt_classWithoutFields(jl_Throwable),
-jl_Error__init_ = ($this, $message, $cause) => {
+jl_Error__init_ = $this => {
+    jl_Throwable__init_($this);
+},
+jl_Error__init_1 = () => {
+    let var_0 = new jl_Error();
+    jl_Error__init_(var_0);
+    return var_0;
+},
+jl_Error__init_0 = ($this, $message, $cause) => {
     jl_Throwable__init_0($this, $message, $cause);
 },
-jl_Error__init_0 = (var_0, var_1) => {
+jl_Error__init_2 = (var_0, var_1) => {
     let var_2 = new jl_Error();
-    jl_Error__init_(var_2, var_0, var_1);
+    jl_Error__init_0(var_2, var_0, var_1);
     return var_2;
 };
 function ju_FormatFlagsConversionMismatchException() {
@@ -10499,7 +11080,7 @@ function ju_FormatFlagsConversionMismatchException() {
 let ju_FormatFlagsConversionMismatchException__init_ = ($this, $flags, $conversion) => {
     let var$3;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(307)), $flags), $rt_s(308)), $conversion);
+    jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(318)), $flags), $rt_s(319)), $conversion);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$3));
     $this.$flags3 = $flags;
     $this.$conversion0 = $conversion;
@@ -10510,10 +11091,18 @@ ju_FormatFlagsConversionMismatchException__init_0 = (var_0, var_1) => {
     return var_2;
 },
 jl_AssertionError = $rt_classWithoutFields(jl_Error),
-jl_AssertionError__init_ = ($this, $message, $cause) => {
-    jl_Error__init_($this, $message, $cause);
+jl_AssertionError__init_0 = $this => {
+    jl_Error__init_($this);
 },
-jl_AssertionError__init_0 = (var_0, var_1) => {
+jl_AssertionError__init_2 = () => {
+    let var_0 = new jl_AssertionError();
+    jl_AssertionError__init_0(var_0);
+    return var_0;
+},
+jl_AssertionError__init_ = ($this, $message, $cause) => {
+    jl_Error__init_0($this, $message, $cause);
+},
+jl_AssertionError__init_1 = (var_0, var_1) => {
     let var_2 = new jl_AssertionError();
     jl_AssertionError__init_(var_2, var_0, var_1);
     return var_2;
@@ -10602,6 +11191,19 @@ let ju_AbstractList__init_ = $this => {
 ju_AbstractList_iterator = $this => {
     return ju_AbstractList$1__init_0($this);
 },
+ju_AbstractList_indexOf = ($this, $o) => {
+    let $sz, $i;
+    $sz = $this.$size();
+    $i = 0;
+    while (true) {
+        if ($i >= $sz)
+            return (-1);
+        if (ju_Objects_equals($o, $this.$get($i)))
+            break;
+        $i = $i + 1 | 0;
+    }
+    return $i;
+},
 ju_AbstractList_subList = ($this, $fromIndex, $toIndex) => {
     if ($fromIndex > $toIndex)
         $rt_throw(jl_IllegalArgumentException__init_0());
@@ -10611,6 +11213,21 @@ ju_AbstractList_subList = ($this, $fromIndex, $toIndex) => {
         return ju_AbstractList$SubAbstractListRandomAccess__init_0($this, $fromIndex, $toIndex);
     }
     $rt_throw(jl_IndexOutOfBoundsException__init_());
+},
+ju_AbstractList_equals = ($this, $other) => {
+    let $list, $i;
+    if (!$rt_isInstance($other, ju_List))
+        return 0;
+    $list = $other;
+    if ($this.$size() != $list.$size())
+        return 0;
+    $i = 0;
+    while ($i < $list.$size()) {
+        if (!ju_Objects_equals($this.$get($i), $list.$get($i)))
+            return 0;
+        $i = $i + 1 | 0;
+    }
+    return 1;
 },
 ju_RandomAccess = $rt_classWithoutFields(0);
 function ju_ArrayList() {
@@ -10721,41 +11338,81 @@ ju_ArrayList_checkIndexForAdd = ($this, $index) => {
 ju_ArrayList_toString = $this => {
     let $length, $buffer, $i;
     if (!$this.$size0)
-        return $rt_s(309);
+        return $rt_s(320);
     $length = $this.$size0 - 1 | 0;
     $buffer = jl_StringBuilder__init_0($this.$size0 * 16 | 0);
     $buffer.$append0(91);
     $i = 0;
     while ($i < $length) {
-        ($buffer.$append($this.$array.data[$i] === $this ? $rt_s(256) : $this.$array.data[$i])).$append12($rt_s(257));
+        ($buffer.$append($this.$array.data[$i] === $this ? $rt_s(260) : $this.$array.data[$i])).$append12($rt_s(261));
         $i = $i + 1 | 0;
     }
-    $buffer.$append($this.$array.data[$length] === $this ? $rt_s(256) : $this.$array.data[$length]);
+    $buffer.$append($this.$array.data[$length] === $this ? $rt_s(260) : $this.$array.data[$length]);
     return ($buffer.$append0(93)).$toString();
 },
 ju_ArrayList_sort = ($this, $comp) => {
     ju_Arrays_sort($this.$array, 0, $this.$size0, $comp);
     $this.$modCount = $this.$modCount + 1 | 0;
 };
+function clcu_CommandPalette$renderCommands$lambda$_7_0() {
+    let a = this; jl_Object.call(a);
+    a.$_024 = null;
+    a.$_15 = 0;
+}
+let clcu_CommandPalette$renderCommands$lambda$_7_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_024 = var$1;
+    var$0.$_15 = var$2;
+},
+clcu_CommandPalette$renderCommands$lambda$_7_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcu_CommandPalette$renderCommands$lambda$_7_0();
+    clcu_CommandPalette$renderCommands$lambda$_7_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcu_CommandPalette$renderCommands$lambda$_7_0_handleEvent = (var$0, var$1) => {
+    clcu_CommandPalette_lambda$renderCommands$2(var$0.$_024, var$0.$_15, var$1);
+},
+clcu_CommandPalette$renderCommands$lambda$_7_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
+};
 function clcu_TreeOperations$deleteRecursive$lambda$_7_0() {
     let a = this; jl_Object.call(a);
-    a.$_018 = null;
-    a.$_15 = null;
-    a.$_22 = null;
+    a.$_029 = null;
+    a.$_19 = null;
 }
-let clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_ = (var$0, var$1, var$2, var$3) => {
+let clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_018 = var$1;
-    var$0.$_15 = var$2;
-    var$0.$_22 = var$3;
+    var$0.$_029 = var$1;
+    var$0.$_19 = var$2;
 },
-clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_0 = (var_0, var_1, var_2) => {
-    let var_3 = new clcu_TreeOperations$deleteRecursive$lambda$_7_0();
-    clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_(var_3, var_0, var_1, var_2);
-    return var_3;
+clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcu_TreeOperations$deleteRecursive$lambda$_7_0();
+    clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_(var_2, var_0, var_1);
+    return var_2;
 },
 clcu_TreeOperations$deleteRecursive$lambda$_7_0_run = var$0 => {
-    clcu_TreeOperations_lambda$deleteRecursive$12(var$0.$_018, var$0.$_15, var$0.$_22);
+    clcu_TreeOperations_lambda$deleteRecursive$12(var$0.$_029, var$0.$_19);
+};
+function clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0() {
+    let a = this; jl_Object.call(a);
+    a.$_047 = null;
+    a.$_117 = null;
+}
+let clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_047 = var$1;
+    var$0.$_117 = var$2;
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0();
+    clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0_handleEvent = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$createAttachmentItem$3(var$0.$_047, var$0.$_117, var$1);
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 };
 function jur_CompositeQuantifierSet() {
     jur_LeafQuantifierSet.call(this);
@@ -11222,10 +11879,10 @@ jur_SupplRangeSet_matches = ($this, $stringIndex, $testString, $matchResult) => 
 },
 jur_SupplRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt0 ? $rt_s(16) : $rt_s(17);
+    var$1 = !$this.$alt0 ? $rt_s(17) : $rt_s(18);
     var$2 = $this.$chars.$toString();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(18)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(19)), var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_SupplRangeSet_contains = ($this, $ch) => {
@@ -11273,14 +11930,14 @@ function ju_AbstractList$SubAbstractList() {
     let a = this; ju_AbstractList.call(a);
     a.$fullList = null;
     a.$offset = 0;
-    a.$size2 = 0;
+    a.$size3 = 0;
 }
 let ju_AbstractList$SubAbstractList__init_ = ($this, $list, $start, $end) => {
     ju_AbstractList__init_($this);
     $this.$fullList = $list;
     $this.$modCount = $this.$fullList.$modCount;
     $this.$offset = $start;
-    $this.$size2 = $end - $start | 0;
+    $this.$size3 = $end - $start | 0;
 },
 ju_AbstractList$SubAbstractList__init_0 = (var_0, var_1, var_2) => {
     let var_3 = new ju_AbstractList$SubAbstractList();
@@ -11290,13 +11947,13 @@ ju_AbstractList$SubAbstractList__init_0 = (var_0, var_1, var_2) => {
 ju_AbstractList$SubAbstractList_get = ($this, $location) => {
     if ($this.$modCount != $this.$fullList.$modCount)
         $rt_throw(ju_ConcurrentModificationException__init_());
-    if (0 <= $location && $location < $this.$size2)
+    if (0 <= $location && $location < $this.$size3)
         return $this.$fullList.$get($location + $this.$offset | 0);
     $rt_throw(jl_IndexOutOfBoundsException__init_());
 },
 ju_AbstractList$SubAbstractList_size = $this => {
     if ($this.$modCount == $this.$fullList.$modCount)
-        return $this.$size2;
+        return $this.$size3;
     $rt_throw(ju_ConcurrentModificationException__init_());
 },
 ju_AbstractList$SubAbstractListRandomAccess = $rt_classWithoutFields(ju_AbstractList$SubAbstractList),
@@ -11619,7 +12276,7 @@ jl_String_toCharArray = $this => {
 },
 jl_String_valueOf = $obj => {
     jl_String_$callClinit();
-    return $obj === null ? $rt_s(21) : $obj.$toString();
+    return $obj === null ? $rt_s(22) : $obj.$toString();
 },
 jl_String_valueOf0 = $c => {
     let var$2, var$3;
@@ -11674,6 +12331,13 @@ jl_String_hashCode = $this => {
     }
     return $this.$hashCode2;
 },
+jl_String_toLowerCase = $this => {
+    let $lowerCase;
+    $lowerCase = $this.$nativeString.toLowerCase();
+    if ($lowerCase !== $this.$nativeString)
+        $this = jl_String__init_2($lowerCase);
+    return $this;
+},
 jl_String_toUpperCase = $this => {
     let $upperCase;
     $upperCase = $this.$nativeString.toUpperCase();
@@ -11696,7 +12360,7 @@ jl_String_join = ($delimiter, $elements) => {
     jl_String_$callClinit();
     $iter = $elements.$iterator();
     if (!$iter.$hasNext())
-        return $rt_s(10);
+        return $rt_s(11);
     $sb = jl_StringBuilder__init_();
     $sb.$append15($iter.$next());
     while ($iter.$hasNext()) {
@@ -11712,6 +12376,27 @@ jl_String__clinit_ = () => {
     jl_String_EMPTY_CHARS = $rt_createCharArray(0);
     jl_String_EMPTY = jl_String__init_6();
     jl_String_CASE_INSENSITIVE_ORDER = jl_String$_clinit_$lambda$_115_0__init_0();
+};
+function clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1() {
+    let a = this; jl_Object.call(a);
+    a.$_05 = null;
+    a.$_10 = null;
+}
+let clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_05 = var$1;
+    var$0.$_10 = var$2;
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1__init_0 = (var_0, var_1) => {
+    let var_2 = new clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1();
+    clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1_handleEvent = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$createAttachmentItem$4(var$0.$_05, var$0.$_10, var$1);
+},
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 },
 jur_FSet$PossessiveFSet = $rt_classWithoutFields(jur_AbstractSet),
 jur_FSet$PossessiveFSet__init_ = $this => {
@@ -11724,9 +12409,9 @@ jur_FSet$PossessiveFSet__init_0 = () => {
 },
 jur_FSet$PossessiveFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
-};
-let jur_FSet$PossessiveFSet_getName = $this => {
-    return $rt_s(310);
+},
+jur_FSet$PossessiveFSet_getName = $this => {
+    return $rt_s(321);
 },
 jur_FSet$PossessiveFSet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -11761,6 +12446,124 @@ jur_PosCompositeGroupQuantifierSet_matches = ($this, $stringIndex, $testString, 
         return (-1);
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 };
+function clcm_Attachment() {
+    let a = this; jl_Object.call(a);
+    a.$id0 = null;
+    a.$noteId = null;
+    a.$name0 = null;
+    a.$type = null;
+    a.$mimeType = null;
+    a.$size2 = Long_ZERO;
+    a.$blobData = null;
+    a.$url = null;
+    a.$createdAt = Long_ZERO;
+}
+let clcm_Attachment__init_ = $this => {
+    jl_Object__init_($this);
+    $this.$id0 = clcm_Attachment_generateId();
+    $this.$createdAt = jl_System_currentTimeMillis();
+},
+clcm_Attachment__init_0 = () => {
+    let var_0 = new clcm_Attachment();
+    clcm_Attachment__init_(var_0);
+    return var_0;
+},
+clcm_Attachment_getId = $this => {
+    return $this.$id0;
+},
+clcm_Attachment_setId = ($this, $id) => {
+    $this.$id0 = $id;
+},
+clcm_Attachment_getNoteId = $this => {
+    return $this.$noteId;
+},
+clcm_Attachment_setNoteId = ($this, $noteId) => {
+    $this.$noteId = $noteId;
+},
+clcm_Attachment_getName = $this => {
+    return $this.$name0;
+},
+clcm_Attachment_setName = ($this, $name) => {
+    $this.$name0 = $name;
+},
+clcm_Attachment_getType = $this => {
+    return $this.$type;
+},
+clcm_Attachment_setType = ($this, $type) => {
+    $this.$type = $type;
+},
+clcm_Attachment_getMimeType = $this => {
+    return $this.$mimeType;
+},
+clcm_Attachment_setMimeType = ($this, $mimeType) => {
+    $this.$mimeType = $mimeType;
+},
+clcm_Attachment_getSize = $this => {
+    return $this.$size2;
+},
+clcm_Attachment_setSize = ($this, $size) => {
+    $this.$size2 = $size;
+},
+clcm_Attachment_getBlobData = $this => {
+    return $this.$blobData;
+},
+clcm_Attachment_setBlobData = ($this, $blobData) => {
+    $this.$blobData = $blobData;
+},
+clcm_Attachment_setUrl = ($this, $url) => {
+    $this.$url = $url;
+},
+clcm_Attachment_setCreatedAt = ($this, $createdAt) => {
+    $this.$createdAt = $createdAt;
+},
+clcm_Attachment_toJSO = $this => {
+    let $jso, var$2;
+    $jso = clcm_Attachment_createJSO$js_body$_20();
+    var$2 = $rt_ustr($this.$id0);
+    $jso.id = var$2;
+    var$2 = $rt_ustr($this.$noteId);
+    $jso.noteId = var$2;
+    var$2 = $rt_ustr($this.$name0);
+    $jso.name = var$2;
+    var$2 = $rt_ustr($this.$type);
+    $jso.type = var$2;
+    var$2 = $rt_ustr($this.$mimeType);
+    $jso.mimeType = var$2;
+    var$2 = Long_toNumber($this.$size2);
+    $jso.size = var$2;
+    var$2 = $rt_ustr($this.$blobData);
+    $jso.blobData = var$2;
+    var$2 = $rt_ustr($this.$url);
+    $jso.url = var$2;
+    var$2 = Long_toNumber($this.$createdAt);
+    $jso.createdAt = var$2;
+    return $jso;
+},
+clcm_Attachment_fromJSO = $jso => {
+    let $attachment;
+    $attachment = clcm_Attachment__init_0();
+    $attachment.$setId($rt_str($jso.id));
+    $attachment.$setNoteId($rt_str($jso.noteId));
+    $attachment.$setName($rt_str($jso.name));
+    $attachment.$setType0($rt_str($jso.type));
+    $attachment.$setMimeType($rt_str($jso.mimeType));
+    $attachment.$setSize(Long_fromNumber($jso.size));
+    $attachment.$setBlobData($rt_str($jso.blobData));
+    $attachment.$setUrl($rt_str($jso.url));
+    $attachment.$setCreatedAt(Long_fromNumber($jso.createdAt));
+    return $attachment;
+},
+clcm_Attachment_generateId = () => {
+    let var$1, var$2, var$3;
+    var$1 = jl_System_currentTimeMillis();
+    var$2 = jl_Math_random() * 10000.0 | 0;
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append2(jl_StringBuilder_append(var$3, $rt_s(322)), var$1), 95), var$2);
+    return jl_StringBuilder_toString(var$3);
+},
+clcm_Attachment_createJSO$js_body$_20 = () => {
+    return {  };
+};
 function jt_DecimalFormat$TextField() {
     jl_Object.call(this);
     this.$text = null;
@@ -11776,6 +12579,33 @@ jt_DecimalFormat$TextField__init_ = var_0 => {
 },
 jt_DecimalFormat$TextField_render = ($this, $format, $buffer) => {
     $buffer.$append13($this.$text);
+},
+jt_DecimalFormat$TextField_equals = ($this, $obj) => {
+    let $other;
+    if ($this === $obj)
+        return 1;
+    if (!($obj instanceof jt_DecimalFormat$TextField))
+        return 0;
+    $other = $obj;
+    return $this.$text.$equals($other.$text);
+},
+jnci_UTF8Charset = $rt_classWithoutFields(jnc_Charset),
+jnci_UTF8Charset_INSTANCE = null,
+jnci_UTF8Charset_$callClinit = () => {
+    jnci_UTF8Charset_$callClinit = $rt_eraseClinit(jnci_UTF8Charset);
+    jnci_UTF8Charset__clinit_();
+},
+jnci_UTF8Charset__init_0 = $this => {
+    jnci_UTF8Charset_$callClinit();
+    jnc_Charset__init_($this, $rt_s(323), $rt_createArray(jl_String, 0));
+},
+jnci_UTF8Charset__init_ = () => {
+    let var_0 = new jnci_UTF8Charset();
+    jnci_UTF8Charset__init_0(var_0);
+    return var_0;
+},
+jnci_UTF8Charset__clinit_ = () => {
+    jnci_UTF8Charset_INSTANCE = jnci_UTF8Charset__init_();
 };
 function jur_MultiLineEOLSet() {
     jur_AbstractSet.call(this);
@@ -11829,89 +12659,23 @@ jur_MultiLineEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_MultiLineEOLSet_getName = $this => {
-    return $rt_s(311);
-};
-function clcs_NoteRepository$delete$lambda$_5_1() {
-    jl_Object.call(this);
-    this.$_031 = null;
-}
-let clcs_NoteRepository$delete$lambda$_5_1__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_031 = var$1;
+    return $rt_s(324);
 },
-clcs_NoteRepository$delete$lambda$_5_1__init_0 = var_0 => {
-    let var_1 = new clcs_NoteRepository$delete$lambda$_5_1();
-    clcs_NoteRepository$delete$lambda$_5_1__init_(var_1, var_0);
-    return var_1;
+jl_ClassNotFoundException = $rt_classWithoutFields(jl_ReflectiveOperationException),
+jl_ClassNotFoundException__init_ = $this => {
+    jl_ReflectiveOperationException__init_($this);
 },
-clcs_NoteRepository$delete$lambda$_5_1_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$delete$9(var$0.$_031, var$1);
-},
-clcs_NoteRepository$delete$lambda$_5_1_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1 = $rt_classWithoutFields(),
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$loadInitialNote$lambda$_6_1();
-    clc_LemmaNetApp$loadInitialNote$lambda$_6_1__init_(var_0);
+jl_ClassNotFoundException__init_0 = () => {
+    let var_0 = new jl_ClassNotFoundException();
+    jl_ClassNotFoundException__init_(var_0);
     return var_0;
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$loadInitialNote$lambda$_6_1_accept(var$0, var$1);
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$10(var$1);
-};
-function clcs_NoteRepository$delete$lambda$_5_0() {
-    let a = this; jl_Object.call(a);
-    a.$_017 = null;
-    a.$_14 = null;
-    a.$_21 = null;
-}
-let clcs_NoteRepository$delete$lambda$_5_0__init_ = (var$0, var$1, var$2, var$3) => {
-    jl_Object__init_(var$0);
-    var$0.$_017 = var$1;
-    var$0.$_14 = var$2;
-    var$0.$_21 = var$3;
-},
-clcs_NoteRepository$delete$lambda$_5_0__init_0 = (var_0, var_1, var_2) => {
-    let var_3 = new clcs_NoteRepository$delete$lambda$_5_0();
-    clcs_NoteRepository$delete$lambda$_5_0__init_(var_3, var_0, var_1, var_2);
-    return var_3;
-},
-clcs_NoteRepository$delete$lambda$_5_0_apply0 = (var$0, var$1) => {
-    return clcs_NoteRepository$delete$lambda$_5_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
-},
-clcs_NoteRepository$delete$lambda$_5_0_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$delete$8(var$0.$_017, var$0.$_14, var$0.$_21, var$1);
-},
-clcs_NoteRepository$delete$lambda$_5_0_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$loadInitialNote$lambda$_6_0();
-    clc_LemmaNetApp$loadInitialNote$lambda$_6_0__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$loadInitialNote$lambda$_6_0_accept(var$0, var$1);
-},
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$9(var$1);
 };
 function jur_AbstractCharClass$LazyJavaDigit$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$027 = null;
+    this.$this$028 = null;
 }
 let jur_AbstractCharClass$LazyJavaDigit$1__init_ = ($this, $this$0) => {
-    $this.$this$027 = $this$0;
+    $this.$this$028 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaDigit$1__init_0 = var_0 => {
@@ -12027,7 +12791,7 @@ jt_DecimalFormatSymbols_clone = $this => {
         }
         return var$1;
     }
-    $rt_throw(jl_AssertionError__init_0($rt_s(312), $e));
+    $rt_throw(jl_AssertionError__init_1($rt_s(325), $e));
 },
 jl_NullPointerException = $rt_classWithoutFields(jl_RuntimeException),
 jl_NullPointerException__init_2 = ($this, $message) => {
@@ -12045,13 +12809,11 @@ jl_NullPointerException__init_ = () => {
     let var_0 = new jl_NullPointerException();
     jl_NullPointerException__init_0(var_0);
     return var_0;
-},
-jl_AutoCloseable = $rt_classWithoutFields(0),
-ji_Closeable = $rt_classWithoutFields(0);
+};
 function ju_Formatter() {
     let a = this; jl_Object.call(a);
     a.$locale1 = null;
-    a.$out0 = null;
+    a.$out1 = null;
     a.$ioException = null;
 }
 let ju_Formatter__init_1 = $this => {
@@ -12072,7 +12834,7 @@ ju_Formatter__init_3 = var_0 => {
 },
 ju_Formatter__init_ = ($this, $a, $l) => {
     jl_Object__init_($this);
-    $this.$out0 = $a;
+    $this.$out1 = $a;
     $this.$locale1 = $l;
 },
 ju_Formatter__init_4 = (var_0, var_1) => {
@@ -12081,13 +12843,13 @@ ju_Formatter__init_4 = (var_0, var_1) => {
     return var_2;
 },
 ju_Formatter_requireOpen = $this => {
-    if ($this.$out0 !== null)
+    if ($this.$out1 !== null)
         return;
     $rt_throw(ju_FormatterClosedException__init_0());
 },
 ju_Formatter_toString = $this => {
     ju_Formatter_requireOpen($this);
-    return $this.$out0.$toString();
+    return $this.$out1.$toString();
 },
 ju_Formatter_format = ($this, $format, $args) => {
     return ju_Formatter_format0($this, $this.$locale1, $format, $args);
@@ -12099,7 +12861,7 @@ ju_Formatter_format0 = ($this, $l, $format, $args) => {
         try {
             if ($args === null)
                 $args = $rt_createArray(jl_Object, 1);
-            (ju_Formatter$FormatWriter__init_0($this, $this.$out0, $l, $format, $args)).$write();
+            (ju_Formatter$FormatWriter__init_0($this, $this.$out1, $l, $format, $args)).$write();
             break a;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -12115,10 +12877,10 @@ ju_Formatter_format0 = ($this, $l, $format, $args) => {
 };
 function jur_AbstractCharClass$LazyJavaSpaceChar$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$022 = null;
+    this.$this$023 = null;
 }
 let jur_AbstractCharClass$LazyJavaSpaceChar$1__init_ = ($this, $this$0) => {
-    $this.$this$022 = $this$0;
+    $this.$this$023 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaSpaceChar$1__init_0 = var_0 => {
@@ -12136,7 +12898,7 @@ function ju_IllegalFormatPrecisionException() {
 let ju_IllegalFormatPrecisionException__init_ = ($this, $precision) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(313)), $precision);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(326)), $precision);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$precision2 = $precision;
 },
@@ -12144,27 +12906,14 @@ ju_IllegalFormatPrecisionException__init_0 = var_0 => {
     let var_1 = new ju_IllegalFormatPrecisionException();
     ju_IllegalFormatPrecisionException__init_(var_1, var_0);
     return var_1;
-};
-function clcu_FocusManager$setupKeyboardHandler$lambda$_1_0() {
-    jl_Object.call(this);
-    this.$_022 = null;
-}
-let clcu_FocusManager$setupKeyboardHandler$lambda$_1_0__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_022 = var$1;
-},
-clcu_FocusManager$setupKeyboardHandler$lambda$_1_0__init_0 = var_0 => {
-    let var_1 = new clcu_FocusManager$setupKeyboardHandler$lambda$_1_0();
-    clcu_FocusManager$setupKeyboardHandler$lambda$_1_0__init_(var_1, var_0);
-    return var_1;
-},
-clcu_FocusManager$setupKeyboardHandler$lambda$_1_0_handleEvent = (var$0, var$1) => {
-    clcu_FocusManager_lambda$setupKeyboardHandler$0(var$0.$_022, var$1);
-},
-clcu_FocusManager$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
-    var$0.$handleEvent(var$1);
 },
 jl_Math = $rt_classWithoutFields(),
+jl_Math_random = () => {
+    return jl_Math_randomImpl();
+},
+jl_Math_randomImpl = () => {
+    return Math.random();
+},
 jl_Math_min = ($a, $b) => {
     if ($a < $b)
         $b = $a;
@@ -12192,7 +12941,7 @@ jl_Math_abs1 = var$1 => {
     return jl_Math_absImpl(var$1);
 },
 clcic_Extensions = $rt_classWithoutFields(),
-clcic_Extensions_updateListener$js_body$_4 = var$1 => {
+clcic_Extensions_updateListener$js_body$_5 = var$1 => {
     return window.CM.EditorView.updateListener.of(update => {
         if (update.docChanged) {
             var$1();
@@ -12234,7 +12983,7 @@ jur_PatternSyntaxException__init_ = (var_0, var_1, var_2) => {
 },
 jur_PatternSyntaxException_getMessage = $this => {
     let $filler, $temp, var$3, var$4, var$5, var$6;
-    $filler = $rt_s(10);
+    $filler = $rt_s(11);
     if ($this.$index2 >= 1) {
         $temp = $rt_createCharArray($this.$index2);
         ju_Arrays_fill2($temp, 32);
@@ -12245,74 +12994,72 @@ jur_PatternSyntaxException_getMessage = $this => {
         var$4 = $this.$index2;
         var$5 = $this.$pattern1;
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(var$6, var$4), $rt_s(257)), var$5), $rt_s(257)), $filler);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(var$6, var$4), $rt_s(261)), var$5), $rt_s(261)), $filler);
         var$5 = jl_StringBuilder_toString(var$6);
     } else
-        var$5 = $rt_s(10);
+        var$5 = $rt_s(11);
     var$6 = jl_StringBuilder__init_();
     jl_StringBuilder_append(jl_StringBuilder_append(var$6, var$3), var$5);
     return jl_StringBuilder_toString(var$6);
 },
 clc_AppUtilities = $rt_classWithoutFields(),
 clc_AppUtilities_loadNoteIntoEditor = $noteId => {
-    clc_Logger_enter($rt_s(314), $rt_s(315));
-    clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_noteRepository.$get3($noteId, clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0__init_0(), clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1__init_0());
+    clc_Logger_enter($rt_s(327), $rt_s(328));
+    clc_AppState_noteRepository.$get3($noteId, clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0__init_0(), clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1__init_0());
 },
 clc_AppUtilities_setMRUNoteSetting = $note => {
     let var$2, var$3, var$4, var$5;
-    clc_Logger_enter($rt_s(314), $rt_s(316));
-    clc_LemmaNetApp_$callClinit();
-    var$2 = clc_LemmaNetApp_settingsRepository;
+    clc_Logger_enter($rt_s(327), $rt_s(329));
+    var$2 = clc_AppState_settingsRepository;
     var$3 = $note.$getId();
     var$4 = clc_AppUtilities$setMRUNoteSetting$lambda$_2_0__init_0();
     var$5 = clc_AppUtilities$setMRUNoteSetting$lambda$_2_1__init_0();
-    var$2.$set0($rt_s(317), var$3, var$4, var$5);
+    var$2.$set0($rt_s(330), var$3, var$4, var$5);
 },
 clc_AppUtilities_refreshTreeView = () => {
-    clc_Logger_enter($rt_s(314), $rt_s(318));
-    clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_noteRepository.$getAll(clc_AppUtilities$refreshTreeView$lambda$_3_0__init_0(), clc_AppUtilities$refreshTreeView$lambda$_3_1__init_0());
+    clc_Logger_enter($rt_s(327), $rt_s(331));
+    clc_AppState_noteRepository.$getAll(clc_AppUtilities$refreshTreeView$lambda$_3_0__init_0(), clc_AppUtilities$refreshTreeView$lambda$_3_1__init_0());
+},
+clc_AppUtilities_saveMultipleToNoteRepo = ($notes, $onComplete, $onError) => {
+    clc_AppState_noteRepository.$saveMultiple($notes, $onComplete, $onError);
 },
 clc_AppUtilities_lambda$refreshTreeView$5 = $error => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(319)), $error);
-    clc_Logger_error($rt_s(314), $rt_s(318), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(332)), $error);
+    clc_Logger_error($rt_s(327), $rt_s(331), jl_StringBuilder_toString(var$2));
 },
 clc_AppUtilities_lambda$refreshTreeView$4 = $notes => {
     let var$2, var$3;
-    clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_treeView.$render0($notes);
+    clc_AppState_treeView.$render0($notes);
     var$2 = $notes.$size();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(320)), var$2), $rt_s(284));
-    clc_Logger_info($rt_s(314), $rt_s(318), jl_StringBuilder_toString(var$3));
-    clc_Logger_exit0($rt_s(314), $rt_s(318));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(333)), var$2), $rt_s(289));
+    clc_Logger_info($rt_s(327), $rt_s(331), jl_StringBuilder_toString(var$3));
+    clc_Logger_exit($rt_s(327), $rt_s(331));
 },
-clc_AppUtilities_lambda$setMRUNoteSetting$3 = $evt => {
-    clc_Logger_warn($rt_s(314), $rt_s(316), $rt_s(321));
-    clc_Logger_exit0($rt_s(314), $rt_s(316));
+clc_AppUtilities_lambda$setMRUNoteSetting$3 = $error => {
+    clc_Logger_warn($rt_s(327), $rt_s(329), $rt_s(334));
+    clc_Logger_exit($rt_s(327), $rt_s(329));
 },
 clc_AppUtilities_lambda$setMRUNoteSetting$2 = () => {
-    clc_Logger_exit0($rt_s(314), $rt_s(316));
+    clc_Logger_exit($rt_s(327), $rt_s(329));
 },
 clc_AppUtilities_lambda$loadNoteIntoEditor$1 = $error => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(322)), $error);
-    clc_Logger_error($rt_s(314), $rt_s(315), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(335)), $error);
+    clc_Logger_error($rt_s(327), $rt_s(328), jl_StringBuilder_toString(var$2));
 },
 clc_AppUtilities_lambda$loadNoteIntoEditor$0 = $note => {
     let var$2, var$3;
-    clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_editorManager.$loadNote($note);
-    clc_LemmaNetApp_statusBar.$setTitle($note.$getTitle());
+    clc_AppState_editorManager.$loadNote($note);
+    clc_AppState_statusBar.$setTitle($note.$getTitle());
     var$2 = $note.$getTitle();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(323)), var$2);
-    clc_Logger_info($rt_s(314), $rt_s(315), jl_StringBuilder_toString(var$3));
-    clc_Logger_exit0($rt_s(314), $rt_s(315));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(336)), var$2);
+    clc_Logger_info($rt_s(327), $rt_s(328), jl_StringBuilder_toString(var$3));
+    clc_Logger_exit($rt_s(327), $rt_s(328));
 },
 ju_AbstractSequentialList = $rt_classWithoutFields(ju_AbstractList),
 ju_AbstractSequentialList__init_ = $this => {
@@ -12376,7 +13123,7 @@ jt_DecimalFormatParser_parse = ($this, $string) => {
     if ($this.$index == $string.$length()) {
         var$2 = new jl_IllegalArgumentException;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(324)), $string);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(337)), $string);
         jl_IllegalArgumentException__init_(var$2, jl_StringBuilder_toString(var$3));
         $rt_throw(var$2);
     }
@@ -12392,7 +13139,7 @@ jt_DecimalFormatParser_parse = ($this, $string) => {
             var$2 = new jl_IllegalArgumentException;
             var$5 = $this.$index;
             var$3 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(325)), var$5), $rt_s(326)), $string);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(338)), var$5), $rt_s(339)), $string);
             jl_IllegalArgumentException__init_(var$2, jl_StringBuilder_toString(var$3));
             $rt_throw(var$2);
         }
@@ -12442,7 +13189,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                             var$7 = $this.$index;
                             var$8 = $this.$string;
                             var$9 = jl_StringBuilder__init_();
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(327)), var$7), $rt_s(326)), var$8);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(340)), var$7), $rt_s(339)), var$8);
                             jl_IllegalArgumentException__init_(var$6, jl_StringBuilder_toString(var$9));
                             $rt_throw(var$6);
                         case 37:
@@ -12462,7 +13209,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                                 var$7 = $this.$index;
                                 var$8 = $this.$string;
                                 var$9 = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(328)), var$7), $rt_s(329)), var$8);
+                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(341)), var$7), $rt_s(342)), var$8);
                                 jl_IllegalArgumentException__init_(var$6, jl_StringBuilder_toString(var$9));
                                 $rt_throw(var$6);
                             }
@@ -12512,7 +13259,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             var$7 = $this.$index;
             var$8 = $this.$string;
             var$9 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(327)), var$7), $rt_s(326)), var$8);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(340)), var$7), $rt_s(339)), var$8);
             jl_IllegalArgumentException__init_(var$6, jl_StringBuilder_toString(var$9));
             $rt_throw(var$6);
         }
@@ -12521,7 +13268,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             var$7 = $this.$index;
             var$8 = $this.$string;
             var$9 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(327)), var$7), $rt_s(326)), var$8);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(340)), var$7), $rt_s(339)), var$8);
             jl_IllegalArgumentException__init_(var$6, jl_StringBuilder_toString(var$9));
             $rt_throw(var$6);
         }
@@ -12577,7 +13324,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
                     var$8 = $this.$index;
                     var$9 = $this.$string;
                     var$10 = jl_StringBuilder__init_();
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(330)), var$8), $rt_s(326)), var$9);
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(343)), var$8), $rt_s(339)), var$9);
                     jl_IllegalArgumentException__init_(var$7, jl_StringBuilder_toString(var$10));
                     $rt_throw(var$7);
                 }
@@ -12591,7 +13338,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$index;
         var$9 = $this.$string;
         var$10 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(331)), var$8), $rt_s(326)), var$9);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(344)), var$8), $rt_s(339)), var$9);
         jl_IllegalArgumentException__init_(var$7, jl_StringBuilder_toString(var$10));
         $rt_throw(var$7);
     }
@@ -12600,7 +13347,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$index;
         var$9 = $this.$string;
         var$10 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(332)), var$8), $rt_s(326)), var$9);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(345)), var$8), $rt_s(339)), var$9);
         jl_IllegalArgumentException__init_(var$7, jl_StringBuilder_toString(var$10));
         $rt_throw(var$7);
     }
@@ -12609,7 +13356,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$index;
         var$9 = $this.$string;
         var$10 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(333)), var$8), $rt_s(326)), var$9);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(346)), var$8), $rt_s(339)), var$9);
         jl_IllegalArgumentException__init_(var$7, jl_StringBuilder_toString(var$10));
         $rt_throw(var$7);
     }
@@ -12638,7 +13385,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
                         var$6 = $this.$index;
                         var$7 = $this.$string;
                         var$8 = jl_StringBuilder__init_();
-                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(334)), var$6), $rt_s(326)), var$7);
+                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(347)), var$6), $rt_s(339)), var$7);
                         jl_IllegalArgumentException__init_(var$5, jl_StringBuilder_toString(var$8));
                         $rt_throw(var$5);
                     case 46:
@@ -12646,7 +13393,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
                         var$6 = $this.$index;
                         var$7 = $this.$string;
                         var$8 = jl_StringBuilder__init_();
-                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(335)), var$6), $rt_s(326)), var$7);
+                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(348)), var$6), $rt_s(339)), var$7);
                         jl_IllegalArgumentException__init_(var$5, jl_StringBuilder_toString(var$8));
                         $rt_throw(var$5);
                     case 48:
@@ -12667,7 +13414,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
         var$6 = $this.$index;
         var$7 = $this.$string;
         var$8 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(336)), var$6), $rt_s(326)), var$7);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(349)), var$6), $rt_s(339)), var$7);
         jl_IllegalArgumentException__init_(var$5, jl_StringBuilder_toString(var$8));
         $rt_throw(var$5);
     }
@@ -12702,7 +13449,7 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
         var$4 = $this.$index;
         var$5 = $this.$string;
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(337)), var$4), $rt_s(326)), var$5);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(350)), var$4), $rt_s(339)), var$5);
         jl_IllegalArgumentException__init_(var$3, jl_StringBuilder_toString(var$6));
         $rt_throw(var$3);
     }
@@ -12715,9 +13462,37 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
     var$4 = $this.$index;
     var$5 = $this.$string;
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(338)), var$4), $rt_s(326)), var$5);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(351)), var$4), $rt_s(339)), var$5);
     jl_IllegalArgumentException__init_(var$3, jl_StringBuilder_toString(var$6));
     $rt_throw(var$3);
+},
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$createWelcomeNote$lambda$_10_1();
+    clc_LemmaNetApp$createWelcomeNote$lambda$_10_1__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$createWelcomeNote$lambda$_10_1_accept(var$0, var$1);
+},
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$createWelcomeNote$13(var$1);
+};
+function clc_LemmaNetApp$createWelcomeNote$lambda$_10_0() {
+    jl_Object.call(this);
+    this.$_067 = null;
+}
+let clc_LemmaNetApp$createWelcomeNote$lambda$_10_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_067 = var$1;
+},
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_0__init_0 = var_0 => {
+    let var_1 = new clc_LemmaNetApp$createWelcomeNote$lambda$_10_0();
+    clc_LemmaNetApp$createWelcomeNote$lambda$_10_0__init_(var_1, var_0);
+    return var_1;
 };
 function jur_Pattern() {
     let a = this; jl_Object.call(a);
@@ -12741,7 +13516,7 @@ jur_Pattern_split0 = ($this, $inputSeq, $limit) => {
     $curPos = 0;
     if (!$inputSeq.$length()) {
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(10);
+        var$7.data[0] = $rt_s(11);
         return var$7;
     }
     while (jur_Matcher_find0($mat)) {
@@ -12777,9 +13552,9 @@ jur_Pattern_pattern = $this => {
 },
 jur_Pattern_compile0 = ($pattern, $flags) => {
     if ($pattern === null)
-        $rt_throw(jl_NullPointerException__init_1($rt_s(339)));
+        $rt_throw(jl_NullPointerException__init_1($rt_s(352)));
     if ($flags && ($flags | 255) != 255)
-        $rt_throw(jl_IllegalArgumentException__init_2($rt_s(10)));
+        $rt_throw(jl_IllegalArgumentException__init_2($rt_s(11)));
     jur_AbstractSet_$callClinit();
     jur_AbstractSet_counter = 1;
     return jur_Pattern_compileImpl(jur_Pattern__init_0(), $pattern, $flags);
@@ -12792,7 +13567,7 @@ jur_Pattern_compileImpl = ($this, $pattern, $flags) => {
         jur_Pattern_finalizeCompile($this);
         return $this;
     }
-    $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+    $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
 },
 jur_Pattern_processAlternations = ($this, $last) => {
     let $auxRange, var$3, $rangeSet;
@@ -12949,7 +13724,7 @@ jur_Pattern_processSequence = $this => {
         if (!jl_Character_isSupplementaryCodePoint($ch))
             $substring.$append14($ch & 65535);
         else
-            $substring.$append16(jl_Character_toChars($ch));
+            $substring.$append17(jl_Character_toChars($ch));
     }
     if (!jur_Pattern_hasFlag($this, 2))
         return jur_SequenceSet__init_0($substring);
@@ -13037,7 +13812,7 @@ jur_Pattern_processSubExpression = ($this, $last) => {
         $cur = jur_Pattern_processQuantifier($this, $last, $term);
     } else {
         if ($last instanceof jur_FinalSet)
-            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
         $cur = jur_EmptySet__init_($last);
     }
     a: {
@@ -13191,7 +13966,7 @@ jur_Pattern_processTerminal = ($this, $last) => {
                         $newFlags = $this.$flags0;
                     $term = jur_Pattern_processExpression($this, $ch, $newFlags, $last);
                     if ($this.$lexemes.$peek() != (-536870871))
-                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
                     $this.$lexemes.$next0();
                 }
             } else {
@@ -13267,7 +14042,7 @@ jur_Pattern_processTerminal = ($this, $last) => {
                                 }
                                 $term = jur_Pattern_processRange($this, $negative, $last);
                                 if ($this.$lexemes.$peek() != (-536870819))
-                                    $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+                                    $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
                                 $this.$lexemes.$setMode(1);
                                 $this.$lexemes.$next0();
                                 break a;
@@ -13302,7 +14077,7 @@ jur_Pattern_processTerminal = ($this, $last) => {
                     }
                     $number = ($ch & 2147483647) - 48 | 0;
                     if ($this.$globalGroupIndex < $number)
-                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
                     $this.$lexemes.$next0();
                     $this.$consCount0 = $this.$consCount0 + 1 | 0;
                     $term = !jur_Pattern_hasFlag($this, 2) ? jur_BackReferenceSet__init_0($number, $this.$consCount0) : jur_Pattern_hasFlag($this, 64) ? jur_UCIBackReferenceSet__init_0($number, $this.$consCount0) : jur_CIBackReferenceSet__init_0($number, $this.$consCount0);
@@ -13324,7 +14099,7 @@ jur_Pattern_processTerminal = ($this, $last) => {
                         $rt_throw(var$9);
                     }
                     if ($last instanceof jur_FinalSet)
-                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
+                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$lexemes.$toString(), $this.$lexemes.$getIndex()));
                     $term = jur_EmptySet__init_($last);
                 }
             }
@@ -13482,16 +14257,16 @@ jur_Pattern_processRangeExpression = ($this, $alt) => {
                 }
                 $firstInClass = 0;
             }
-            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), jur_Pattern_pattern($this), $this.$lexemes.$getIndex()));
+            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), jur_Pattern_pattern($this), $this.$lexemes.$getIndex()));
         }
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), jur_Pattern_pattern($this), $this.$lexemes.$getIndex()));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), jur_Pattern_pattern($this), $this.$lexemes.$getIndex()));
     }
     if (!$notClosed) {
         if ($buffer >= 0)
             $res.$add($buffer);
         return $res;
     }
-    $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), jur_Pattern_pattern($this), $this.$lexemes.$getIndex() - 1 | 0));
+    $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), jur_Pattern_pattern($this), $this.$lexemes.$getIndex() - 1 | 0));
 },
 jur_Pattern_processCharSet = ($this, $ch) => {
     let $isSupplCodePoint;
@@ -13556,17 +14331,17 @@ jur_Pattern_finalizeCompile = $this => {
 },
 jur_Pattern_quote = $s => {
     let $sb, $apos, var$4, $apos_0;
-    $sb = (jl_StringBuilder__init_()).$append12($rt_s(340));
+    $sb = (jl_StringBuilder__init_()).$append12($rt_s(353));
     $apos = 0;
     while (true) {
-        var$4 = $s.$indexOf0($rt_s(341), $apos);
+        var$4 = $s.$indexOf0($rt_s(354), $apos);
         if (var$4 < 0)
             break;
         $apos_0 = var$4 + 2 | 0;
-        ($sb.$append12($s.$substring0($apos, $apos_0))).$append12($rt_s(342));
+        ($sb.$append12($s.$substring0($apos, $apos_0))).$append12($rt_s(355));
         $apos = $apos_0;
     }
-    return (($sb.$append12($s.$substring($apos))).$append12($rt_s(341))).$toString();
+    return (($sb.$append12($s.$substring($apos))).$append12($rt_s(354))).$toString();
 },
 jur_Pattern_groupCount = $this => {
     return $this.$globalGroupIndex;
@@ -13620,182 +14395,555 @@ jur_PosAltGroupQuantifierSet_matches = ($this, $stringIndex, $testString, $match
 },
 jur_PosAltGroupQuantifierSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
+};
+function clcu_CommandPalette() {
+    let a = this; clcu_Modal.call(a);
+    a.$commandRegistry = null;
+    a.$input = null;
+    a.$list0 = null;
+    a.$filteredCommands = null;
+    a.$selectedIndex = 0;
+}
+let clcu_CommandPalette__init_ = ($this, $commandRegistry) => {
+    clcu_Modal__init_($this);
+    $this.$selectedIndex = 0;
+    $this.$commandRegistry = $commandRegistry;
+    $this.$createModal();
 },
-clc_LemmaNetApp$initializeEditor$lambda$_5_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$initializeEditor$lambda$_5_0__init_ = var$0 => {
-    jl_Object__init_(var$0);
+clcu_CommandPalette__init_0 = var_0 => {
+    let var_1 = new clcu_CommandPalette();
+    clcu_CommandPalette__init_(var_1, var_0);
+    return var_1;
 },
-clc_LemmaNetApp$initializeEditor$lambda$_5_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$initializeEditor$lambda$_5_0();
-    clc_LemmaNetApp$initializeEditor$lambda$_5_0__init_(var_0);
+clcu_CommandPalette_buildContent = $this => {
+    let var$1, var$2, var$3;
+    clc_Logger_enter($rt_s(356), $rt_s(357));
+    $this.$input = document.createElement("input");
+    $this.$input.classList.add("command-palette-input");
+    $this.$input["placeholder"] = "Type a command...";
+    $this.$input["type"] = "text";
+    $this.$content0.appendChild($this.$input);
+    $this.$list0 = document.createElement("div");
+    $this.$list0.classList.add("command-palette-list");
+    $this.$content0.appendChild($this.$list0);
+    var$1 = $this.$input;
+    var$2 = clcu_CommandPalette$buildContent$lambda$_1_0__init_0($this);
+    var$1.addEventListener("input", otji_JS_function(var$2, "handleEvent"));
+    var$1 = $this.$input;
+    var$3 = clcu_CommandPalette$buildContent$lambda$_1_1__init_0($this);
+    var$1.addEventListener("keydown", otji_JS_function(var$3, "handleEvent"));
+    clc_Logger_exit($rt_s(356), $rt_s(357));
+},
+clcu_CommandPalette_onOpen = $this => {
+    clc_Logger_info($rt_s(356), $rt_s(358), $rt_s(359));
+    $this.$input["value"] = "";
+    $this.$selectedIndex = 0;
+    $this.$filteredCommands = $this.$commandRegistry.$getEnabledCommands();
+    clcu_CommandPalette_renderCommands($this);
+    $this.$input.focus();
+},
+clcu_CommandPalette_onClose = $this => {
+    clc_Logger_info($rt_s(356), $rt_s(360), $rt_s(361));
+    $this.$input["value"] = "";
+},
+clcu_CommandPalette_handleInput = $this => {
+    let $query;
+    $query = $rt_str($this.$input["value"]);
+    if ($query !== null && !($query.$trim()).$isEmpty())
+        $this.$filteredCommands = clcu_CommandPalette_fuzzySearch($this, $query, $this.$commandRegistry.$getEnabledCommands());
+    else
+        $this.$filteredCommands = $this.$commandRegistry.$getEnabledCommands();
+    $this.$selectedIndex = 0;
+    clcu_CommandPalette_renderCommands($this);
+},
+clcu_CommandPalette_handleKeydown = ($this, $event) => {
+    let $key, var$3;
+    a: {
+        $key = $rt_str($event.key);
+        var$3 = (-1);
+        switch ($key.$hashCode0()) {
+            case 67114680:
+                if (!$key.$equals($rt_s(362)))
+                    break a;
+                var$3 = 2;
+                break a;
+            case 930625636:
+                if (!$key.$equals($rt_s(363)))
+                    break a;
+                var$3 = 1;
+                break a;
+            case 977535019:
+                if (!$key.$equals($rt_s(364)))
+                    break a;
+                var$3 = 0;
+                break a;
+            case 2084662433:
+                if (!$key.$equals($rt_s(256)))
+                    break a;
+                var$3 = 3;
+                break a;
+            default:
+        }
+    }
+    b: {
+        c: {
+            switch (var$3) {
+                case 0:
+                    break c;
+                case 1:
+                    $event.preventDefault();
+                    if ($this.$selectedIndex <= 0)
+                        break b;
+                    $this.$selectedIndex = $this.$selectedIndex - 1 | 0;
+                    clcu_CommandPalette_renderCommands($this);
+                    break b;
+                case 2:
+                    break;
+                case 3:
+                    break b;
+                default:
+                    break b;
+            }
+            $event.preventDefault();
+            clcu_CommandPalette_executeSelected($this);
+            break b;
+        }
+        $event.preventDefault();
+        if ($this.$selectedIndex < ($this.$filteredCommands.$size() - 1 | 0)) {
+            $this.$selectedIndex = $this.$selectedIndex + 1 | 0;
+            clcu_CommandPalette_renderCommands($this);
+        }
+    }
+},
+clcu_CommandPalette_executeSelected = $this => {
+    let $command, var$2, var$3;
+    if ($this.$filteredCommands !== null && $this.$selectedIndex >= 0 && $this.$selectedIndex < $this.$filteredCommands.$size()) {
+        $command = $this.$filteredCommands.$get($this.$selectedIndex);
+        var$2 = $command.$getLabel();
+        var$3 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(365)), var$2);
+        clc_Logger_info($rt_s(356), $rt_s(366), jl_StringBuilder_toString(var$3));
+        $this.$close();
+        $command.$execute();
+    }
+},
+clcu_CommandPalette_renderCommands = $this => {
+    let $empty, $i, $command, $item, var$5;
+    a: {
+        clc_Logger_enter($rt_s(356), $rt_s(367));
+        $this.$list0.innerHTML = "";
+        if (!($this.$filteredCommands !== null && !$this.$filteredCommands.$isEmpty())) {
+            $empty = document.createElement("div");
+            $empty.classList.add("command-palette-empty");
+            $empty.innerHTML = "No commands found";
+            $this.$list0.appendChild($empty);
+        } else {
+            $i = 0;
+            while (true) {
+                if ($i >= $this.$filteredCommands.$size())
+                    break a;
+                $command = $this.$filteredCommands.$get($i);
+                $item = clcu_CommandPalette_createCommandItem($this, $command, $i != $this.$selectedIndex ? 0 : 1);
+                var$5 = clcu_CommandPalette$renderCommands$lambda$_7_0__init_0($this, $i);
+                $item.addEventListener("click", otji_JS_function(var$5, "handleEvent"));
+                $this.$list0.appendChild($item);
+                $i = $i + 1 | 0;
+            }
+        }
+    }
+    clc_Logger_exit($rt_s(356), $rt_s(367));
+},
+clcu_CommandPalette_createCommandItem = ($this, $command, $selected) => {
+    let $item, $label, $shortcut, $shortcutEl;
+    $item = document.createElement("div");
+    $item.classList.add("command-palette-item");
+    if ($selected)
+        $item.classList.add("selected");
+    $label = document.createElement("div");
+    $label.classList.add("command-palette-item-label");
+    $label.innerHTML = $rt_ustr($command.$getLabel());
+    $item.appendChild($label);
+    $shortcut = $command.$getShortcut();
+    if ($shortcut !== null && !$shortcut.$isEmpty()) {
+        $shortcutEl = document.createElement("div");
+        $shortcutEl.classList.add("command-palette-item-shortcut");
+        $shortcutEl.innerHTML = $rt_ustr($shortcut);
+        $item.appendChild($shortcutEl);
+    }
+    return $item;
+},
+clcu_CommandPalette_fuzzySearch = ($this, $query, $commands) => {
+    let $items, var$4, $cmd, var$6, var$7, $item, $results, $filtered, $i, $result, $originalIndex;
+    clc_Logger_enter($rt_s(356), $rt_s(368));
+    $items = clcu_CommandPalette_createJSArray$js_body$_10();
+    var$4 = $commands.$iterator();
+    while (var$4.$hasNext()) {
+        $cmd = var$4.$next();
+        var$6 = $cmd.$getLabel();
+        var$7 = $cmd.$getDescription();
+        $item = clcu_CommandPalette_createSearchItem$js_body$_11($rt_ustr(var$6), $rt_ustr(var$7));
+        $items.push($item);
+    }
+    $results = clcu_CommandPalette_performFuzzySearch$js_body$_13($rt_ustr($query), $items);
+    $filtered = ju_ArrayList__init_();
+    $i = 0;
+    while ($i < $results.length) {
+        $result = $results[$i];
+        $originalIndex = $result.index;
+        if ($originalIndex >= 0 && $originalIndex < $commands.$size())
+            $filtered.$add2($commands.$get($originalIndex));
+        $i = $i + 1 | 0;
+    }
+    clc_Logger_exit($rt_s(356), $rt_s(368));
+    return $filtered;
+},
+clcu_CommandPalette_lambda$renderCommands$2 = ($this, $index, $evt) => {
+    $this.$selectedIndex = $index;
+    clcu_CommandPalette_executeSelected($this);
+},
+clcu_CommandPalette_lambda$buildContent$1 = ($this, $keyEvent) => {
+    clcu_CommandPalette_handleKeydown($this, $keyEvent);
+},
+clcu_CommandPalette_lambda$buildContent$0 = ($this, $evt) => {
+    clcu_CommandPalette_handleInput($this);
+},
+clcu_CommandPalette_createJSArray$js_body$_10 = () => {
+    return [];
+},
+clcu_CommandPalette_createSearchItem$js_body$_11 = (var$1, var$2) => {
+    return { label : var$1, description : var$2 };
+},
+clcu_CommandPalette_performFuzzySearch$js_body$_13 = (var$1, var$2) => {
+    var fuse = new Fuse(var$2, { keys : ['label', 'description'], threshold : 0.4, includeScore : true });
+    var results = fuse.search(var$1);
+    return results.map(function(r, idx) {
+        return { index : var$2.indexOf(r.item), score : r.score };
+    });
+};
+function clce_UndoTreeManager() {
+    let a = this; jl_Object.call(a);
+    a.$currentTree = null;
+    a.$currentNoteId0 = null;
+    a.$lastPushTime = Long_ZERO;
+}
+let clce_UndoTreeManager__init_ = $this => {
+    jl_Object__init_($this);
+    $this.$lastPushTime = Long_ZERO;
+    clce_UndoTreeManager_setupKeyboardHandler($this);
+},
+clce_UndoTreeManager__init_0 = () => {
+    let var_0 = new clce_UndoTreeManager();
+    clce_UndoTreeManager__init_(var_0);
     return var_0;
 },
-clc_LemmaNetApp$initializeEditor$lambda$_5_0_run = var$0 => {
-    clc_LemmaNetApp_lambda$initializeEditor$4();
+clce_UndoTreeManager_loadTree = ($this, $noteId, $initialContent) => {
+    clc_Logger_enter($rt_s(369), $rt_s(370));
+    $this.$currentNoteId0 = $noteId;
+    clc_AppState_undoTreeRepository.$get3($noteId, clce_UndoTreeManager$loadTree$lambda$_1_0__init_0($this), clce_UndoTreeManager$loadTree$lambda$_1_1__init_0($this, $noteId, $initialContent));
+    clc_Logger_exit($rt_s(369), $rt_s(370));
+},
+clce_UndoTreeManager_pushState = $this => {
+    let $now, $content;
+    $now = jl_System_currentTimeMillis();
+    if (Long_lt(Long_sub($now, $this.$lastPushTime), Long_fromInt(500)))
+        return;
+    $this.$lastPushTime = $now;
+    if ($this.$currentTree !== null) {
+        $content = clc_AppState_editorManager.$getContent();
+        $this.$currentTree.$push($content);
+        clc_AppState_undoTreeRepository.$save0($this.$currentTree, clce_UndoTreeManager$pushState$lambda$_2_0__init_0(), clce_UndoTreeManager$pushState$lambda$_2_1__init_0());
+    }
+},
+clce_UndoTreeManager_undo = $this => {
+    let $previous;
+    clc_Logger_info($rt_s(369), $rt_s(371), $rt_s(372));
+    if ($this.$currentTree !== null) {
+        $previous = $this.$currentTree.$undo();
+        if ($previous !== null) {
+            clc_AppState_editorManager.$loadContent($previous.$getContent());
+            clce_UndoTreeManager_saveTree($this);
+        }
+    }
+},
+clce_UndoTreeManager_redo = $this => {
+    let $next;
+    clc_Logger_info($rt_s(369), $rt_s(373), $rt_s(374));
+    if ($this.$currentTree !== null) {
+        $next = $this.$currentTree.$redo();
+        if ($next !== null) {
+            clc_AppState_editorManager.$loadContent($next.$getContent());
+            clce_UndoTreeManager_saveTree($this);
+        }
+    }
+},
+clce_UndoTreeManager_temporalUndo = $this => {
+    let $previous;
+    clc_Logger_info($rt_s(369), $rt_s(375), $rt_s(376));
+    if ($this.$currentTree !== null) {
+        $previous = $this.$currentTree.$temporalUndo();
+        if ($previous !== null) {
+            clc_AppState_editorManager.$loadContent($previous.$getContent());
+            clce_UndoTreeManager_saveTree($this);
+        }
+    }
+},
+clce_UndoTreeManager_temporalRedo = $this => {
+    let $next;
+    clc_Logger_info($rt_s(369), $rt_s(377), $rt_s(378));
+    if ($this.$currentTree !== null) {
+        $next = $this.$currentTree.$temporalRedo();
+        if ($next !== null) {
+            clc_AppState_editorManager.$loadContent($next.$getContent());
+            clce_UndoTreeManager_saveTree($this);
+        }
+    }
+},
+clce_UndoTreeManager_saveTree = $this => {
+    if ($this.$currentTree !== null)
+        clc_AppState_undoTreeRepository.$save0($this.$currentTree, clce_UndoTreeManager$saveTree$lambda$_7_0__init_0(), clce_UndoTreeManager$saveTree$lambda$_7_1__init_0());
+},
+clce_UndoTreeManager_setupKeyboardHandler = $this => {
+    let var$1;
+    var$1 = clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0__init_0($this);
+    document.addEventListener("keydown", otji_JS_function(var$1, "handleEvent"), true);
+},
+clce_UndoTreeManager_lambda$setupKeyboardHandler$6 = ($this, $keyEvent) => {
+    let $isCtrl, $isShift, $key, $handled;
+    $isCtrl = !($keyEvent.ctrlKey ? 1 : 0) && !($keyEvent.metaKey ? 1 : 0) ? 0 : 1;
+    $isShift = $keyEvent.shiftKey ? 1 : 0;
+    $key = $rt_str($keyEvent.key).$toLowerCase1();
+    $handled = 0;
+    if ($isCtrl && !$isShift && $key.$equals($rt_s(379))) {
+        clce_UndoTreeManager_undo($this);
+        $handled = 1;
+    } else if ($isCtrl && $isShift && $key.$equals($rt_s(379))) {
+        clce_UndoTreeManager_redo($this);
+        $handled = 1;
+    } else if ($isCtrl && !$isShift && $key.$equals($rt_s(380))) {
+        clce_UndoTreeManager_temporalUndo($this);
+        $handled = 1;
+    } else if ($isCtrl && $isShift && $key.$equals($rt_s(380))) {
+        clce_UndoTreeManager_temporalRedo($this);
+        $handled = 1;
+    }
+    if ($handled) {
+        $keyEvent.preventDefault();
+        $keyEvent.stopPropagation();
+    }
+},
+clce_UndoTreeManager_lambda$saveTree$5 = $error => {
+    let var$2;
+    var$2 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(381)), $error);
+    clc_Logger_error($rt_s(369), $rt_s(382), jl_StringBuilder_toString(var$2));
+},
+clce_UndoTreeManager_lambda$saveTree$4 = () => {
+    return;
+},
+clce_UndoTreeManager_lambda$pushState$3 = $error => {
+    let var$2;
+    var$2 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(383)), $error);
+    clc_Logger_error($rt_s(369), $rt_s(384), jl_StringBuilder_toString(var$2));
+},
+clce_UndoTreeManager_lambda$pushState$2 = () => {
+    clc_Logger_info($rt_s(369), $rt_s(384), $rt_s(385));
+},
+clce_UndoTreeManager_lambda$loadTree$1 = ($this, $noteId, $initialContent, $error) => {
+    clc_Logger_info($rt_s(369), $rt_s(370), $rt_s(386));
+    $this.$currentTree = clce_UndoTree__init_0($noteId);
+    $this.$currentTree.$initialize($initialContent);
+},
+clce_UndoTreeManager_lambda$loadTree$0 = ($this, $tree) => {
+    $this.$currentTree = $tree;
+    clc_Logger_info($rt_s(369), $rt_s(370), $rt_s(387));
+};
+function clcu_AttachmentPanel$createPanel$lambda$_1_0() {
+    jl_Object.call(this);
+    this.$_013 = null;
+}
+let clcu_AttachmentPanel$createPanel$lambda$_1_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_013 = var$1;
+},
+clcu_AttachmentPanel$createPanel$lambda$_1_0__init_0 = var_0 => {
+    let var_1 = new clcu_AttachmentPanel$createPanel$lambda$_1_0();
+    clcu_AttachmentPanel$createPanel$lambda$_1_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_AttachmentPanel$createPanel$lambda$_1_0_handleEvent = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$createPanel$0(var$0.$_013, var$1);
+},
+clcu_AttachmentPanel$createPanel$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 },
 clc_LemmaNetApp = $rt_classWithoutFields(),
-clc_LemmaNetApp_statusBar = null,
-clc_LemmaNetApp_indexedDBWrapper = null,
-clc_LemmaNetApp_settingsRepository = null,
-clc_LemmaNetApp_noteRepository = null,
-clc_LemmaNetApp_editorManager = null,
-clc_LemmaNetApp_autoSaveManager = null,
-clc_LemmaNetApp_treeView = null,
-clc_LemmaNetApp_treeNavigator = null,
-clc_LemmaNetApp_treeOperations = null,
-clc_LemmaNetApp_focusManager = null,
-clc_LemmaNetApp_indexedDBLoadedSuccessfully = 0,
 clc_LemmaNetApp_$callClinit = () => {
     clc_LemmaNetApp_$callClinit = $rt_eraseClinit(clc_LemmaNetApp);
     clc_LemmaNetApp__clinit_();
-};
-let clc_LemmaNetApp_main = $args => {
+},
+clc_LemmaNetApp_main = $args => {
     let var$2, var$3;
     clc_LemmaNetApp_$callClinit();
-    clc_Logger_enter($rt_s(343), $rt_s(344));
+    clc_Logger_enter($rt_s(388), $rt_s(9));
     var$2 = window.document;
     var$3 = clc_LemmaNetApp$main$lambda$_1_0__init_0();
     var$2.addEventListener("DOMContentLoaded", otji_JS_function(var$3, "handleEvent"));
 },
 clc_LemmaNetApp_initializeStatusBar = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_Logger_enter($rt_s(343), $rt_s(345));
-    clc_LemmaNetApp_statusBar = clcu_StatusBar__init_0();
-    clc_LemmaNetApp_statusBar.$initialize();
-    clc_LemmaNetApp_statusBar.$setReady();
-    clc_Logger_exit0($rt_s(343), $rt_s(345));
+    clc_Logger_enter($rt_s(388), $rt_s(389));
+    clc_AppState_statusBar = clcu_StatusBar__init_0();
+    clc_AppState_statusBar.$setReady();
+    clc_Logger_exit($rt_s(388), $rt_s(389));
 },
 clc_LemmaNetApp_initializeDB = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_indexedDBWrapper = clcs_IndexedDBWrapper__init_0();
-    return clc_LemmaNetApp_indexedDBWrapper.$initialize0();
+    clc_AppState_indexedDBWrapper = clcs_IndexedDBWrapper__init_0();
+    return clc_AppState_indexedDBWrapper.$resolveDatabase();
 },
-clc_LemmaNetApp_initializeTreeView = () => {
+clc_LemmaNetApp_initializeCommandPalette = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_Logger_enter($rt_s(343), $rt_s(346));
-    clc_LemmaNetApp_treeView = clcu_TreeView__init_0();
-    clc_LemmaNetApp_treeView.$setOnNoteSelected(clc_LemmaNetApp$initializeTreeView$lambda$_4_0__init_0());
-    clc_LemmaNetApp_treeNavigator = clcu_TreeNavigator__init_0(clc_LemmaNetApp_treeView);
-    clc_LemmaNetApp_treeOperations = clcu_TreeOperations__init_0(clc_LemmaNetApp_treeView, clc_LemmaNetApp_noteRepository);
-    clc_LemmaNetApp_treeView.$setTreeOperations(clc_LemmaNetApp_treeOperations);
-    clc_LemmaNetApp_focusManager = clcu_FocusManager__init_0();
-    clc_Logger_exit0($rt_s(343), $rt_s(346));
+    clc_Logger_enter($rt_s(388), $rt_s(390));
+    clc_AppState_commandRegistry = clcuc_CommandRegistry__init_0();
+    clc_AppState_commandPalette = clcu_CommandPalette__init_0(clc_AppState_commandRegistry);
+    clc_Logger_exit($rt_s(388), $rt_s(390));
+},
+clc_LemmaNetApp_initializeTree = () => {
+    clc_LemmaNetApp_$callClinit();
+    clc_Logger_enter($rt_s(388), $rt_s(391));
+    clc_AppState_treeView = clcu_TreeView__init_0();
+    clc_AppState_treeView.$setOnNoteSelected(clc_LemmaNetApp$initializeTree$lambda$_5_0__init_0());
+    clc_AppState_treeNavigator = clcu_TreeNavigator__init_0(clc_AppState_treeView);
+    clc_AppState_treeOperations = clcu_TreeOperations__init_0();
+    clc_AppState_treeView.$setTreeOperations(clc_AppState_treeOperations);
+    clc_Logger_exit($rt_s(388), $rt_s(391));
+},
+clc_LemmaNetApp_initializeFocusManager = () => {
+    clc_LemmaNetApp_$callClinit();
+    clc_AppState_focusManager = clcu_FocusManager__init_0();
+    clc_AppState_focusManager.$setCommandPalette(clc_AppState_commandPalette);
 },
 clc_LemmaNetApp_initializeEditor = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_editorManager = clce_EditorManager__init_0($rt_s(347));
-    clc_LemmaNetApp_autoSaveManager = clcu_AutoSaveManager__init_0(clc_LemmaNetApp_editorManager, clc_LemmaNetApp_noteRepository, clc_LemmaNetApp_statusBar);
-    clc_LemmaNetApp_editorManager.$setOnContentChange(clc_LemmaNetApp$initializeEditor$lambda$_5_0__init_0());
+    clc_AppState_editorManager = clce_EditorManager__init_0($rt_s(392));
+    clc_AppState_autoSaveManager = clcu_AutoSaveManager__init_0();
+    clc_AppState_attachmentPanel = clcu_AttachmentPanel__init_0();
+    clc_AppState_undoTreeManager = clce_UndoTreeManager__init_0();
+    clc_AppState_editorManager.$setOnContentChange(clc_LemmaNetApp$initializeEditor$lambda$_7_0__init_0());
+    clc_AppState_editorManager.$setOnNoteLoaded(clc_LemmaNetApp$initializeEditor$lambda$_7_1__init_0());
 },
 clc_LemmaNetApp_loadInitialNote = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_Logger_enter($rt_s(343), $rt_s(348));
-    clc_LemmaNetApp_noteRepository.$getAll(clc_LemmaNetApp$loadInitialNote$lambda$_6_0__init_0(), clc_LemmaNetApp$loadInitialNote$lambda$_6_1__init_0());
+    clc_Logger_enter($rt_s(388), $rt_s(393));
+    clc_AppState_noteRepository.$getAll(clc_LemmaNetApp$loadInitialNote$lambda$_8_0__init_0(), clc_LemmaNetApp$loadInitialNote$lambda$_8_1__init_0());
 },
 clc_LemmaNetApp_loadAnyNote = () => {
     let $cachedNotes, $any, var$3, var$4;
     clc_LemmaNetApp_$callClinit();
-    clc_Logger_enter($rt_s(343), $rt_s(349));
-    $cachedNotes = clc_LemmaNetApp_noteRepository.$getCachedNotes();
+    clc_Logger_enter($rt_s(388), $rt_s(394));
+    $cachedNotes = clc_AppState_noteRepository.$getCachedNotes();
     if ($cachedNotes !== null && !$cachedNotes.$isEmpty()) {
         $any = $cachedNotes.$get(0);
-        clc_LemmaNetApp_treeView.$selectNote($any.$getId());
-        clc_LemmaNetApp_treeView.$expandToNode($cachedNotes, $any.$getId());
-        clc_LemmaNetApp_treeView.$render0($cachedNotes);
-        clc_LemmaNetApp_editorManager.$loadNote($any);
-        clc_LemmaNetApp_statusBar.$setTitle($any.$getTitle());
+        clc_AppState_treeView.$selectNote($any.$getId());
+        clc_AppState_treeView.$expandToNode($cachedNotes, $any.$getId());
+        clc_AppState_treeView.$render0($cachedNotes);
+        clc_AppState_editorManager.$loadNote($any);
+        clc_AppState_statusBar.$setTitle($any.$getTitle());
         var$3 = $any.$getId();
         var$4 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(323)), var$3);
-        clc_Logger_info($rt_s(343), $rt_s(349), jl_StringBuilder_toString(var$4));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(336)), var$3);
+        clc_Logger_info($rt_s(388), $rt_s(394), jl_StringBuilder_toString(var$4));
     } else
         clc_LemmaNetApp_createWelcomeNote();
-    clc_Logger_exit0($rt_s(343), $rt_s(349));
+    clc_Logger_exit($rt_s(388), $rt_s(394));
 },
 clc_LemmaNetApp_createWelcomeNote = () => {
     let $welcomeNote;
     clc_LemmaNetApp_$callClinit();
     $welcomeNote = clcm_Note__init_();
-    $welcomeNote.$setTitle($rt_s(350));
-    $welcomeNote.$setContent($rt_s(351));
-    clc_LemmaNetApp_noteRepository.$save($welcomeNote, clc_LemmaNetApp$createWelcomeNote$lambda$_8_0__init_0($welcomeNote), clc_LemmaNetApp$createWelcomeNote$lambda$_8_1__init_0());
+    $welcomeNote.$setTitle($rt_s(395));
+    $welcomeNote.$setContent($rt_s(396));
+    clc_AppState_noteRepository.$save($welcomeNote, clc_LemmaNetApp$createWelcomeNote$lambda$_10_0__init_0($welcomeNote), clc_LemmaNetApp$createWelcomeNote$lambda$_10_1__init_0());
 },
 clc_LemmaNetApp_getCachedNotes = () => {
     clc_LemmaNetApp_$callClinit();
-    return clc_LemmaNetApp_noteRepository.$getCachedNotes();
+    return clc_AppState_noteRepository.$getCachedNotes();
 },
-clc_LemmaNetApp_lambda$createWelcomeNote$12 = $error => {
+clc_LemmaNetApp_lambda$createWelcomeNote$13 = $error => {
     let var$2;
     clc_LemmaNetApp_$callClinit();
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(352)), $error);
-    clc_Logger_error($rt_s(343), $rt_s(353), jl_StringBuilder_toString(var$2));
-    clc_JS_Utils_crashGracefully($rt_s(354));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(397)), $error);
+    clc_Logger_error($rt_s(388), $rt_s(398), jl_StringBuilder_toString(var$2));
+    clc_JS_Utils_crashGracefully($rt_s(399));
 },
-clc_LemmaNetApp_lambda$createWelcomeNote$11 = $welcomeNote => {
-    clc_LemmaNetApp_$callClinit();
-    clc_AppUtilities_refreshTreeView();
-    clc_LemmaNetApp_treeView.$selectNote($welcomeNote.$getId());
-    clc_LemmaNetApp_editorManager.$loadNote($welcomeNote);
-    clc_LemmaNetApp_statusBar.$setTitle($welcomeNote.$getTitle());
-    clc_Logger_info($rt_s(343), $rt_s(353), $rt_s(355));
-},
-clc_LemmaNetApp_lambda$loadInitialNote$10 = $error => {
+clc_LemmaNetApp_lambda$loadInitialNote$11 = $error => {
     let var$2;
     clc_LemmaNetApp_$callClinit();
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(356)), $error);
-    clc_Logger_error($rt_s(343), $rt_s(348), jl_StringBuilder_toString(var$2));
-    clc_JS_Utils_crashGracefully($rt_s(357));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(400)), $error);
+    clc_Logger_error($rt_s(388), $rt_s(393), jl_StringBuilder_toString(var$2));
+    clc_JS_Utils_crashGracefully($rt_s(401));
 },
-clc_LemmaNetApp_lambda$loadInitialNote$9 = $notes => {
+clc_LemmaNetApp_lambda$loadInitialNote$10 = $notes => {
     clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_treeView.$render0($notes);
-    clc_LemmaNetApp_settingsRepository.$get3($rt_s(317), clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0__init_0(), clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1__init_0());
+    clc_AppState_treeView.$render0($notes);
+    clc_AppState_settingsRepository.$get3($rt_s(330), clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0__init_0(), clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1__init_0());
 },
-clc_LemmaNetApp_lambda$loadInitialNote$8 = $error => {
+clc_LemmaNetApp_lambda$loadInitialNote$9 = $error => {
     let var$2;
     clc_LemmaNetApp_$callClinit();
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(358)), $error);
-    clc_Logger_warn($rt_s(343), $rt_s(348), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(402)), $error);
+    clc_Logger_warn($rt_s(388), $rt_s(393), jl_StringBuilder_toString(var$2));
     clc_LemmaNetApp_loadAnyNote();
 },
-clc_LemmaNetApp_lambda$loadInitialNote$7 = $mruNoteId => {
+clc_LemmaNetApp_lambda$loadInitialNote$8 = $mruNoteId => {
     clc_LemmaNetApp_$callClinit();
     if ($mruNoteId === null) {
-        clc_Logger_info($rt_s(343), $rt_s(348), $rt_s(359));
+        clc_Logger_info($rt_s(388), $rt_s(393), $rt_s(403));
         clc_LemmaNetApp_loadAnyNote();
     } else
-        clc_LemmaNetApp_noteRepository.$get3($mruNoteId, clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0__init_0(), clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1__init_0());
+        clc_AppState_noteRepository.$get3($mruNoteId, clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0__init_0(), clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1__init_0());
 },
-clc_LemmaNetApp_lambda$loadInitialNote$6 = $error => {
+clc_LemmaNetApp_lambda$loadInitialNote$7 = $error => {
     let var$2;
     clc_LemmaNetApp_$callClinit();
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(360)), $error);
-    clc_Logger_warn($rt_s(343), $rt_s(348), jl_StringBuilder_toString(var$2));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(404)), $error);
+    clc_Logger_warn($rt_s(388), $rt_s(393), jl_StringBuilder_toString(var$2));
     clc_LemmaNetApp_loadAnyNote();
 },
-clc_LemmaNetApp_lambda$loadInitialNote$5 = $note => {
+clc_LemmaNetApp_lambda$loadInitialNote$6 = $note => {
     let $cachedNotes;
     clc_LemmaNetApp_$callClinit();
-    $cachedNotes = clc_LemmaNetApp_noteRepository.$getCachedNotes();
-    clc_LemmaNetApp_treeView.$selectNote($note.$getId());
-    clc_LemmaNetApp_treeView.$expandToNode($cachedNotes, $note.$getId());
-    clc_LemmaNetApp_treeView.$render0($cachedNotes);
-    clc_LemmaNetApp_editorManager.$loadNote($note);
-    clc_LemmaNetApp_statusBar.$setTitle($note.$getTitle());
-    clc_Logger_exit0($rt_s(343), $rt_s(348));
+    $cachedNotes = clc_AppState_noteRepository.$getCachedNotes();
+    clc_AppState_treeView.$selectNote($note.$getId());
+    clc_AppState_treeView.$expandToNode($cachedNotes, $note.$getId());
+    clc_AppState_treeView.$render0($cachedNotes);
+    clc_AppState_editorManager.$loadNote($note);
+    clc_AppState_statusBar.$setTitle($note.$getTitle());
+    clc_Logger_exit($rt_s(388), $rt_s(393));
+},
+clc_LemmaNetApp_lambda$initializeEditor$5 = () => {
+    let $currentNote;
+    clc_LemmaNetApp_$callClinit();
+    $currentNote = clc_AppState_editorManager.$getCurrentNote();
+    if ($currentNote !== null) {
+        clc_AppState_attachmentPanel.$loadAttachments($currentNote.$getId());
+        clc_AppState_undoTreeManager.$loadTree($currentNote.$getId(), $currentNote.$getContent());
+    }
 },
 clc_LemmaNetApp_lambda$initializeEditor$4 = () => {
     clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_autoSaveManager.$scheduleAutosave();
+    clc_AppState_autoSaveManager.$scheduleAutosave();
+    clc_AppState_undoTreeManager.$pushState();
 },
-clc_LemmaNetApp_lambda$initializeTreeView$3 = () => {
+clc_LemmaNetApp_lambda$initializeTree$3 = () => {
     let $selectedId;
     clc_LemmaNetApp_$callClinit();
-    $selectedId = clc_LemmaNetApp_treeView.$getSelectedNoteId();
+    $selectedId = clc_AppState_treeView.$getSelectedNoteId();
     if ($selectedId !== null)
         clc_AppUtilities_loadNoteIntoEditor($selectedId);
 },
@@ -13804,9 +14952,9 @@ clc_LemmaNetApp_lambda$main$2 = $evt => {
     clc_LemmaNetApp_$callClinit();
     clc_LemmaNetApp_initializeStatusBar();
     var$2 = clc_LemmaNetApp_initializeDB();
-    var$3 = clc_LemmaNetApp$lambda$main$2$lambda$_22_0__init_0();
+    var$3 = clc_LemmaNetApp$lambda$main$2$lambda$_25_0__init_0();
     var$2 = var$2.then(otji_JS_function(var$3, "apply"));
-    var$3 = clc_LemmaNetApp$lambda$main$2$lambda$_22_1__init_0();
+    var$3 = clc_LemmaNetApp$lambda$main$2$lambda$_25_1__init_0();
     var$2.catch(otji_JS_function(var$3, "apply"));
 },
 clc_LemmaNetApp_lambda$main$1 = $error => {
@@ -13814,48 +14962,53 @@ clc_LemmaNetApp_lambda$main$1 = $error => {
     clc_LemmaNetApp_$callClinit();
     var$2 = jl_String_valueOf($error);
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(361)), var$2);
-    clc_Logger_error($rt_s(343), $rt_s(344), jl_StringBuilder_toString(var$3));
-    clc_JS_Utils_crashGracefully($rt_s(362));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(405)), var$2);
+    clc_Logger_error($rt_s(388), $rt_s(9), jl_StringBuilder_toString(var$3));
+    clc_JS_Utils_crashGracefully($rt_s(406));
     return null;
 },
 clc_LemmaNetApp_lambda$main$0 = $db => {
     clc_LemmaNetApp_$callClinit();
-    clc_LemmaNetApp_indexedDBLoadedSuccessfully = 1;
-    clc_LemmaNetApp_settingsRepository = clcs_SettingsRepository__init_0($db);
-    clc_LemmaNetApp_noteRepository = clcs_NoteRepository__init_1($db, clc_LemmaNetApp_settingsRepository);
-    clc_LemmaNetApp_initializeTreeView();
+    clc_AppState_settingsRepository = clcs_SettingsRepository__init_0($db);
+    clc_AppState_noteRepository = clcs_NoteRepository__init_1($db);
+    clc_AppState_attachmentRepository = clcs_AttachmentRepository__init_0($db);
+    clc_AppState_undoTreeRepository = clcs_UndoTreeRepository__init_0($db);
+    clc_LemmaNetApp_initializeCommandPalette();
+    clc_LemmaNetApp_initializeTree();
+    clc_LemmaNetApp_initializeFocusManager();
     clc_LemmaNetApp_initializeEditor();
     clc_LemmaNetApp_loadInitialNote();
-    clc_Logger_exit0($rt_s(343), $rt_s(344));
+    clc_Logger_exit($rt_s(388), $rt_s(9));
     return null;
 },
 clc_LemmaNetApp__clinit_ = () => {
-    clc_LemmaNetApp_indexedDBLoadedSuccessfully = 0;
+    return;
 },
 ju_Set = $rt_classWithoutFields(0),
 ju_AbstractSet = $rt_classWithoutFields(ju_AbstractCollection),
 ju_AbstractSet__init_ = $this => {
     ju_AbstractCollection__init_($this);
 },
+ju_AbstractSet_equals = ($this, $obj) => {
+    let $other, $iter;
+    if ($this === $obj)
+        return 1;
+    if (!$rt_isInstance($obj, ju_Set))
+        return 0;
+    $other = $obj;
+    if ($this.$size() != $other.$size())
+        return 0;
+    $iter = $other.$iterator();
+    while ($iter.$hasNext()) {
+        if ($this.$contains0($iter.$next()))
+            continue;
+        else
+            return 0;
+    }
+    return 1;
+},
 ju_Queue = $rt_classWithoutFields(0),
-ju_Deque = $rt_classWithoutFields(0);
-function clc_LemmaNetApp$createWelcomeNote$lambda$_8_0() {
-    jl_Object.call(this);
-    this.$_012 = null;
-}
-let clc_LemmaNetApp$createWelcomeNote$lambda$_8_0__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_012 = var$1;
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_0__init_0 = var_0 => {
-    let var_1 = new clc_LemmaNetApp$createWelcomeNote$lambda$_8_0();
-    clc_LemmaNetApp$createWelcomeNote$lambda$_8_0__init_(var_1, var_0);
-    return var_1;
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_0_run = var$0 => {
-    clc_LemmaNetApp_lambda$createWelcomeNote$11(var$0.$_012);
-},
+ju_Deque = $rt_classWithoutFields(0),
 jur_AbstractCharClass$LazyJavaLetterOrDigit = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyJavaLetterOrDigit__init_ = $this => {
     jur_AbstractCharClass$LazyCharClass__init_($this);
@@ -13870,21 +15023,6 @@ jur_AbstractCharClass$LazyJavaLetterOrDigit_computeValue = $this => {
     $chCl = jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_0($this);
     $chCl.$mayContainSupplCodepoints0 = 1;
     return $chCl;
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1 = $rt_classWithoutFields(),
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$createWelcomeNote$lambda$_8_1();
-    clc_LemmaNetApp$createWelcomeNote$lambda$_8_1__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$createWelcomeNote$lambda$_8_1_accept(var$0, var$1);
-},
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$createWelcomeNote$12(var$1);
 };
 function otciu_UnicodeHelper$Range() {
     let a = this; jl_Object.call(a);
@@ -13902,6 +15040,25 @@ otciu_UnicodeHelper$Range__init_ = (var_0, var_1, var_2) => {
     let var_3 = new otciu_UnicodeHelper$Range();
     otciu_UnicodeHelper$Range__init_0(var_3, var_0, var_1, var_2);
     return var_3;
+};
+function clcu_FocusManager$setupKeyboardHandler$lambda$_2_0() {
+    jl_Object.call(this);
+    this.$_021 = null;
+}
+let clcu_FocusManager$setupKeyboardHandler$lambda$_2_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_021 = var$1;
+},
+clcu_FocusManager$setupKeyboardHandler$lambda$_2_0__init_0 = var_0 => {
+    let var_1 = new clcu_FocusManager$setupKeyboardHandler$lambda$_2_0();
+    clcu_FocusManager$setupKeyboardHandler$lambda$_2_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_FocusManager$setupKeyboardHandler$lambda$_2_0_handleEvent = (var$0, var$1) => {
+    clcu_FocusManager_lambda$setupKeyboardHandler$0(var$0.$_021, var$1);
+},
+clcu_FocusManager$setupKeyboardHandler$lambda$_2_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 },
 jur_AbstractLineTerminator$2 = $rt_classWithoutFields(jur_AbstractLineTerminator),
 jur_AbstractLineTerminator$2__init_ = $this => {
@@ -13979,24 +15136,18 @@ jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart_computeValue = $this => {
 };
 function clcu_AutoSaveManager() {
     let a = this; jl_Object.call(a);
-    a.$editorManager = null;
-    a.$noteRepository0 = null;
-    a.$statusBar = null;
     a.$saveTimerId = 0;
     a.$isDirty = 0;
 }
-let clcu_AutoSaveManager__init_ = ($this, $editorManager, $noteRepository, $statusBar) => {
+let clcu_AutoSaveManager__init_ = $this => {
     jl_Object__init_($this);
     $this.$saveTimerId = (-1);
     $this.$isDirty = 0;
-    $this.$editorManager = $editorManager;
-    $this.$noteRepository0 = $noteRepository;
-    $this.$statusBar = $statusBar;
 },
-clcu_AutoSaveManager__init_0 = (var_0, var_1, var_2) => {
-    let var_3 = new clcu_AutoSaveManager();
-    clcu_AutoSaveManager__init_(var_3, var_0, var_1, var_2);
-    return var_3;
+clcu_AutoSaveManager__init_0 = () => {
+    let var_0 = new clcu_AutoSaveManager();
+    clcu_AutoSaveManager__init_(var_0);
+    return var_0;
 },
 clcu_AutoSaveManager_scheduleAutosave = $this => {
     if ($this.$saveTimerId != (-1))
@@ -14006,39 +15157,28 @@ clcu_AutoSaveManager_scheduleAutosave = $this => {
 },
 clcu_AutoSaveManager_performSave = $this => {
     let $currentNote, $content;
-    clc_Logger_enter($rt_s(363), $rt_s(364));
+    clc_Logger_enter($rt_s(407), $rt_s(408));
     if (!$this.$isDirty) {
-        clc_Logger_exit0($rt_s(363), $rt_s(364));
+        clc_Logger_exit($rt_s(407), $rt_s(408));
         return;
     }
-    $currentNote = $this.$editorManager.$getCurrentNote();
+    $currentNote = clc_AppState_editorManager.$getCurrentNote();
     if ($currentNote === null) {
-        clc_Logger_warn($rt_s(363), $rt_s(364), $rt_s(365));
-        clc_Logger_exit0($rt_s(363), $rt_s(364));
+        clc_Logger_warn($rt_s(407), $rt_s(408), $rt_s(409));
+        clc_Logger_exit($rt_s(407), $rt_s(408));
         return;
     }
-    $content = $this.$editorManager.$getContent();
+    $content = clc_AppState_editorManager.$getContent();
     $currentNote.$setContent($content);
-    $this.$statusBar.$setSaving();
-    $this.$noteRepository0.$save($currentNote, clcu_AutoSaveManager$performSave$lambda$_2_0__init_0($this), clcu_AutoSaveManager$performSave$lambda$_2_1__init_0($this));
+    clc_AppState_statusBar.$setSaving();
+    clc_AppState_noteRepository.$save($currentNote, clcu_AutoSaveManager$performSave$lambda$_2_0__init_0($this), clcu_AutoSaveManager$performSave$lambda$_2_1__init_0());
 },
-clcu_AutoSaveManager_lambda$performSave$3 = ($this, $error) => {
+clcu_AutoSaveManager_lambda$performSave$3 = $error => {
     let var$2;
-    $this.$statusBar.$setError($rt_s(366));
+    clc_AppState_statusBar.$setError($rt_s(410));
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(367)), $error);
-    clc_Logger_error($rt_s(363), $rt_s(364), jl_StringBuilder_toString(var$2));
-},
-clcu_AutoSaveManager_lambda$performSave$2 = $this => {
-    $this.$isDirty = 0;
-    $this.$statusBar.$setSaved();
-    clc_Logger_info($rt_s(363), $rt_s(364), $rt_s(368));
-    setTimeout(otji_JS_function(clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0__init_0($this), "call"), 2000);
-    clc_Logger_exit0($rt_s(363), $rt_s(364));
-},
-clcu_AutoSaveManager_lambda$performSave$1 = $this => {
-    if (!$this.$isDirty)
-        $this.$statusBar.$setReady();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(411)), $error);
+    clc_Logger_error($rt_s(407), $rt_s(408), jl_StringBuilder_toString(var$2));
 },
 clcu_AutoSaveManager_lambda$scheduleAutosave$0 = $this => {
     clcu_AutoSaveManager_performSave($this);
@@ -14094,8 +15234,8 @@ clcs_NoteCache_put = ($this, $noteId, $note) => {
                 $this.$currentSizeBytes = Long_sub($this.$currentSizeBytes, $evictedSize.$longValue());
                 var$7 = clcs_NoteCache_formatBytes($this, $evictedSize.$longValue());
                 var$8 = jl_StringBuilder__init_();
-                jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(369)), $lruId), $rt_s(370)), var$7), 41);
-                clc_Logger_info($rt_s(371), $rt_s(372), jl_StringBuilder_toString(var$8));
+                jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(412)), $lruId), $rt_s(413)), var$7), 41);
+                clc_Logger_info($rt_s(414), $rt_s(415), jl_StringBuilder_toString(var$8));
             }
         }
         $this.$cache.$put($noteId, $note);
@@ -14148,18 +15288,18 @@ clcs_NoteCache_formatBytes = ($this, $bytes) => {
     let var$2, var$3;
     if (Long_lt($bytes, Long_fromInt(1024))) {
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append2(var$2, $bytes), $rt_s(373));
+        jl_StringBuilder_append(jl_StringBuilder_append2(var$2, $bytes), $rt_s(416));
         return jl_StringBuilder_toString(var$2);
     }
     if (Long_ge($bytes, Long_fromInt(1048576))) {
         var$3 = Long_div($bytes, Long_fromInt(1048576));
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append2(var$2, var$3), $rt_s(374));
+        jl_StringBuilder_append(jl_StringBuilder_append2(var$2, var$3), $rt_s(417));
         return jl_StringBuilder_toString(var$2);
     }
     var$3 = Long_div($bytes, Long_fromInt(1024));
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append2(var$2, var$3), $rt_s(375));
+    jl_StringBuilder_append(jl_StringBuilder_append2(var$2, var$3), $rt_s(418));
     return jl_StringBuilder_toString(var$2);
 },
 clcs_NoteCache_getStats = $this => {
@@ -14172,8 +15312,8 @@ clcs_NoteCache_getStats = $this => {
     var$3 = $this.$maxSizeBytes;
     var$2[2] = clcs_NoteCache_formatBytes($this, var$3);
     var$2[3] = jl_Double_valueOf($this.$getUtilization() * 100.0);
-    var$2[4] = $rt_s(376);
-    return jl_String_format($rt_s(377), var$1);
+    var$2[4] = $rt_s(419);
+    return jl_String_format($rt_s(420), var$1);
 };
 function otci_CharFlow() {
     let a = this; jl_Object.call(a);
@@ -14209,10 +15349,10 @@ jur_RangeSet_accepts = ($this, $strIndex, $testString) => {
 },
 jur_RangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt3 ? $rt_s(16) : $rt_s(17);
+    var$1 = !$this.$alt3 ? $rt_s(17) : $rt_s(18);
     var$2 = $this.$chars0.$toString();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(18)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(19)), var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_RangeSet_first = ($this, $set) => {
@@ -14601,36 +15741,6 @@ jur_UCIDecomposedCharSet__init_0 = (var_0, var_1) => {
     jur_UCIDecomposedCharSet__init_(var_2, var_0, var_1);
     return var_2;
 },
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1();
-    clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1_accept(var$0, var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$6(var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0();
-    clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0_accept0 = (var$0, var$1) => {
-    clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0_accept(var$0, var$1);
-},
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0_accept = (var$0, var$1) => {
-    clc_LemmaNetApp_lambda$loadInitialNote$5(var$1);
-},
 jl_String$_clinit_$lambda$_115_0 = $rt_classWithoutFields(),
 jl_String$_clinit_$lambda$_115_0__init_ = var$0 => {
     jl_Object__init_(var$0);
@@ -14646,19 +15756,20 @@ function clce_EditorManager() {
     a.$currentNote = null;
     a.$onContentChange = null;
     a.$titleElement0 = null;
+    a.$onNoteLoaded = null;
 }
 let clce_EditorManager__init_ = ($this, $containerId) => {
     let $document, $container, var$4;
     jl_Object__init_($this);
-    clc_Logger_enter($rt_s(378), $rt_s(379));
+    clc_Logger_enter($rt_s(421), $rt_s(422));
     $document = window.document;
     $container = $document.getElementById($rt_ustr($containerId));
     $this.$titleElement0 = $document.getElementById("note-title");
     if ($container === null) {
         var$4 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(380)), $containerId);
-        clc_Logger_error($rt_s(378), $rt_s(379), jl_StringBuilder_toString(var$4));
-        clc_JS_Utils_crashGracefully($rt_s(381));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(423)), $containerId);
+        clc_Logger_error($rt_s(421), $rt_s(422), jl_StringBuilder_toString(var$4));
+        clc_JS_Utils_crashGracefully($rt_s(424));
     }
     clce_EditorManager_waitForCodeMirror($this, clce_EditorManager$_init_$lambda$_0_0__init_0($this, $container));
 },
@@ -14670,32 +15781,46 @@ clce_EditorManager__init_0 = var_0 => {
 clce_EditorManager_setOnContentChange = ($this, $onContentChange) => {
     $this.$onContentChange = $onContentChange;
 },
+clce_EditorManager_setOnNoteLoaded = ($this, $onNoteLoaded) => {
+    $this.$onNoteLoaded = $onNoteLoaded;
+},
 clce_EditorManager_loadNote = ($this, $note) => {
     let $content, var$3, var$4, $title;
-    clc_Logger_enter($rt_s(378), $rt_s(382));
+    clc_Logger_enter($rt_s(421), $rt_s(425));
     $this.$currentNote = $note;
     if ($this.$editorView !== null) {
-        $content = $note.$getContent() === null ? $rt_s(10) : $note.$getContent();
+        $content = $note.$getContent() === null ? $rt_s(11) : $note.$getContent();
         clcic_EditorView_setValue$js_body$_1($this.$editorView, $rt_ustr($content));
         var$3 = $note.$getTitle();
         var$4 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(323)), var$3);
-        clc_Logger_info($rt_s(378), $rt_s(382), jl_StringBuilder_toString(var$4));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(336)), var$3);
+        clc_Logger_info($rt_s(421), $rt_s(425), jl_StringBuilder_toString(var$4));
     }
     if ($this.$titleElement0 !== null) {
-        $title = $note.$getTitle() === null ? $rt_s(383) : $note.$getTitle();
+        $title = $note.$getTitle() === null ? $rt_s(426) : $note.$getTitle();
         $this.$titleElement0.textContent = $rt_ustr($title);
     }
     clc_AppUtilities_setMRUNoteSetting($note);
-    clc_Logger_exit0($rt_s(378), $rt_s(382));
+    if ($this.$onNoteLoaded !== null)
+        $this.$onNoteLoaded.$run();
+    clc_Logger_exit($rt_s(421), $rt_s(425));
 },
 clce_EditorManager_getCurrentNote = $this => {
     return $this.$currentNote;
 },
 clce_EditorManager_getContent = $this => {
     if ($this.$editorView === null)
-        return $rt_s(10);
+        return $rt_s(11);
     return $rt_str($this.$editorView.state.doc.toString());
+},
+clce_EditorManager_loadContent = ($this, $content) => {
+    let var$2;
+    if ($this.$editorView !== null) {
+        var$2 = $this.$editorView;
+        if ($content === null)
+            $content = $rt_s(11);
+        clcic_EditorView_setValue$js_body$_1(var$2, $rt_ustr($content));
+    }
 },
 clce_EditorManager_waitForCodeMirror = ($this, $callback) => {
     let var$2, var$3;
@@ -14703,7 +15828,7 @@ clce_EditorManager_waitForCodeMirror = ($this, $callback) => {
         $callback.$run();
     else {
         var$2 = window;
-        var$3 = clce_EditorManager$waitForCodeMirror$lambda$_6_0__init_0($callback);
+        var$3 = clce_EditorManager$waitForCodeMirror$lambda$_8_0__init_0($callback);
         var$2.addEventListener("codemirror-ready", otji_JS_function(var$3, "handleEvent"));
     }
 },
@@ -14711,27 +15836,29 @@ clce_EditorManager_lambda$waitForCodeMirror$2 = ($callback, $evt) => {
     $callback.$run();
 },
 clce_EditorManager_lambda$new$1 = ($this, $container) => {
-    let $extensions, var$3, $config;
-    $extensions = clce_EditorManager_createJSArray$js_body$_8();
+    let $extensions, var$3, var$4, $config;
+    $extensions = clce_EditorManager_createJSArray$js_body$_10();
     var$3 = window.CM.basicSetup;
     $extensions.push(var$3);
     var$3 = window.CM.vim();
     $extensions.push(var$3);
     var$3 = window.CM.markdown();
     $extensions.push(var$3);
-    var$3 = clcic_Extensions_updateListener$js_body$_4(otji_JS_function(clce_EditorManager$lambda$new$1$lambda$_11_0__init_0($this), "onUpdate"));
+    var$3 = window.CM.latexExtension();
     $extensions.push(var$3);
+    var$4 = clcic_Extensions_updateListener$js_body$_5(otji_JS_function(clce_EditorManager$lambda$new$1$lambda$_13_0__init_0($this), "onUpdate"));
+    $extensions.push(var$4);
     $config = clcic_CM_createConfig$js_body$_2($container, "", $extensions);
     $this.$editorView = new window.CM.EditorView($config);
-    clc_Logger_info($rt_s(378), $rt_s(379), $rt_s(384));
+    clc_Logger_info($rt_s(421), $rt_s(422), $rt_s(427));
     $this.$editorView.focus();
-    clc_Logger_exit0($rt_s(378), $rt_s(379));
+    clc_Logger_exit($rt_s(421), $rt_s(422));
 },
 clce_EditorManager_lambda$new$0 = $this => {
     if ($this.$onContentChange !== null)
         $this.$onContentChange.$run();
 },
-clce_EditorManager_createJSArray$js_body$_8 = () => {
+clce_EditorManager_createJSArray$js_body$_10 = () => {
     return [];
 },
 clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1 = $rt_classWithoutFields(),
@@ -14751,10 +15878,10 @@ clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1_accept = (var$0, var$1)
 };
 function jur_AbstractCharClass$LazyJavaWhitespace$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$021 = null;
+    this.$this$022 = null;
 }
 let jur_AbstractCharClass$LazyJavaWhitespace$1__init_ = ($this, $this$0) => {
-    $this.$this$021 = $this$0;
+    $this.$this$022 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaWhitespace$1__init_0 = var_0 => {
@@ -14815,10 +15942,25 @@ clc_LemmaNetApp$main$lambda$_1_0_handleEvent = (var$0, var$1) => {
 },
 clc_LemmaNetApp$main$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
     var$0.$handleEvent(var$1);
+},
+clce_UndoTreeManager$pushState$lambda$_2_1 = $rt_classWithoutFields(),
+clce_UndoTreeManager$pushState$lambda$_2_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clce_UndoTreeManager$pushState$lambda$_2_1__init_0 = () => {
+    let var_0 = new clce_UndoTreeManager$pushState$lambda$_2_1();
+    clce_UndoTreeManager$pushState$lambda$_2_1__init_(var_0);
+    return var_0;
+},
+clce_UndoTreeManager$pushState$lambda$_2_1_accept0 = (var$0, var$1) => {
+    clce_UndoTreeManager$pushState$lambda$_2_1_accept(var$0, var$1);
+},
+clce_UndoTreeManager$pushState$lambda$_2_1_accept = (var$0, var$1) => {
+    clce_UndoTreeManager_lambda$pushState$3(var$1);
 };
 function jl_Long() {
     jl_Number.call(this);
-    this.$value2 = Long_ZERO;
+    this.$value = Long_ZERO;
 }
 let jl_Long_TYPE = null,
 jl_Long_$callClinit = () => {
@@ -14828,7 +15970,7 @@ jl_Long_$callClinit = () => {
 jl_Long__init_ = ($this, $value) => {
     jl_Long_$callClinit();
     jl_Number__init_($this);
-    $this.$value2 = $value;
+    $this.$value = $value;
 },
 jl_Long__init_0 = var_0 => {
     let var_1 = new jl_Long();
@@ -14840,21 +15982,26 @@ jl_Long_valueOf = $value => {
     return jl_Long__init_0($value);
 },
 jl_Long_longValue = $this => {
-    return $this.$value2;
+    return $this.$value;
 },
 jl_Long_toString = $value => {
     jl_Long_$callClinit();
-    return ((jl_StringBuilder__init_()).$append17($value)).$toString();
+    return ((jl_StringBuilder__init_()).$append16($value)).$toString();
 },
 jl_Long_toString0 = $this => {
-    return jl_Long_toString($this.$value2);
+    return jl_Long_toString($this.$value);
+},
+jl_Long_equals = ($this, $other) => {
+    if ($this === $other)
+        return 1;
+    return $other instanceof jl_Long && Long_eq($other.$value, $this.$value) ? 1 : 0;
 },
 jl_Long_compare = (var$1, var$2) => {
     jl_Long_$callClinit();
     return Long_compare(var$1, var$2);
 },
 jl_Long_compareTo = ($this, $other) => {
-    return jl_Long_compare($this.$value2, $other.$value2);
+    return jl_Long_compare($this.$value, $other.$value);
 },
 jl_Long_numberOfLeadingZeros = $i => {
     let $n, var$3, var$4;
@@ -14911,13 +16058,25 @@ jl_Long__clinit_ = () => {
     jl_Long_TYPE = $rt_cls($rt_longcls);
 },
 ju_Map = $rt_classWithoutFields(0),
-clcii_IDBObjectStore = $rt_classWithoutFields(0);
+clcii_IDBObjectStore = $rt_classWithoutFields(0),
+clce_UndoTreeManager$pushState$lambda$_2_0 = $rt_classWithoutFields(),
+clce_UndoTreeManager$pushState$lambda$_2_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clce_UndoTreeManager$pushState$lambda$_2_0__init_0 = () => {
+    let var_0 = new clce_UndoTreeManager$pushState$lambda$_2_0();
+    clce_UndoTreeManager$pushState$lambda$_2_0__init_(var_0);
+    return var_0;
+},
+clce_UndoTreeManager$pushState$lambda$_2_0_run = var$0 => {
+    clce_UndoTreeManager_lambda$pushState$2();
+};
 function jur_SequenceSet$IntHash() {
     let a = this; jl_Object.call(a);
     a.$table = null;
     a.$values1 = null;
     a.$mask = 0;
-    a.$size4 = 0;
+    a.$size5 = 0;
 }
 let jur_SequenceSet$IntHash__init_ = ($this, $size) => {
     jl_Object__init_($this);
@@ -14927,7 +16086,7 @@ let jur_SequenceSet$IntHash__init_ = ($this, $size) => {
     $this.$mask = $this.$mask << 1 | 1;
     $this.$table = $rt_createIntArray($this.$mask + 1 | 0);
     $this.$values1 = $rt_createIntArray($this.$mask + 1 | 0);
-    $this.$size4 = $size;
+    $this.$size5 = $size;
 },
 jur_SequenceSet$IntHash__init_0 = var_0 => {
     let var_1 = new jur_SequenceSet$IntHash();
@@ -14962,7 +16121,7 @@ jur_SequenceSet$IntHash_get = ($this, $key) => {
         var$5 = $hashCode + $i | 0;
         $hashCode = var$5 & $this.$mask;
     }
-    return $this.$size4;
+    return $this.$size5;
 };
 function jm_BigInteger() {
     let a = this; jl_Number.call(a);
@@ -15103,7 +16262,7 @@ jm_BigInteger_testBit = ($this, $n) => {
     if (!$n)
         return !($this.$digits.data[0] & 1) ? 0 : 1;
     if ($n < 0)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(385)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(428)));
     $intCount = $n >> 5;
     if ($intCount >= $this.$numberLength)
         return $this.$sign >= 0 ? 0 : 1;
@@ -15172,7 +16331,7 @@ jm_BigInteger_multiply = ($this, $val) => {
 jm_BigInteger_pow = ($this, $exp) => {
     let $x;
     if ($exp < 0)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(386)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(429)));
     if (!$exp) {
         jm_BigInteger_$callClinit();
         return jm_BigInteger_ONE;
@@ -15195,7 +16354,7 @@ jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
     let $divisorSign, $divisorLen, $divisorDigits, $thisDigits, $thisLen, var$7, $cmp, var$9, var$10, $thisSign, $quotientLength, $quotientSign, $quotientDigits, $remainderDigits, $result0, $result1;
     $divisorSign = $divisor.$sign;
     if (!$divisorSign)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(387)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(430)));
     $divisorLen = $divisor.$numberLength;
     $divisorDigits = $divisor.$digits;
     if ($divisorLen == 1)
@@ -15226,7 +16385,7 @@ jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
 jm_BigInteger_divide = ($this, $divisor) => {
     let $divisorSign, $thisSign, $thisLen, $divisorLen, $val, var$7, $cmp, $resLength, $resDigits, $resSign, $result;
     if (!$divisor.$sign)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(387)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(430)));
     $divisorSign = $divisor.$sign;
     if ($divisor.$isOne()) {
         if ($divisor.$sign <= 0)
@@ -15262,7 +16421,7 @@ jm_BigInteger_divide = ($this, $divisor) => {
 jm_BigInteger_remainder = ($this, $divisor) => {
     let $thisLen, $divisorLen, var$4, $resDigits, $qLen, $result;
     if (!$divisor.$sign)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(387)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(430)));
     $thisLen = $this.$numberLength;
     $divisorLen = $divisor.$numberLength;
     var$4 = $rt_compare($thisLen, $divisorLen);
@@ -15378,11 +16537,11 @@ jur_AbstractCharClass$LazyNonDigit_computeValue = $this => {
 };
 function clcs_SettingsRepository() {
     jl_Object.call(this);
-    this.$database0 = null;
+    this.$database1 = null;
 }
 let clcs_SettingsRepository__init_ = ($this, $database) => {
     jl_Object__init_($this);
-    $this.$database0 = $database;
+    $this.$database1 = $database;
 },
 clcs_SettingsRepository__init_0 = var_0 => {
     let var_1 = new clcs_SettingsRepository();
@@ -15391,8 +16550,8 @@ clcs_SettingsRepository__init_0 = var_0 => {
 },
 clcs_SettingsRepository_get = ($this, $key, $onSuccess, $onError) => {
     let $promise, var$5, var$6;
-    clc_Logger_enter($rt_s(388), $rt_s(389));
-    $promise = $this.$database0.get("settings", $rt_ustr($key));
+    clc_Logger_enter($rt_s(431), $rt_s(432));
+    $promise = $this.$database1.get("settings", $rt_ustr($key));
     var$5 = clcs_SettingsRepository$get$lambda$_1_0__init_0($key, $onSuccess);
     var$5 = $promise.then(otji_JS_function(var$5, "apply"));
     var$6 = clcs_SettingsRepository$get$lambda$_1_1__init_0($onError);
@@ -15400,9 +16559,9 @@ clcs_SettingsRepository_get = ($this, $key, $onSuccess, $onError) => {
 },
 clcs_SettingsRepository_set = ($this, $key, $value, $onSuccess, $onError) => {
     let $jso, $promise, var$7, var$8;
-    clc_Logger_enter($rt_s(388), $rt_s(390));
+    clc_Logger_enter($rt_s(431), $rt_s(433));
     $jso = clcs_SettingsRepository_createSettingJSO$js_body$_4($rt_ustr($key), $rt_ustr($value));
-    $promise = $this.$database0.put("settings", $jso);
+    $promise = $this.$database1.put("settings", $jso);
     var$7 = clcs_SettingsRepository$set$lambda$_2_0__init_0($key, $value, $onSuccess);
     var$7 = $promise.then(otji_JS_function(var$7, "apply"));
     var$8 = clcs_SettingsRepository$set$lambda$_2_1__init_0($onError);
@@ -15412,18 +16571,18 @@ clcs_SettingsRepository_lambda$set$3 = ($onError, $error) => {
     let var$3, var$4, $errorMsg;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(391)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(434)), var$3);
     $errorMsg = jl_StringBuilder_toString(var$4);
-    clc_Logger_error($rt_s(388), $rt_s(390), $errorMsg);
+    clc_Logger_error($rt_s(431), $rt_s(433), $errorMsg);
     $onError.$accept0($errorMsg);
     return null;
 },
 clcs_SettingsRepository_lambda$set$2 = ($key, $value, $onSuccess, $result) => {
     let var$5;
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(392)), $key), $rt_s(393)), $value);
-    clc_Logger_info($rt_s(388), $rt_s(390), jl_StringBuilder_toString(var$5));
-    clc_Logger_exit0($rt_s(388), $rt_s(390));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(435)), $key), $rt_s(436)), $value);
+    clc_Logger_info($rt_s(431), $rt_s(433), jl_StringBuilder_toString(var$5));
+    clc_Logger_exit($rt_s(431), $rt_s(433));
     $onSuccess.$run();
     return null;
 },
@@ -15431,24 +16590,24 @@ clcs_SettingsRepository_lambda$get$1 = ($onError, $error) => {
     let var$3, var$4, $errorMsg;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(394)), var$3);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(437)), var$3);
     $errorMsg = jl_StringBuilder_toString(var$4);
-    clc_Logger_error($rt_s(388), $rt_s(389), $errorMsg);
+    clc_Logger_error($rt_s(431), $rt_s(432), $errorMsg);
     $onError.$accept0($errorMsg);
     return null;
 },
 clcs_SettingsRepository_lambda$get$0 = ($key, $onSuccess, $result) => {
     let $jso, $value, var$6;
     if ($result === null) {
-        clc_Logger_exit0($rt_s(388), $rt_s(389));
+        clc_Logger_exit($rt_s(431), $rt_s(432));
         $onSuccess.$accept0(null);
     } else {
         $jso = otj_JSObject_cast$static($result);
         $value = $rt_str($jso.value);
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(395)), $key), $rt_s(393)), $value);
-        clc_Logger_info($rt_s(388), $rt_s(389), jl_StringBuilder_toString(var$6));
-        clc_Logger_exit0($rt_s(388), $rt_s(389));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(438)), $key), $rt_s(436)), $value);
+        clc_Logger_info($rt_s(431), $rt_s(432), jl_StringBuilder_toString(var$6));
+        clc_Logger_exit($rt_s(431), $rt_s(432));
         $onSuccess.$accept0($value);
     }
     return null;
@@ -15459,10 +16618,10 @@ clcs_SettingsRepository_createSettingJSO$js_body$_4 = (var$1, var$2) => {
 function jur_AbstractCharClass$1() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$lHS = null;
-    a.$this$033 = null;
+    a.$this$035 = null;
 }
 let jur_AbstractCharClass$1__init_ = ($this, var$1, var$2) => {
-    $this.$this$033 = var$1;
+    $this.$this$035 = var$1;
     $this.$val$lHS = var$2;
     jur_AbstractCharClass__init_($this);
 },
@@ -15480,10 +16639,10 @@ function jur_AbstractCharClass$2() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$lHS0 = null;
     a.$val$thisClass = null;
-    a.$this$030 = null;
+    a.$this$032 = null;
 }
 let jur_AbstractCharClass$2__init_ = ($this, $this$0, var$2, var$3) => {
-    $this.$this$030 = $this$0;
+    $this.$this$032 = $this$0;
     $this.$val$lHS0 = var$2;
     $this.$val$thisClass = var$3;
     jur_AbstractCharClass__init_($this);
@@ -15513,6 +16672,25 @@ jur_AbstractCharClass$LazyJavaLowerCase_computeValue = $this => {
     $chCl = jur_AbstractCharClass$LazyJavaLowerCase$1__init_0($this);
     $chCl.$mayContainSupplCodepoints0 = 1;
     return $chCl;
+};
+function clce_EditorManager$waitForCodeMirror$lambda$_8_0() {
+    jl_Object.call(this);
+    this.$_057 = null;
+}
+let clce_EditorManager$waitForCodeMirror$lambda$_8_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_057 = var$1;
+},
+clce_EditorManager$waitForCodeMirror$lambda$_8_0__init_0 = var_0 => {
+    let var_1 = new clce_EditorManager$waitForCodeMirror$lambda$_8_0();
+    clce_EditorManager$waitForCodeMirror$lambda$_8_0__init_(var_1, var_0);
+    return var_1;
+},
+clce_EditorManager$waitForCodeMirror$lambda$_8_0_handleEvent = (var$0, var$1) => {
+    clce_EditorManager_lambda$waitForCodeMirror$2(var$0.$_057, var$1);
+},
+clce_EditorManager$waitForCodeMirror$lambda$_8_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 },
 jur_PossessiveCompositeQuantifierSet = $rt_classWithoutFields(jur_CompositeQuantifierSet),
 jur_PossessiveCompositeQuantifierSet__init_ = ($this, $quant, $innerSet, $next, $type) => {
@@ -15571,6 +16749,9 @@ jt_DecimalFormat$CurrencyField_render = ($this, $format, $buffer) => {
         $buffer.$append14(164);
     else
         $buffer.$append13(ju_Currency_getSymbol($format.$getCurrency(), $format.$symbols.$getLocale()));
+},
+jt_DecimalFormat$CurrencyField_equals = ($this, $obj) => {
+    return $obj instanceof jt_DecimalFormat$CurrencyField;
 };
 function clcu_ContextMenu$MenuItem() {
     let a = this; jl_Object.call(a);
@@ -15593,7 +16774,7 @@ clcu_ContextMenu$MenuItem__init_ = (var_0, var_1) => {
 },
 clcu_ContextMenu$MenuItem_divider = () => {
     let $item;
-    $item = clcu_ContextMenu$MenuItem__init_($rt_s(10), null);
+    $item = clcu_ContextMenu$MenuItem__init_($rt_s(11), null);
     $item.$divider0 = 1;
     return $item;
 },
@@ -15613,12 +16794,12 @@ clc_JS_Utils = $rt_classWithoutFields(),
 clc_JS_Utils_crashGracefully = $message => {
     let var$2, var$3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(396)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(439)), $message);
     console.log($rt_ustr(jl_StringBuilder_toString(var$2)));
     clc_JS_Utils_showFatalError$js_body$_3($rt_ustr($message));
     var$2 = new jl_RuntimeException;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(397)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(440)), $message);
     jl_RuntimeException__init_0(var$2, jl_StringBuilder_toString(var$3));
     $rt_throw(var$2);
 },
@@ -15633,10 +16814,10 @@ clc_JS_Utils_showFatalError$js_body$_3 = var$1 => {
 };
 function jur_AbstractCharClass$LazyJavaLetterOrDigit$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$034 = null;
+    this.$this$036 = null;
 }
 let jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_ = ($this, var$1) => {
-    $this.$this$034 = var$1;
+    $this.$this$036 = var$1;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_0 = var_0 => {
@@ -15646,6 +16827,127 @@ jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_0 = var_0 => {
 },
 jur_AbstractCharClass$LazyJavaLetterOrDigit$1_contains = ($this, $ch) => {
     return jl_Character_isLetterOrDigit($ch);
+};
+function clcs_AttachmentRepository() {
+    jl_Object.call(this);
+    this.$database0 = null;
+}
+let clcs_AttachmentRepository__init_ = ($this, $database) => {
+    jl_Object__init_($this);
+    $this.$database0 = $database;
+},
+clcs_AttachmentRepository__init_0 = var_0 => {
+    let var_1 = new clcs_AttachmentRepository();
+    clcs_AttachmentRepository__init_(var_1, var_0);
+    return var_1;
+},
+clcs_AttachmentRepository_save = ($this, $attachment, $onSuccess, $onError) => {
+    let $jso, $promise, var$6, var$7;
+    clc_Logger_enter($rt_s(441), $rt_s(442));
+    if (Long_gt($attachment.$getSize(), Long_fromInt(10485760))) {
+        $onError.$accept0($rt_s(443));
+        return;
+    }
+    $jso = $attachment.$toJSO();
+    $promise = $this.$database0.put("attachments", $jso);
+    var$6 = clcs_AttachmentRepository$save$lambda$_1_0__init_0($attachment, $onSuccess);
+    var$6 = $promise.then(otji_JS_function(var$6, "apply"));
+    var$7 = clcs_AttachmentRepository$save$lambda$_1_1__init_0($onError);
+    var$6.catch(otji_JS_function(var$7, "apply"));
+},
+clcs_AttachmentRepository_getAllForNote = ($this, $noteId, $onSuccess, $onError) => {
+    let $promise, var$5, var$6;
+    clc_Logger_enter($rt_s(441), $rt_s(444));
+    $promise = $this.$database0.getAll("attachments");
+    var$5 = clcs_AttachmentRepository$getAllForNote$lambda$_3_0__init_0($noteId, $onSuccess);
+    var$5 = $promise.then(otji_JS_function(var$5, "apply"));
+    var$6 = clcs_AttachmentRepository$getAllForNote$lambda$_3_1__init_0($onError);
+    var$5.catch(otji_JS_function(var$6, "apply"));
+},
+clcs_AttachmentRepository_delete = ($this, $attachmentId, $onSuccess, $onError) => {
+    let $promise, var$5, var$6;
+    clc_Logger_enter($rt_s(441), $rt_s(445));
+    $promise = $this.$database0.delete("attachments", $rt_ustr($attachmentId));
+    var$5 = clcs_AttachmentRepository$delete$lambda$_4_0__init_0($attachmentId, $onSuccess);
+    var$5 = $promise.then(otji_JS_function(var$5, "apply"));
+    var$6 = clcs_AttachmentRepository$delete$lambda$_4_1__init_0($onError);
+    var$5.catch(otji_JS_function(var$6, "apply"));
+},
+clcs_AttachmentRepository_lambda$delete$7 = ($onError, $error) => {
+    let var$3, var$4, var$5, var$6;
+    var$3 = jl_String_valueOf($error);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(446)), var$3);
+    clc_Logger_error($rt_s(441), $rt_s(445), jl_StringBuilder_toString(var$4));
+    var$5 = jl_String_valueOf($error);
+    var$6 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(446)), var$5);
+    $onError.$accept0(jl_StringBuilder_toString(var$6));
+    return null;
+},
+clcs_AttachmentRepository_lambda$delete$6 = ($attachmentId, $onSuccess, $result) => {
+    let var$4;
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(447)), $attachmentId);
+    clc_Logger_info($rt_s(441), $rt_s(445), jl_StringBuilder_toString(var$4));
+    clc_Logger_exit($rt_s(441), $rt_s(445));
+    $onSuccess.$run();
+    return null;
+},
+clcs_AttachmentRepository_lambda$getAllForNote$5 = ($onError, $error) => {
+    let var$3, var$4, var$5, var$6;
+    var$3 = jl_String_valueOf($error);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(448)), var$3);
+    clc_Logger_error($rt_s(441), $rt_s(444), jl_StringBuilder_toString(var$4));
+    var$5 = jl_String_valueOf($error);
+    var$6 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(448)), var$5);
+    $onError.$accept0(jl_StringBuilder_toString(var$6));
+    return null;
+},
+clcs_AttachmentRepository_lambda$getAllForNote$4 = ($noteId, $onSuccess, $result) => {
+    let $attachments, $results, $i, $obj, $jso, $attachment, var$10, var$11;
+    $attachments = ju_ArrayList__init_();
+    $results = otj_JSObject_cast$static($result);
+    $i = 0;
+    while ($i < $results.length) {
+        $obj = $results[$i];
+        $jso = otj_JSObject_cast$static($obj);
+        $attachment = clcm_Attachment_fromJSO($jso);
+        if ($noteId.$equals($attachment.$getNoteId()))
+            $attachments.$add2($attachment);
+        $i = $i + 1 | 0;
+    }
+    var$10 = $attachments.$size();
+    var$11 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$11, $rt_s(449)), var$10), $rt_s(450)), $noteId);
+    clc_Logger_info($rt_s(441), $rt_s(444), jl_StringBuilder_toString(var$11));
+    clc_Logger_exit($rt_s(441), $rt_s(444));
+    $onSuccess.$accept0($attachments);
+    return null;
+},
+clcs_AttachmentRepository_lambda$save$1 = ($onError, $error) => {
+    let var$3, var$4, var$5, var$6;
+    var$3 = jl_String_valueOf($error);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(451)), var$3);
+    clc_Logger_error($rt_s(441), $rt_s(442), jl_StringBuilder_toString(var$4));
+    var$5 = jl_String_valueOf($error);
+    var$6 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(451)), var$5);
+    $onError.$accept0(jl_StringBuilder_toString(var$6));
+    return null;
+},
+clcs_AttachmentRepository_lambda$save$0 = ($attachment, $onSuccess, $result) => {
+    let var$4, var$5;
+    var$4 = $attachment.$getId();
+    var$5 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(452)), var$4);
+    clc_Logger_info($rt_s(441), $rt_s(442), jl_StringBuilder_toString(var$5));
+    clc_Logger_exit($rt_s(441), $rt_s(442));
+    $onSuccess.$run();
+    return null;
 };
 function jur_CharClass$18() {
     let a = this; jur_AbstractCharClass.call(a);
@@ -15677,6 +16979,24 @@ jur_CharClass$18_toString = $this => {
     if ($temp.$length() > 0)
         $temp.$deleteCharAt($temp.$length() - 1 | 0);
     return $temp.$toString();
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$main$2$lambda$_25_0();
+    clc_LemmaNetApp$lambda$main$2$lambda$_25_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply0 = (var$0, var$1) => {
+    return clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply = (var$0, var$1) => {
+    return clc_LemmaNetApp_lambda$main$0(var$1);
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jur_PossessiveGroupQuantifierSet = $rt_classWithoutFields(jur_GroupQuantifierSet),
 jur_PossessiveGroupQuantifierSet__init_ = ($this, $innerSet, $next, $type) => {
@@ -15761,6 +17081,21 @@ otcic_CurrencyHelper_getCountryToCurrencyMap$$create = () => {
     {"value" : "MGA"}, "MH": {"value" : "USD"}, "MK": {"value" : "MKD"}, "ML": {"value" : "XOF"}, "MM": {"value" : "MMK"}, "MN": {"value" : "MNT"}, "MO": {"value" : "MOP"}, "MP": {"value" : "USD"}, "MQ": {"value" : "EUR"}, "MR": {"value" : "MRO"}, "MS": {"value" : "XCD"}, "MT": {"value" : "MTL"}, "MU": {"value" : "MUR"}, "MV": {"value" : "MVR"}, "MW": {"value" : "MWK"}, "MX": {"value" : "MXN"}, "MY": {"value" : "MYR"}, "MZ": {"value" : "MZM"}, "NA": {"value" : "NAD"}, "NC": {"value" : "XPF"}, "NE": {"value"
     : "XOF"}, "NF": {"value" : "AUD"}, "NG": {"value" : "NGN"}, "NI": {"value" : "NIO"}, "NL": {"value" : "EUR"}, "NO": {"value" : "NOK"}, "NP": {"value" : "NPR"}, "NR": {"value" : "AUD"}, "NU": {"value" : "NZD"}, "NZ": {"value" : "NZD"}, "OM": {"value" : "OMR"}, "220": {"value" : "Banjul"}, "PA": {"value" : "PAB"}, "PE": {"value" : "PEN"}, "PF": {"value" : ""}, "PG": {"value" : "PGK"}, "PH": {"value" : "PHP"}, "PK": {"value" : "PKR"}, "PL": {"value" : "PLN"}, "PM": {"value" : "EUR"}, "PN": {"value" : "NZD"}
     };
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$main$2$lambda$_25_1();
+    clc_LemmaNetApp$lambda$main$2$lambda$_25_1__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1_apply = (var$0, var$1) => {
+    return clc_LemmaNetApp_lambda$main$1(var$1);
+},
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function jur_CharClass$13() {
     let a = this; jur_AbstractCharClass.call(a);
@@ -15783,10 +17118,10 @@ jur_CharClass$13_contains = ($this, $ch) => {
 function jur_CharClass$12() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$clazz1 = null;
-    a.$this$036 = null;
+    a.$this$038 = null;
 }
 let jur_CharClass$12__init_ = ($this, $this$0, var$2) => {
-    $this.$this$036 = $this$0;
+    $this.$this$038 = $this$0;
     $this.$val$clazz1 = var$2;
     jur_AbstractCharClass__init_($this);
 },
@@ -15875,6 +17210,61 @@ jur_CharClass$10__init_0 = (var_0, var_1, var_2, var_3) => {
 jur_CharClass$10_contains = ($this, $ch) => {
     return !($this.$val$curAlt9 ^ $this.$val$nb0.$contains($ch)) && !$this.$val$clazz.$contains($ch) ? 1 : 0;
 };
+function clce_UndoNode() {
+    let a = this; jl_Object.call(a);
+    a.$id1 = null;
+    a.$content1 = null;
+    a.$parentId0 = null;
+    a.$childIds = null;
+    a.$timestamp = Long_ZERO;
+}
+let clce_UndoNode__init_ = $this => {
+    jl_Object__init_($this);
+    $this.$id1 = clce_UndoNode_generateId();
+    $this.$childIds = ju_ArrayList__init_();
+    $this.$timestamp = jl_System_currentTimeMillis();
+},
+clce_UndoNode__init_2 = () => {
+    let var_0 = new clce_UndoNode();
+    clce_UndoNode__init_(var_0);
+    return var_0;
+},
+clce_UndoNode__init_1 = ($this, $content) => {
+    clce_UndoNode__init_($this);
+    $this.$content1 = $content;
+},
+clce_UndoNode__init_0 = var_0 => {
+    let var_1 = new clce_UndoNode();
+    clce_UndoNode__init_1(var_1, var_0);
+    return var_1;
+},
+clce_UndoNode_getId = $this => {
+    return $this.$id1;
+},
+clce_UndoNode_getContent = $this => {
+    return $this.$content1;
+},
+clce_UndoNode_getParentId = $this => {
+    return $this.$parentId0;
+},
+clce_UndoNode_setParentId = ($this, $parentId) => {
+    $this.$parentId0 = $parentId;
+},
+clce_UndoNode_getChildIds = $this => {
+    return $this.$childIds;
+},
+clce_UndoNode_addChild = ($this, $childId) => {
+    if (!$this.$childIds.$contains0($childId))
+        $this.$childIds.$add2($childId);
+},
+clce_UndoNode_generateId = () => {
+    let var$1, var$2, var$3;
+    var$1 = jl_System_currentTimeMillis();
+    var$2 = jl_Math_random() * 10000.0 | 0;
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append2(jl_StringBuilder_append(var$3, $rt_s(453)), var$1), 95), var$2);
+    return jl_StringBuilder_toString(var$3);
+};
 function jur_CharClass$17() {
     let a = this; jur_AbstractCharClass.call(a);
     a.$val$curAlt8 = 0;
@@ -15934,7 +17324,7 @@ jur_UCISequenceSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$string3;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(398)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(454)), var$1);
     return jl_StringBuilder_toString(var$2);
 };
 function jur_CharClass$16() {
@@ -15981,10 +17371,10 @@ jur_CharClass$15_contains = ($this, $ch) => {
 };
 function jur_AbstractCharClass$LazyJavaDefined$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$032 = null;
+    this.$this$034 = null;
 }
 let jur_AbstractCharClass$LazyJavaDefined$1__init_ = ($this, $this$0) => {
-    $this.$this$032 = $this$0;
+    $this.$this$034 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaDefined$1__init_0 = var_0 => {
@@ -16044,7 +17434,7 @@ jl_StringBuilder_append = ($this, $obj) => {
     jl_AbstractStringBuilder_append7($this, $obj);
     return $this;
 },
-jl_StringBuilder_append4 = ($this, $string) => {
+jl_StringBuilder_append5 = ($this, $string) => {
     jl_AbstractStringBuilder_append1($this, $string);
     return $this;
 },
@@ -16056,7 +17446,7 @@ jl_StringBuilder_append2 = ($this, $value) => {
     jl_AbstractStringBuilder_append8($this, $value);
     return $this;
 },
-jl_StringBuilder_append6 = ($this, $value) => {
+jl_StringBuilder_append3 = ($this, $value) => {
     jl_AbstractStringBuilder_append6($this, $value);
     return $this;
 },
@@ -16064,7 +17454,7 @@ jl_StringBuilder_append1 = ($this, $c) => {
     jl_AbstractStringBuilder_append0($this, $c);
     return $this;
 },
-jl_StringBuilder_append5 = ($this, $chars, $offset, $len) => {
+jl_StringBuilder_append6 = ($this, $chars, $offset, $len) => {
     jl_AbstractStringBuilder_append3($this, $chars, $offset, $len);
     return $this;
 },
@@ -16164,7 +17554,7 @@ jl_StringBuilder_insert = ($this, var$1, var$2) => {
 jl_StringBuilder_insert12 = ($this, var$1, var$2) => {
     return $this.$insert18(var$1, var$2);
 },
-jl_StringBuilder_append3 = ($this, var$1) => {
+jl_StringBuilder_append4 = ($this, var$1) => {
     return $this.$append15(var$1);
 },
 clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0 = $rt_classWithoutFields(),
@@ -16216,7 +17606,7 @@ jur_CompositeRangeSet_getName = $this => {
     var$1 = $this.$withoutSurrogates;
     var$2 = $this.$withSurrogates;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(399)), var$1), $rt_s(400)), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(455)), var$1), $rt_s(456)), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_CompositeRangeSet_hasConsumed = ($this, $matchResult) => {
@@ -16281,15 +17671,15 @@ jur_FinalSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_FinalSet_getName = $this => {
-    return $rt_s(401);
+    return $rt_s(457);
 };
 function clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0() {
     jl_Object.call(this);
-    this.$_038 = null;
+    this.$_052 = null;
 }
 let clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_038 = var$1;
+    var$0.$_052 = var$1;
 },
 clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0();
@@ -16297,7 +17687,7 @@ clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0_run = var$0 => {
-    clcu_TreeOperations_lambda$deleteRecursive$10(var$0.$_038);
+    clcu_TreeOperations_lambda$deleteRecursive$10(var$0.$_052);
 },
 clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1 = $rt_classWithoutFields(),
 clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1__init_ = var$0 => {
@@ -16375,30 +17765,176 @@ jur_EmptySet_findBack = ($this, $stringIndex, $startSearch, $testString, $matchR
     return $startSearch;
 },
 jur_EmptySet_getName = $this => {
-    return $rt_s(402);
+    return $rt_s(458);
 },
 jur_EmptySet_hasConsumed = ($this, $mr) => {
     return 0;
 },
+clcii_IDBDatabase$UpgradeCallback = $rt_classWithoutFields(0),
 clcii_IDBUpgradeDB = $rt_classWithoutFields(0),
 clcii_IDBUpgradeDB_createObjectStore$js_body$_0 = (var$1, var$2, var$3) => {
     return var$1.createObjectStore(var$2, { keyPath : var$3 });
 };
+function jl_StackTraceElement() {
+    let a = this; jl_Object.call(a);
+    a.$declaringClass = null;
+    a.$methodName = null;
+    a.$fileName = null;
+    a.$lineNumber = 0;
+}
+let jl_StackTraceElement_toString = $this => {
+    let var$1, var$2;
+    var$1 = jl_StringBuilder__init_();
+    var$2 = $this.$declaringClass.$lastIndexOf(46);
+    (((var$1.$append12($this.$declaringClass.$substring(var$2 + 1 | 0))).$append0(46)).$append12($this.$methodName)).$append0(40);
+    if ($this.$fileName === null)
+        var$1.$append12($rt_s(459));
+    else
+        ((var$1.$append12($this.$fileName)).$append0(58)).$append2($this.$lineNumber);
+    var$1.$append12($rt_s(460));
+    return var$1.$toString();
+};
+function clcs_UndoTreeRepository() {
+    jl_Object.call(this);
+    this.$database2 = null;
+}
+let clcs_UndoTreeRepository__init_ = ($this, $database) => {
+    jl_Object__init_($this);
+    $this.$database2 = $database;
+},
+clcs_UndoTreeRepository__init_0 = var_0 => {
+    let var_1 = new clcs_UndoTreeRepository();
+    clcs_UndoTreeRepository__init_(var_1, var_0);
+    return var_1;
+},
+clcs_UndoTreeRepository_save = ($this, $tree, $onSuccess, $onError) => {
+    let $jsonData, $jso, var$6, var$7, $promise, var$9;
+    clc_Logger_enter($rt_s(461), $rt_s(442));
+    $jsonData = clcs_UndoTreeRepository_serializeTree($this, $tree);
+    $jso = clcs_UndoTreeRepository_createJSO$js_body$_4();
+    var$6 = $rt_ustr($tree.$getNoteId());
+    $jso.noteId = var$6;
+    var$7 = $rt_ustr($jsonData);
+    $jso.data = var$7;
+    var$6 = Long_toNumber(jl_System_currentTimeMillis());
+    $jso.updated = var$6;
+    $promise = $this.$database2.put("undoTrees", $jso);
+    var$9 = clcs_UndoTreeRepository$save$lambda$_1_0__init_0($tree, $onSuccess);
+    var$6 = $promise.then(otji_JS_function(var$9, "apply"));
+    var$7 = clcs_UndoTreeRepository$save$lambda$_1_1__init_0($onError);
+    var$6.catch(otji_JS_function(var$7, "apply"));
+},
+clcs_UndoTreeRepository_get = ($this, $noteId, $onSuccess, $onError) => {
+    let $promise, var$5, var$6;
+    clc_Logger_enter($rt_s(461), $rt_s(432));
+    $promise = $this.$database2.get("undoTrees", $rt_ustr($noteId));
+    var$5 = clcs_UndoTreeRepository$get$lambda$_2_0__init_0($this, $noteId, $onSuccess, $onError);
+    var$5 = $promise.then(otji_JS_function(var$5, "apply"));
+    var$6 = clcs_UndoTreeRepository$get$lambda$_2_1__init_0($onError);
+    var$5.catch(otji_JS_function(var$6, "apply"));
+},
+clcs_UndoTreeRepository_serializeTree = ($this, $tree) => {
+    let $content, var$3, var$4;
+    $content = $tree.$getCurrentContent();
+    if ($content === null)
+        $content = $rt_s(11);
+    var$3 = clcs_UndoTreeRepository_escapeJson($this, $content);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(462)), var$3), $rt_s(463));
+    return jl_StringBuilder_toString(var$4);
+},
+clcs_UndoTreeRepository_deserializeTree = ($this, $jsonData, $noteId) => {
+    let $tree, $content;
+    $tree = clce_UndoTree__init_0($noteId);
+    $content = $rt_str(clcs_UndoTreeRepository_extractContent$js_body$_8($rt_ustr($jsonData)));
+    $tree.$initialize($content);
+    return $tree;
+},
+clcs_UndoTreeRepository_escapeJson = ($this, $str) => {
+    let var$2;
+    var$2 = $str.$replace0($rt_s(464), $rt_s(465));
+    var$2 = var$2.$replace0($rt_s(466), $rt_s(467));
+    var$2 = var$2.$replace0($rt_s(267), $rt_s(468));
+    var$2 = var$2.$replace0($rt_s(469), $rt_s(470));
+    var$2 = var$2.$replace0($rt_s(471), $rt_s(472));
+    return var$2;
+},
+clcs_UndoTreeRepository_lambda$get$3 = ($onError, $error) => {
+    let var$3, var$4, var$5, var$6;
+    var$3 = jl_String_valueOf($error);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(473)), var$3);
+    clc_Logger_error($rt_s(461), $rt_s(432), jl_StringBuilder_toString(var$4));
+    var$5 = jl_String_valueOf($error);
+    var$6 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(473)), var$5);
+    $onError.$accept0(jl_StringBuilder_toString(var$6));
+    return null;
+},
+clcs_UndoTreeRepository_lambda$get$2 = ($this, $noteId, $onSuccess, $onError, $result) => {
+    let var$5, $jso, $jsonData, $tree;
+    if ($result === null) {
+        var$5 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(474)), $noteId);
+        clc_Logger_warn($rt_s(461), $rt_s(432), jl_StringBuilder_toString(var$5));
+        $onError.$accept0($rt_s(475));
+    } else {
+        $jso = otj_JSObject_cast$static($result);
+        $jsonData = $rt_str($jso.data);
+        $tree = clcs_UndoTreeRepository_deserializeTree($this, $jsonData, $noteId);
+        var$5 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(476)), $noteId);
+        clc_Logger_info($rt_s(461), $rt_s(432), jl_StringBuilder_toString(var$5));
+        clc_Logger_exit($rt_s(461), $rt_s(432));
+        $onSuccess.$accept0($tree);
+    }
+    return null;
+},
+clcs_UndoTreeRepository_lambda$save$1 = ($onError, $error) => {
+    let var$3, var$4, var$5, var$6;
+    var$3 = jl_String_valueOf($error);
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(477)), var$3);
+    clc_Logger_error($rt_s(461), $rt_s(442), jl_StringBuilder_toString(var$4));
+    var$5 = jl_String_valueOf($error);
+    var$6 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(477)), var$5);
+    $onError.$accept0(jl_StringBuilder_toString(var$6));
+    return null;
+},
+clcs_UndoTreeRepository_lambda$save$0 = ($tree, $onSuccess, $result) => {
+    let var$4, var$5;
+    var$4 = $tree.$getNoteId();
+    var$5 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(478)), var$4);
+    clc_Logger_info($rt_s(461), $rt_s(442), jl_StringBuilder_toString(var$5));
+    clc_Logger_exit($rt_s(461), $rt_s(442));
+    $onSuccess.$run();
+    return null;
+},
+clcs_UndoTreeRepository_createJSO$js_body$_4 = () => {
+    return {  };
+},
+clcs_UndoTreeRepository_extractContent$js_body$_8 = var$1 => {
+    try {
+        var obj = JSON.parse(var$1);
+        return obj.content || '';
+    } catch (e){
+        return '';
+    }
+};
 function clcu_TreeOperations$renameNote$lambda$_4_0() {
     jl_Object.call(this);
-    this.$_040 = null;
+    this.$_069 = null;
 }
 let clcu_TreeOperations$renameNote$lambda$_4_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_040 = var$1;
+    var$0.$_069 = var$1;
 },
 clcu_TreeOperations$renameNote$lambda$_4_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$renameNote$lambda$_4_0();
     clcu_TreeOperations$renameNote$lambda$_4_0__init_(var_1, var_0);
     return var_1;
-},
-clcu_TreeOperations$renameNote$lambda$_4_0_run = var$0 => {
-    clcu_TreeOperations_lambda$renameNote$5(var$0.$_040);
 },
 clcu_TreeOperations$renameNote$lambda$_4_1 = $rt_classWithoutFields(),
 clcu_TreeOperations$renameNote$lambda$_4_1__init_ = var$0 => {
@@ -16430,11 +17966,11 @@ jur_AbstractCharClass$LazyASCII_computeValue = $this => {
 ji_IOException = $rt_classWithoutFields(jl_Exception);
 function clcs_NoteRepository$save$lambda$_2_1() {
     jl_Object.call(this);
-    this.$_048 = null;
+    this.$_061 = null;
 }
 let clcs_NoteRepository$save$lambda$_2_1__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_048 = var$1;
+    var$0.$_061 = var$1;
 },
 clcs_NoteRepository$save$lambda$_2_1__init_0 = var_0 => {
     let var_1 = new clcs_NoteRepository$save$lambda$_2_1();
@@ -16442,44 +17978,42 @@ clcs_NoteRepository$save$lambda$_2_1__init_0 = var_0 => {
     return var_1;
 },
 clcs_NoteRepository$save$lambda$_2_1_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$save$3(var$0.$_048, var$1);
+    return clcs_NoteRepository_lambda$save$1(var$0.$_061, var$1);
 },
 clcs_NoteRepository$save$lambda$_2_1_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function clcs_NoteRepository$save$lambda$_2_0() {
     let a = this; jl_Object.call(a);
-    a.$_028 = null;
-    a.$_19 = null;
-    a.$_24 = null;
+    a.$_039 = null;
+    a.$_113 = null;
 }
-let clcs_NoteRepository$save$lambda$_2_0__init_ = (var$0, var$1, var$2, var$3) => {
+let clcs_NoteRepository$save$lambda$_2_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_028 = var$1;
-    var$0.$_19 = var$2;
-    var$0.$_24 = var$3;
+    var$0.$_039 = var$1;
+    var$0.$_113 = var$2;
 },
-clcs_NoteRepository$save$lambda$_2_0__init_0 = (var_0, var_1, var_2) => {
-    let var_3 = new clcs_NoteRepository$save$lambda$_2_0();
-    clcs_NoteRepository$save$lambda$_2_0__init_(var_3, var_0, var_1, var_2);
-    return var_3;
+clcs_NoteRepository$save$lambda$_2_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_NoteRepository$save$lambda$_2_0();
+    clcs_NoteRepository$save$lambda$_2_0__init_(var_2, var_0, var_1);
+    return var_2;
 },
 clcs_NoteRepository$save$lambda$_2_0_apply0 = (var$0, var$1) => {
     return clcs_NoteRepository$save$lambda$_2_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
 },
 clcs_NoteRepository$save$lambda$_2_0_apply = (var$0, var$1) => {
-    return clcs_NoteRepository_lambda$save$2(var$0.$_028, var$0.$_19, var$0.$_24, var$1);
+    return clcs_NoteRepository_lambda$save$0(var$0.$_039, var$0.$_113, var$1);
 },
 clcs_NoteRepository$save$lambda$_2_0_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function clcu_TreeOperations$importLibrary$lambda$_14_0() {
     jl_Object.call(this);
-    this.$_043 = null;
+    this.$_056 = null;
 }
 let clcu_TreeOperations$importLibrary$lambda$_14_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_043 = var$1;
+    var$0.$_056 = var$1;
 },
 clcu_TreeOperations$importLibrary$lambda$_14_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$importLibrary$lambda$_14_0();
@@ -16487,7 +18021,7 @@ clcu_TreeOperations$importLibrary$lambda$_14_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead = (var$0, var$1) => {
-    clcu_TreeOperations_lambda$importLibrary$18(var$0.$_043, var$1);
+    clcu_TreeOperations_lambda$importLibrary$18(var$0.$_056, var$1);
 },
 clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead$exported$0 = (var$0, var$1) => {
     var$0.$onFileRead($rt_str(var$1));
@@ -16530,12 +18064,12 @@ clcu_ContextMenu_show = ($this, $x, $y, $items) => {
     }
     var$7 = $this.$menuElement;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(var$4, $x), $rt_s(403));
+    jl_StringBuilder_append(jl_StringBuilder_append0(var$4, $x), $rt_s(479));
     var$4 = jl_StringBuilder_toString(var$4);
     var$7.style["left"] = $rt_ustr(var$4);
     var$4 = $this.$menuElement;
     var$8 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $y), $rt_s(403));
+    jl_StringBuilder_append(jl_StringBuilder_append0(var$8, $y), $rt_s(479));
     var$8 = jl_StringBuilder_toString(var$8);
     var$4.style["top"] = $rt_ustr(var$8);
     $this.$menuElement.style["display"] = "block";
@@ -16585,31 +18119,29 @@ clcu_ContextMenu_lambda$createMenuItem$0 = ($this, $item) => {
 };
 function clcu_TreeOperations$deleteNote$lambda$_6_0() {
     let a = this; jl_Object.call(a);
-    a.$_013 = null;
-    a.$_12 = null;
+    a.$_022 = null;
+    a.$_14 = null;
     a.$_20 = null;
-    a.$_30 = null;
 }
-let clcu_TreeOperations$deleteNote$lambda$_6_0__init_ = (var$0, var$1, var$2, var$3, var$4) => {
+let clcu_TreeOperations$deleteNote$lambda$_6_0__init_ = (var$0, var$1, var$2, var$3) => {
     jl_Object__init_(var$0);
-    var$0.$_013 = var$1;
-    var$0.$_12 = var$2;
+    var$0.$_022 = var$1;
+    var$0.$_14 = var$2;
     var$0.$_20 = var$3;
-    var$0.$_30 = var$4;
 },
-clcu_TreeOperations$deleteNote$lambda$_6_0__init_0 = (var_0, var_1, var_2, var_3) => {
-    let var_4 = new clcu_TreeOperations$deleteNote$lambda$_6_0();
-    clcu_TreeOperations$deleteNote$lambda$_6_0__init_(var_4, var_0, var_1, var_2, var_3);
-    return var_4;
+clcu_TreeOperations$deleteNote$lambda$_6_0__init_0 = (var_0, var_1, var_2) => {
+    let var_3 = new clcu_TreeOperations$deleteNote$lambda$_6_0();
+    clcu_TreeOperations$deleteNote$lambda$_6_0__init_(var_3, var_0, var_1, var_2);
+    return var_3;
 },
 clcu_TreeOperations$deleteNote$lambda$_6_0_run = var$0 => {
-    clcu_TreeOperations_lambda$deleteNote$9(var$0.$_013, var$0.$_12, var$0.$_20, var$0.$_30);
+    clcu_TreeOperations_lambda$deleteNote$9(var$0.$_022, var$0.$_14, var$0.$_20);
 };
 function ju_AbstractList$1() {
     let a = this; jl_Object.call(a);
     a.$index4 = 0;
     a.$modCount1 = 0;
-    a.$size3 = 0;
+    a.$size4 = 0;
     a.$removeIndex = 0;
     a.$this$0 = null;
 }
@@ -16617,7 +18149,7 @@ let ju_AbstractList$1__init_ = ($this, $this$0) => {
     $this.$this$0 = $this$0;
     jl_Object__init_($this);
     $this.$modCount1 = $this.$this$0.$modCount;
-    $this.$size3 = $this.$this$0.$size();
+    $this.$size4 = $this.$this$0.$size();
     $this.$removeIndex = (-1);
 },
 ju_AbstractList$1__init_0 = var_0 => {
@@ -16626,7 +18158,7 @@ ju_AbstractList$1__init_0 = var_0 => {
     return var_1;
 },
 ju_AbstractList$1_hasNext = $this => {
-    return $this.$index4 >= $this.$size3 ? 0 : 1;
+    return $this.$index4 >= $this.$size4 ? 0 : 1;
 },
 ju_AbstractList$1_next = $this => {
     let var$1, var$2;
@@ -16666,17 +18198,17 @@ jur_Quantifier_max = $this => {
 jur_Quantifier_toString = $this => {
     let var$1, var$2, var$3;
     var$1 = $this.$min1;
-    var$2 = $this.$max1 == 2147483647 ? $rt_s(10) : jl_Integer_toString($this.$max1);
+    var$2 = $this.$max1 == 2147483647 ? $rt_s(11) : jl_Integer_toString($this.$max1);
     var$3 = jl_StringBuilder__init_();
     jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 123), var$1), 44), var$2), 125);
     return jl_StringBuilder_toString(var$3);
 };
 function jur_AbstractCharClass$LazyJavaUpperCase$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$026 = null;
+    this.$this$027 = null;
 }
 let jur_AbstractCharClass$LazyJavaUpperCase$1__init_ = ($this, $this$0) => {
-    $this.$this$026 = $this$0;
+    $this.$this$027 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaUpperCase$1__init_0 = var_0 => {
@@ -16688,13 +18220,50 @@ jur_AbstractCharClass$LazyJavaUpperCase$1_contains = ($this, $ch) => {
     return jl_Character_isUpperCase($ch);
 },
 ju_ListIterator = $rt_classWithoutFields(0);
+function clcuc_CommandRegistry() {
+    jl_Object.call(this);
+    this.$commands = null;
+}
+let clcuc_CommandRegistry__init_ = $this => {
+    jl_Object__init_($this);
+    $this.$commands = ju_ArrayList__init_();
+    clcuc_CommandRegistry_registerDefaultCommands($this);
+},
+clcuc_CommandRegistry__init_0 = () => {
+    let var_0 = new clcuc_CommandRegistry();
+    clcuc_CommandRegistry__init_(var_0);
+    return var_0;
+},
+clcuc_CommandRegistry_register = ($this, $command) => {
+    let var$2, var$3;
+    var$2 = $command.$getLabel();
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(480)), var$2);
+    clc_Logger_info($rt_s(481), $rt_s(482), jl_StringBuilder_toString(var$3));
+    $this.$commands.$add2($command);
+},
+clcuc_CommandRegistry_getEnabledCommands = $this => {
+    let $enabled, var$2, $cmd;
+    $enabled = ju_ArrayList__init_();
+    var$2 = $this.$commands.$iterator();
+    while (var$2.$hasNext()) {
+        $cmd = var$2.$next();
+        if ($cmd.$isEnabled())
+            $enabled.$add2($cmd);
+    }
+    return $enabled;
+},
+clcuc_CommandRegistry_registerDefaultCommands = $this => {
+    $this.$register(clcuc_CommandRegistry$1__init_0($this));
+    $this.$register(clcuc_CommandRegistry$2__init_0($this));
+};
 function clcl_LibraryManager() {
     jl_Object.call(this);
-    this.$noteRepository1 = null;
+    this.$noteRepository = null;
 }
 let clcl_LibraryManager__init_ = ($this, $noteRepository) => {
     jl_Object__init_($this);
-    $this.$noteRepository1 = $noteRepository;
+    $this.$noteRepository = $noteRepository;
 },
 clcl_LibraryManager__init_0 = var_0 => {
     let var_1 = new clcl_LibraryManager();
@@ -16703,12 +18272,12 @@ clcl_LibraryManager__init_0 = var_0 => {
 },
 clcl_LibraryManager_exportLibrary = ($this, $rootNoteId, $allNotes, $onError) => {
     let $rootNote, $libraryNotes, $library, $json, var$8, var$9, $filename, var$11, var$12, var$13;
-    clc_Logger_enter($rt_s(404), $rt_s(230));
+    clc_Logger_enter($rt_s(483), $rt_s(231));
     $rootNote = clcl_LibraryManager_findNote($this, $allNotes, $rootNoteId);
     if ($rootNote === null) {
-        clc_Logger_error($rt_s(404), $rt_s(230), $rt_s(405));
-        $onError.$accept0($rt_s(405));
-        clc_Logger_exit0($rt_s(404), $rt_s(230));
+        clc_Logger_error($rt_s(483), $rt_s(231), $rt_s(484));
+        $onError.$accept0($rt_s(484));
+        clc_Logger_exit($rt_s(483), $rt_s(231));
         return;
     }
     $libraryNotes = ju_ArrayList__init_();
@@ -16718,24 +18287,24 @@ clcl_LibraryManager_exportLibrary = ($this, $rootNoteId, $allNotes, $onError) =>
     $library.$setName($rootNote.$getTitle());
     $library.$setRootNoteId($rootNoteId);
     $library.$setExported($rt_str((new Date()).toISOString()));
-    $library.$setAuthor($rt_s(406));
+    $library.$setAuthor($rt_s(485));
     $library.$setNotes($libraryNotes);
     $json = clcl_LibraryManager_toJSON($this, $library);
     var$8 = clcl_LibraryManager_sanitizeFilename($this, $rootNote.$getTitle());
     var$9 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$8), $rt_s(407));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$9, var$8), $rt_s(486));
     $filename = jl_StringBuilder_toString(var$9);
-    clcl_LibraryManager_downloadFile$js_body$_15($rt_ustr($filename), $rt_ustr($json));
+    clcl_LibraryManager_downloadFile$js_body$_14($rt_ustr($filename), $rt_ustr($json));
     var$11 = $library.$getName();
     var$12 = $libraryNotes.$size();
     var$13 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(408)), var$11), $rt_s(370)), var$12), $rt_s(409));
-    clc_Logger_info($rt_s(404), $rt_s(230), jl_StringBuilder_toString(var$13));
-    clc_Logger_exit0($rt_s(404), $rt_s(230));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(487)), var$11), $rt_s(413)), var$12), $rt_s(488));
+    clc_Logger_info($rt_s(483), $rt_s(231), jl_StringBuilder_toString(var$13));
+    clc_Logger_exit($rt_s(483), $rt_s(231));
 },
 clcl_LibraryManager_importLibrary = ($this, $jsonContent, $onSuccess, $onError) => {
     let $library, $e, $idMapping, var$7, $note, $oldId, $newId, var$11, var$12, var$13, var$14, $$je;
-    clc_Logger_enter($rt_s(404), $rt_s(231));
+    clc_Logger_enter($rt_s(483), $rt_s(232));
     a: {
         b: {
             c: {
@@ -16743,9 +18312,9 @@ clcl_LibraryManager_importLibrary = ($this, $jsonContent, $onSuccess, $onError) 
                     $library = clcl_LibraryManager_fromJSON($this, $jsonContent);
                     if ($library.$getNotes() !== null && !($library.$getNotes()).$isEmpty())
                         break c;
-                    clc_Logger_error($rt_s(404), $rt_s(231), $rt_s(410));
-                    $onError.$accept0($rt_s(410));
-                    clc_Logger_exit0($rt_s(404), $rt_s(231));
+                    clc_Logger_error($rt_s(483), $rt_s(232), $rt_s(489));
+                    $onError.$accept0($rt_s(489));
+                    clc_Logger_exit($rt_s(483), $rt_s(232));
                 } catch ($$e) {
                     $$je = $rt_wrapException($$e);
                     if ($$je instanceof jl_Exception) {
@@ -16763,7 +18332,7 @@ clcl_LibraryManager_importLibrary = ($this, $jsonContent, $onSuccess, $onError) 
                 while (var$7.$hasNext()) {
                     $note = var$7.$next();
                     $oldId = $note.$getId();
-                    $newId = $rt_str(clcl_LibraryManager_generateId$js_body$_17());
+                    $newId = $rt_str(clcl_LibraryManager_generateId$js_body$_16());
                     $idMapping.$put($oldId, $newId);
                     $note.$setId($newId);
                 }
@@ -16775,13 +18344,13 @@ clcl_LibraryManager_importLibrary = ($this, $jsonContent, $onSuccess, $onError) 
                     else if ($note.$getParentId() !== null)
                         $note.$setParentId(null);
                 }
-                clcl_LibraryManager_saveMultiple($this, $library.$getNotes(), $onSuccess, $onError);
+                clc_AppUtilities_saveMultipleToNoteRepo($library.$getNotes(), $onSuccess, $onError);
                 var$11 = $library.$getName();
                 var$12 = ($library.$getNotes()).$size();
                 var$13 = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(411)), var$11), $rt_s(370)), var$12), $rt_s(409));
-                clc_Logger_info($rt_s(404), $rt_s(231), jl_StringBuilder_toString(var$13));
-                clc_Logger_exit0($rt_s(404), $rt_s(231));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(490)), var$11), $rt_s(413)), var$12), $rt_s(488));
+                clc_Logger_info($rt_s(483), $rt_s(232), jl_StringBuilder_toString(var$13));
+                clc_Logger_exit($rt_s(483), $rt_s(232));
                 break a;
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
@@ -16794,25 +18363,13 @@ clcl_LibraryManager_importLibrary = ($this, $jsonContent, $onSuccess, $onError) 
         }
         var$11 = $e.$getMessage();
         var$13 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(412)), var$11);
-        clc_Logger_error($rt_s(404), $rt_s(231), jl_StringBuilder_toString(var$13));
-        var$14 = $e.$getMessage();
-        var$7 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(412)), var$14);
-        $onError.$accept0(jl_StringBuilder_toString(var$7));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$13, $rt_s(491)), var$11);
+        clc_Logger_error($rt_s(483), $rt_s(232), jl_StringBuilder_toString(var$13));
+        var$7 = $e.$getMessage();
+        var$14 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$14, $rt_s(491)), var$7);
+        $onError.$accept0(jl_StringBuilder_toString(var$14));
     }
-},
-clcl_LibraryManager_saveMultiple = ($this, $notes, $onComplete, $onError) => {
-    let $first, $remaining;
-    clc_Logger_enter($rt_s(404), $rt_s(413));
-    if ($notes.$isEmpty()) {
-        clc_Logger_exit0($rt_s(404), $rt_s(413));
-        $onComplete.$run();
-        return;
-    }
-    $first = $notes.$get(0);
-    $remaining = $notes.$subList(1, $notes.$size());
-    $this.$noteRepository1.$save($first, clcl_LibraryManager$saveMultiple$lambda$_3_0__init_0($this, $remaining, $onComplete, $onError), clcl_LibraryManager$saveMultiple$lambda$_3_1__init_0($this, $remaining, $onComplete, $onError));
 },
 clcl_LibraryManager_collectDescendants = ($this, $allNotes, $parentId, $result) => {
     let var$4, $note;
@@ -16840,35 +18397,35 @@ clcl_LibraryManager_findNote = ($this, $allNotes, $noteId) => {
 clcl_LibraryManager_toJSON = ($this, $library) => {
     let $json, $notes, $i, $note, var$6, var$7;
     $json = jl_StringBuilder__init_();
-    $json.$append12($rt_s(414));
-    $json.$append12($rt_s(415));
-    (($json.$append12($rt_s(416))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getName()))).$append12($rt_s(417));
-    (($json.$append12($rt_s(418))).$append2($library.$getVersion())).$append12($rt_s(417));
-    (($json.$append12($rt_s(419))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getExported()))).$append12($rt_s(417));
-    ($json.$append12($rt_s(420))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getAuthor()));
-    $json.$append12($rt_s(421));
-    $json.$append12($rt_s(422));
+    $json.$append12($rt_s(492));
+    $json.$append12($rt_s(493));
+    (($json.$append12($rt_s(494))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getName()))).$append12($rt_s(495));
+    (($json.$append12($rt_s(496))).$append2($library.$getVersion())).$append12($rt_s(495));
+    (($json.$append12($rt_s(497))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getExported()))).$append12($rt_s(495));
+    ($json.$append12($rt_s(498))).$append12(clcl_LibraryManager_escapeJSON($this, $library.$getAuthor()));
+    $json.$append12($rt_s(499));
+    $json.$append12($rt_s(500));
     $notes = $library.$getNotes();
     $i = 0;
     while ($i < $notes.$size()) {
         $note = $notes.$get($i);
-        $json.$append12($rt_s(414));
-        (($json.$append12($rt_s(423))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getId()))).$append12($rt_s(417));
-        (($json.$append12($rt_s(424))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getTitle()))).$append12($rt_s(417));
-        var$6 = $json.$append12($rt_s(425));
-        var$7 = $note.$getParentId() === null ? $rt_s(21) : clcl_LibraryManager_escapeJSON($this, $note.$getParentId());
-        (var$6.$append12(var$7)).$append12($rt_s(417));
-        (($json.$append12($rt_s(426))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getContent()))).$append12($rt_s(417));
-        (($json.$append12($rt_s(427))).$append12(clcl_LibraryManager_escapeJSON($this, jl_String_join($rt_s(417), $note.$getTags())))).$append12($rt_s(417));
-        (($json.$append12($rt_s(428))).$append12(clcl_LibraryManager_escapeJSON($this, jl_String_join($rt_s(417), $note.$getDependencies())))).$append12($rt_s(417));
-        (($json.$append12($rt_s(429))).$append24($note.$getCreated())).$append12($rt_s(417));
-        ($json.$append12($rt_s(430))).$append24($note.$getUpdated());
-        $json.$append12($rt_s(431));
+        $json.$append12($rt_s(492));
+        (($json.$append12($rt_s(501))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getId()))).$append12($rt_s(495));
+        (($json.$append12($rt_s(502))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getTitle()))).$append12($rt_s(495));
+        var$6 = $json.$append12($rt_s(503));
+        var$7 = $note.$getParentId() === null ? $rt_s(22) : clcl_LibraryManager_escapeJSON($this, $note.$getParentId());
+        (var$6.$append12(var$7)).$append12($rt_s(495));
+        (($json.$append12($rt_s(504))).$append12(clcl_LibraryManager_escapeJSON($this, $note.$getContent()))).$append12($rt_s(495));
+        (($json.$append12($rt_s(505))).$append12(clcl_LibraryManager_escapeJSON($this, jl_String_join($rt_s(495), $note.$getTags())))).$append12($rt_s(495));
+        (($json.$append12($rt_s(506))).$append12(clcl_LibraryManager_escapeJSON($this, jl_String_join($rt_s(495), $note.$getDependencies())))).$append12($rt_s(495));
+        (($json.$append12($rt_s(507))).$append24($note.$getCreated())).$append12($rt_s(495));
+        ($json.$append12($rt_s(508))).$append24($note.$getUpdated());
+        $json.$append12($rt_s(509));
         if ($i < ($notes.$size() - 1 | 0))
-            $json.$append12($rt_s(417));
+            $json.$append12($rt_s(495));
         $i = $i + 1 | 0;
     }
-    $json.$append12($rt_s(432));
+    $json.$append12($rt_s(510));
     return $json.$toString();
 },
 clcl_LibraryManager_fromJSON = ($this, $json) => {
@@ -16880,7 +18437,7 @@ clcl_LibraryManager_fromJSON = ($this, $json) => {
     $library.$setVersion(($meta["version"] || 0) | 0);
     $library.$setExported($rt_str($meta["exported"] || ''));
     $library.$setAuthor($rt_str($meta["author"] || ''));
-    $notesArray = otji_JS_unwrapArray($rt_cls(otji_JSWrapper), clcl_LibraryManager_getArrayProperty$js_body$_14($obj, "notes"));
+    $notesArray = otji_JS_unwrapArray($rt_cls(otji_JSWrapper), clcl_LibraryManager_getArrayProperty$js_body$_13($obj, "notes"));
     var$6 = $notesArray.data;
     $notes = ju_ArrayList__init_();
     var$8 = var$6.length;
@@ -16891,7 +18448,7 @@ clcl_LibraryManager_fromJSON = ($this, $json) => {
         $note.$setId($rt_str($noteObj["id"] || ''));
         $note.$setTitle($rt_str($noteObj["title"] || ''));
         $parentId = $rt_str($noteObj["parentId"] || '');
-        if ($rt_s(21).$equals($parentId))
+        if ($rt_s(22).$equals($parentId))
             $parentId = null;
         a: {
             $note.$setParentId($parentId);
@@ -16900,7 +18457,7 @@ clcl_LibraryManager_fromJSON = ($this, $json) => {
             $note.$setUpdated($noteObj["updated"] || 0);
             $tagsStr = $rt_str($noteObj["tags"] || '');
             if ($tagsStr !== null && !$tagsStr.$isEmpty()) {
-                var$14 = ($tagsStr.$split1($rt_s(417))).data;
+                var$14 = ($tagsStr.$split1($rt_s(495))).data;
                 var$15 = var$14.length;
                 var$16 = 0;
                 while (true) {
@@ -16916,7 +18473,7 @@ clcl_LibraryManager_fromJSON = ($this, $json) => {
         b: {
             $depsStr = $rt_str($noteObj["dependencies"] || '');
             if ($depsStr !== null && !$depsStr.$isEmpty()) {
-                var$14 = ($depsStr.$split1($rt_s(417))).data;
+                var$14 = ($depsStr.$split1($rt_s(495))).data;
                 var$15 = var$14.length;
                 var$16 = 0;
                 while (true) {
@@ -16938,34 +18495,24 @@ clcl_LibraryManager_fromJSON = ($this, $json) => {
 clcl_LibraryManager_escapeJSON = ($this, $str) => {
     let var$2, var$3;
     if ($str === null)
-        return $rt_s(21);
-    var$2 = $str.$replace0($rt_s(433), $rt_s(434));
-    var$2 = var$2.$replace0($rt_s(435), $rt_s(436));
-    var$2 = var$2.$replace0($rt_s(437), $rt_s(438));
-    var$2 = var$2.$replace0($rt_s(439), $rt_s(440));
-    var$2 = var$2.$replace0($rt_s(441), $rt_s(442));
+        return $rt_s(22);
+    var$2 = $str.$replace0($rt_s(464), $rt_s(465));
+    var$2 = var$2.$replace0($rt_s(466), $rt_s(467));
+    var$2 = var$2.$replace0($rt_s(267), $rt_s(468));
+    var$2 = var$2.$replace0($rt_s(469), $rt_s(470));
+    var$2 = var$2.$replace0($rt_s(471), $rt_s(472));
     var$3 = jl_StringBuilder__init_();
     jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append1(var$3, 34), var$2), 34);
     var$2 = jl_StringBuilder_toString(var$3);
     return var$2;
 },
 clcl_LibraryManager_sanitizeFilename = ($this, $filename) => {
-    return $filename.$replaceAll0($rt_s(443), $rt_s(444));
+    return $filename.$replaceAll0($rt_s(511), $rt_s(512));
 },
-clcl_LibraryManager_lambda$saveMultiple$1 = ($this, $remaining, $onComplete, $onError, $error) => {
-    let var$5;
-    var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(445)), $error);
-    clc_Logger_error($rt_s(404), $rt_s(413), jl_StringBuilder_toString(var$5));
-    clcl_LibraryManager_saveMultiple($this, $remaining, $onComplete, $onError);
-},
-clcl_LibraryManager_lambda$saveMultiple$0 = ($this, $remaining, $onComplete, $onError) => {
-    clcl_LibraryManager_saveMultiple($this, $remaining, $onComplete, $onError);
-},
-clcl_LibraryManager_getArrayProperty$js_body$_14 = (var$1, var$2) => {
+clcl_LibraryManager_getArrayProperty$js_body$_13 = (var$1, var$2) => {
     return var$1[var$2] || [];
 },
-clcl_LibraryManager_downloadFile$js_body$_15 = (var$1, var$2) => {
+clcl_LibraryManager_downloadFile$js_body$_14 = (var$1, var$2) => {
     var blob = new Blob([var$2], { type : 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -16974,7 +18521,7 @@ clcl_LibraryManager_downloadFile$js_body$_15 = (var$1, var$2) => {
     a.click();
     URL.revokeObjectURL(url);
 },
-clcl_LibraryManager_generateId$js_body$_17 = () => {
+clcl_LibraryManager_generateId$js_body$_16 = () => {
     return 'note_' + Date.now() + '_' + ((Math.random()).toString(36)).substr(2, 9);
 },
 clcii_IDB = $rt_classWithoutFields(),
@@ -17042,7 +18589,7 @@ ju_Locale_$callClinit = () => {
 },
 ju_Locale__init_1 = ($this, $language, $country) => {
     ju_Locale_$callClinit();
-    ju_Locale__init_0($this, $language, $country, $rt_s(10));
+    ju_Locale__init_0($this, $language, $country, $rt_s(11));
 },
 ju_Locale__init_ = (var_0, var_1) => {
     let var_2 = new ju_Locale();
@@ -17054,8 +18601,8 @@ ju_Locale__init_0 = ($this, $language, $country, $variant) => {
     jl_Object__init_($this);
     if ($language !== null && $country !== null && $variant !== null) {
         if ($language.$isEmpty() && $country.$isEmpty()) {
-            $this.$languageCode = $rt_s(10);
-            $this.$countryCode = $rt_s(10);
+            $this.$languageCode = $rt_s(11);
+            $this.$countryCode = $rt_s(11);
             $this.$variantCode = $variant;
             return;
         }
@@ -17083,31 +18630,31 @@ ju_Locale_getLanguage = $this => {
 },
 ju_Locale__clinit_ = () => {
     let $localeName, $countryIndex;
-    ju_Locale_CANADA = ju_Locale__init_($rt_s(446), $rt_s(447));
-    ju_Locale_CANADA_FRENCH = ju_Locale__init_($rt_s(448), $rt_s(447));
-    ju_Locale_CHINA = ju_Locale__init_($rt_s(449), $rt_s(450));
-    ju_Locale_CHINESE = ju_Locale__init_($rt_s(449), $rt_s(10));
-    ju_Locale_ENGLISH = ju_Locale__init_($rt_s(446), $rt_s(10));
-    ju_Locale_FRANCE = ju_Locale__init_($rt_s(448), $rt_s(451));
-    ju_Locale_FRENCH = ju_Locale__init_($rt_s(448), $rt_s(10));
-    ju_Locale_GERMAN = ju_Locale__init_($rt_s(452), $rt_s(10));
-    ju_Locale_GERMANY = ju_Locale__init_($rt_s(452), $rt_s(453));
-    ju_Locale_ITALIAN = ju_Locale__init_($rt_s(454), $rt_s(10));
-    ju_Locale_ITALY = ju_Locale__init_($rt_s(454), $rt_s(455));
-    ju_Locale_JAPAN = ju_Locale__init_($rt_s(456), $rt_s(457));
-    ju_Locale_JAPANESE = ju_Locale__init_($rt_s(456), $rt_s(10));
-    ju_Locale_KOREA = ju_Locale__init_($rt_s(458), $rt_s(459));
-    ju_Locale_KOREAN = ju_Locale__init_($rt_s(458), $rt_s(10));
-    ju_Locale_PRC = ju_Locale__init_($rt_s(449), $rt_s(450));
-    ju_Locale_SIMPLIFIED_CHINESE = ju_Locale__init_($rt_s(449), $rt_s(450));
-    ju_Locale_TAIWAN = ju_Locale__init_($rt_s(449), $rt_s(460));
-    ju_Locale_TRADITIONAL_CHINESE = ju_Locale__init_($rt_s(449), $rt_s(460));
-    ju_Locale_UK = ju_Locale__init_($rt_s(446), $rt_s(461));
-    ju_Locale_US = ju_Locale__init_($rt_s(446), $rt_s(462));
-    ju_Locale_ROOT = ju_Locale__init_($rt_s(10), $rt_s(10));
+    ju_Locale_CANADA = ju_Locale__init_($rt_s(513), $rt_s(514));
+    ju_Locale_CANADA_FRENCH = ju_Locale__init_($rt_s(515), $rt_s(514));
+    ju_Locale_CHINA = ju_Locale__init_($rt_s(516), $rt_s(517));
+    ju_Locale_CHINESE = ju_Locale__init_($rt_s(516), $rt_s(11));
+    ju_Locale_ENGLISH = ju_Locale__init_($rt_s(513), $rt_s(11));
+    ju_Locale_FRANCE = ju_Locale__init_($rt_s(515), $rt_s(518));
+    ju_Locale_FRENCH = ju_Locale__init_($rt_s(515), $rt_s(11));
+    ju_Locale_GERMAN = ju_Locale__init_($rt_s(519), $rt_s(11));
+    ju_Locale_GERMANY = ju_Locale__init_($rt_s(519), $rt_s(520));
+    ju_Locale_ITALIAN = ju_Locale__init_($rt_s(521), $rt_s(11));
+    ju_Locale_ITALY = ju_Locale__init_($rt_s(521), $rt_s(522));
+    ju_Locale_JAPAN = ju_Locale__init_($rt_s(523), $rt_s(524));
+    ju_Locale_JAPANESE = ju_Locale__init_($rt_s(523), $rt_s(11));
+    ju_Locale_KOREA = ju_Locale__init_($rt_s(525), $rt_s(526));
+    ju_Locale_KOREAN = ju_Locale__init_($rt_s(525), $rt_s(11));
+    ju_Locale_PRC = ju_Locale__init_($rt_s(516), $rt_s(517));
+    ju_Locale_SIMPLIFIED_CHINESE = ju_Locale__init_($rt_s(516), $rt_s(517));
+    ju_Locale_TAIWAN = ju_Locale__init_($rt_s(516), $rt_s(527));
+    ju_Locale_TRADITIONAL_CHINESE = ju_Locale__init_($rt_s(516), $rt_s(527));
+    ju_Locale_UK = ju_Locale__init_($rt_s(513), $rt_s(528));
+    ju_Locale_US = ju_Locale__init_($rt_s(513), $rt_s(529));
+    ju_Locale_ROOT = ju_Locale__init_($rt_s(11), $rt_s(11));
     $localeName = ((otciu_CLDRHelper_getDefaultLocale()).value !== null ? $rt_str((otciu_CLDRHelper_getDefaultLocale()).value) : null);
     $countryIndex = $localeName.$indexOf2(95);
-    ju_Locale_defaultLocale = ju_Locale__init_2($localeName.$substring0(0, $countryIndex), $localeName.$substring($countryIndex + 1 | 0), $rt_s(10));
+    ju_Locale_defaultLocale = ju_Locale__init_2($localeName.$substring0(0, $countryIndex), $localeName.$substring($countryIndex + 1 | 0), $rt_s(11));
 },
 jl_Short = $rt_classWithoutFields(jl_Number),
 jl_Short_TYPE = null,
@@ -17120,10 +18667,10 @@ jl_Short__clinit_ = () => {
 };
 function jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$035 = null;
+    this.$this$037 = null;
 }
 let jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1__init_ = ($this, $this$0) => {
-    $this.$this$035 = $this$0;
+    $this.$this$037 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1__init_0 = var_0 => {
@@ -17133,6 +18680,16 @@ jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1__init_0 = var_0 => {
 },
 jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1_contains = ($this, $ch) => {
     return jl_Character_isIdentifierIgnorable($ch);
+},
+jl_Thread$UncaughtExceptionHandler = $rt_classWithoutFields(0),
+jl_DefaultUncaughtExceptionHandler = $rt_classWithoutFields(),
+jl_DefaultUncaughtExceptionHandler__init_ = $this => {
+    jl_Object__init_($this);
+},
+jl_DefaultUncaughtExceptionHandler__init_0 = () => {
+    let var_0 = new jl_DefaultUncaughtExceptionHandler();
+    jl_DefaultUncaughtExceptionHandler__init_(var_0);
+    return var_0;
 },
 jt_DecimalFormat$1 = $rt_classWithoutFields(),
 jt_DecimalFormat$1_$SwitchMap$java$math$RoundingMode = null,
@@ -17154,76 +18711,86 @@ jt_DecimalFormat$1__clinit_ = () => {
 function clcs_NoteRepository() {
     let a = this; jl_Object.call(a);
     a.$database = null;
-    a.$settingsRepository = null;
     a.$cache0 = null;
 }
-let clcs_NoteRepository__init_0 = ($this, $database, $settingsRepository) => {
-    clcs_NoteRepository__init_($this, $database, $settingsRepository, Long_fromInt(10485760));
+let clcs_NoteRepository__init_0 = ($this, $database) => {
+    clcs_NoteRepository__init_($this, $database, Long_fromInt(10485760));
 },
-clcs_NoteRepository__init_1 = (var_0, var_1) => {
-    let var_2 = new clcs_NoteRepository();
-    clcs_NoteRepository__init_0(var_2, var_0, var_1);
-    return var_2;
+clcs_NoteRepository__init_1 = var_0 => {
+    let var_1 = new clcs_NoteRepository();
+    clcs_NoteRepository__init_0(var_1, var_0);
+    return var_1;
 },
-clcs_NoteRepository__init_ = ($this, $database, $settingsRepository, $cacheSizeBytes) => {
+clcs_NoteRepository__init_ = ($this, $database, $cacheSizeBytes) => {
     jl_Object__init_($this);
     $this.$database = $database;
-    $this.$settingsRepository = $settingsRepository;
     $this.$cache0 = clcs_NoteCache__init_0($cacheSizeBytes);
 },
-clcs_NoteRepository__init_2 = (var_0, var_1, var_2) => {
-    let var_3 = new clcs_NoteRepository();
-    clcs_NoteRepository__init_(var_3, var_0, var_1, var_2);
-    return var_3;
+clcs_NoteRepository__init_2 = (var_0, var_1) => {
+    let var_2 = new clcs_NoteRepository();
+    clcs_NoteRepository__init_(var_2, var_0, var_1);
+    return var_2;
 },
 clcs_NoteRepository_save = ($this, $note, $onSuccess, $onError) => {
     let $jso, $promise, var$6, var$7;
-    clc_Logger_enter($rt_s(463), $rt_s(464));
+    clc_Logger_enter($rt_s(530), $rt_s(442));
     $note.$touch();
-    $jso = $note.$toJSO();
+    $jso = $note.$toJSO0();
     $promise = $this.$database.put("notes", $jso);
-    var$6 = clcs_NoteRepository$save$lambda$_2_0__init_0($this, $note, $onSuccess);
+    var$6 = clcs_NoteRepository$save$lambda$_2_0__init_0($this, $note);
     var$6 = $promise.then(otji_JS_function(var$6, "apply"));
     var$7 = clcs_NoteRepository$save$lambda$_2_1__init_0($onError);
     var$6.catch(otji_JS_function(var$7, "apply"));
 },
+clcs_NoteRepository_saveMultiple = ($this, $notes, $onComplete, $onError) => {
+    let $first, $remaining;
+    clc_Logger_enter($rt_s(483), $rt_s(531));
+    if ($notes.$isEmpty()) {
+        clc_Logger_exit($rt_s(483), $rt_s(531));
+        $onComplete.$run();
+        return;
+    }
+    $first = $notes.$get(0);
+    $remaining = $notes.$subList(1, $notes.$size());
+    $this.$save($first, clcs_NoteRepository$saveMultiple$lambda$_3_0__init_0($this, $remaining, $onComplete, $onError), clcs_NoteRepository$saveMultiple$lambda$_3_1__init_0($this, $remaining, $onComplete, $onError));
+},
 clcs_NoteRepository_get = ($this, $noteId, $onSuccess, $onError) => {
     let $cachedNote, var$5, var$6, $promise, var$8;
-    clc_Logger_enter($rt_s(463), $rt_s(389));
+    clc_Logger_enter($rt_s(530), $rt_s(432));
     $cachedNote = $this.$cache0.$get4($noteId);
     if ($cachedNote !== null) {
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(465)), $noteId);
-        clc_Logger_info($rt_s(463), $rt_s(389), jl_StringBuilder_toString(var$5));
-        clc_Logger_exit0($rt_s(463), $rt_s(389));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(532)), $noteId);
+        clc_Logger_info($rt_s(530), $rt_s(432), jl_StringBuilder_toString(var$5));
+        clc_Logger_exit($rt_s(530), $rt_s(432));
         $onSuccess.$accept0($cachedNote);
         return;
     }
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(466)), $noteId);
-    clc_Logger_info($rt_s(463), $rt_s(389), jl_StringBuilder_toString(var$6));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(533)), $noteId);
+    clc_Logger_info($rt_s(530), $rt_s(432), jl_StringBuilder_toString(var$6));
     $promise = $this.$database.get("notes", $rt_ustr($noteId));
-    var$8 = clcs_NoteRepository$get$lambda$_3_0__init_0($this, $noteId, $onSuccess, $onError);
+    var$8 = clcs_NoteRepository$get$lambda$_4_0__init_0($this, $noteId, $onSuccess, $onError);
     var$8 = $promise.then(otji_JS_function(var$8, "apply"));
-    var$6 = clcs_NoteRepository$get$lambda$_3_1__init_0($onError);
+    var$6 = clcs_NoteRepository$get$lambda$_4_1__init_0($onError);
     var$8.catch(otji_JS_function(var$6, "apply"));
 },
 clcs_NoteRepository_getAll = ($this, $onSuccess, $onError) => {
     let $promise, var$4, var$5;
-    clc_Logger_enter($rt_s(463), $rt_s(467));
+    clc_Logger_enter($rt_s(530), $rt_s(534));
     $promise = $this.$database.getAll("notes");
-    var$4 = clcs_NoteRepository$getAll$lambda$_4_0__init_0($this, $onSuccess);
+    var$4 = clcs_NoteRepository$getAll$lambda$_5_0__init_0($this, $onSuccess);
     var$4 = $promise.then(otji_JS_function(var$4, "apply"));
-    var$5 = clcs_NoteRepository$getAll$lambda$_4_1__init_0($onError);
+    var$5 = clcs_NoteRepository$getAll$lambda$_5_1__init_0($onError);
     var$4.catch(otji_JS_function(var$5, "apply"));
 },
 clcs_NoteRepository_delete = ($this, $noteId, $onSuccess, $onError) => {
     let $promise, var$5, var$6;
-    clc_Logger_enter($rt_s(463), $rt_s(468));
+    clc_Logger_enter($rt_s(530), $rt_s(445));
     $promise = $this.$database.delete("notes", $rt_ustr($noteId));
-    var$5 = clcs_NoteRepository$delete$lambda$_5_0__init_0($this, $noteId, $onSuccess);
+    var$5 = clcs_NoteRepository$delete$lambda$_6_0__init_0($this, $noteId, $onSuccess);
     var$5 = $promise.then(otji_JS_function(var$5, "apply"));
-    var$6 = clcs_NoteRepository$delete$lambda$_5_1__init_0($onError);
+    var$6 = clcs_NoteRepository$delete$lambda$_6_1__init_0($onError);
     var$5.catch(otji_JS_function(var$6, "apply"));
 },
 clcs_NoteRepository_getCachedNotes = $this => {
@@ -17233,11 +18800,11 @@ clcs_NoteRepository_lambda$delete$9 = ($onError, $error) => {
     let var$3, var$4, var$5, var$6;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(469)), var$3);
-    clc_Logger_error($rt_s(463), $rt_s(468), jl_StringBuilder_toString(var$4));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(535)), var$3);
+    clc_Logger_error($rt_s(530), $rt_s(445), jl_StringBuilder_toString(var$4));
     var$5 = jl_String_valueOf($error);
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(235)), var$5);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(236)), var$5);
     $onError.$accept0(jl_StringBuilder_toString(var$6));
     return null;
 },
@@ -17245,9 +18812,9 @@ clcs_NoteRepository_lambda$delete$8 = ($this, $noteId, $onSuccess, $result) => {
     let var$4;
     $this.$cache0.$remove3($noteId);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(470)), $noteId);
-    clc_Logger_info($rt_s(463), $rt_s(468), jl_StringBuilder_toString(var$4));
-    clc_Logger_exit0($rt_s(463), $rt_s(468));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(536)), $noteId);
+    clc_Logger_info($rt_s(530), $rt_s(445), jl_StringBuilder_toString(var$4));
+    clc_Logger_exit($rt_s(530), $rt_s(445));
     $onSuccess.$run();
     return null;
 },
@@ -17255,21 +18822,21 @@ clcs_NoteRepository_lambda$getAll$7 = ($onError, $error) => {
     let var$3, var$4, var$5, var$6;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(469)), var$3);
-    clc_Logger_error($rt_s(463), $rt_s(467), jl_StringBuilder_toString(var$4));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(535)), var$3);
+    clc_Logger_error($rt_s(530), $rt_s(534), jl_StringBuilder_toString(var$4));
     var$5 = jl_String_valueOf($error);
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(356)), var$5);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(400)), var$5);
     $onError.$accept0(jl_StringBuilder_toString(var$6));
     return null;
 },
 clcs_NoteRepository_lambda$getAll$6 = ($this, $onSuccess, $result) => {
     let $array, var$4, var$5, $notes, $i, $jso, $note, var$10, var$11;
-    clc_Logger_debug($rt_s(471));
+    clc_Logger_debug($rt_s(537));
     $array = otj_JSObject_cast$static($result);
     var$4 = $array.length;
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(472)), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(538)), var$4);
     clc_Logger_debug(jl_StringBuilder_toString(var$5));
     $notes = ju_ArrayList__init_();
     $this.$cache0.$clear();
@@ -17284,9 +18851,9 @@ clcs_NoteRepository_lambda$getAll$6 = ($this, $onSuccess, $result) => {
     var$4 = $notes.$size();
     var$10 = $this.$cache0.$getStats();
     var$11 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$11, $rt_s(473)), var$4), $rt_s(474)), var$10);
-    clc_Logger_info($rt_s(463), $rt_s(467), jl_StringBuilder_toString(var$11));
-    clc_Logger_exit0($rt_s(463), $rt_s(467));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$11, $rt_s(539)), var$4), $rt_s(540)), var$10);
+    clc_Logger_info($rt_s(530), $rt_s(534), jl_StringBuilder_toString(var$11));
+    clc_Logger_exit($rt_s(530), $rt_s(534));
     $onSuccess.$accept0($notes);
     return null;
 },
@@ -17294,11 +18861,11 @@ clcs_NoteRepository_lambda$get$5 = ($onError, $error) => {
     let var$3, var$4, var$5, var$6;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(469)), var$3);
-    clc_Logger_error($rt_s(463), $rt_s(389), jl_StringBuilder_toString(var$4));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(535)), var$3);
+    clc_Logger_error($rt_s(530), $rt_s(432), jl_StringBuilder_toString(var$4));
     var$5 = jl_String_valueOf($error);
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(322)), var$5);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(335)), var$5);
     $onError.$accept0(jl_StringBuilder_toString(var$6));
     return null;
 },
@@ -17306,67 +18873,58 @@ clcs_NoteRepository_lambda$get$4 = ($this, $noteId, $onSuccess, $onError, $resul
     let var$5, var$6, $jso, $note, var$9;
     if ($result === null) {
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(475)), $noteId);
-        clc_Logger_error($rt_s(463), $rt_s(389), jl_StringBuilder_toString(var$5));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(541)), $noteId);
+        clc_Logger_error($rt_s(530), $rt_s(432), jl_StringBuilder_toString(var$5));
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(475)), $noteId);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(541)), $noteId);
         $onError.$accept0(jl_StringBuilder_toString(var$6));
     } else {
         $jso = otj_JSObject_cast$static($result);
         $note = clcm_Note_fromJSO($jso);
         $this.$cache0.$put1($noteId, $note);
         var$9 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(476)), $noteId);
-        clc_Logger_info($rt_s(463), $rt_s(389), jl_StringBuilder_toString(var$9));
-        clc_Logger_exit0($rt_s(463), $rt_s(389));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(542)), $noteId);
+        clc_Logger_info($rt_s(530), $rt_s(432), jl_StringBuilder_toString(var$9));
+        clc_Logger_exit($rt_s(530), $rt_s(432));
         $onSuccess.$accept0($note);
     }
     return null;
 },
-clcs_NoteRepository_lambda$save$3 = ($onError, $error) => {
+clcs_NoteRepository_lambda$saveMultiple$3 = ($this, $remaining, $onComplete, $onError, $error) => {
+    let var$5;
+    var$5 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(543)), $error);
+    clc_Logger_error($rt_s(483), $rt_s(531), jl_StringBuilder_toString(var$5));
+    $this.$saveMultiple($remaining, $onComplete, $onError);
+},
+clcs_NoteRepository_lambda$save$1 = ($onError, $error) => {
     let var$3, var$4, var$5, var$6;
     var$3 = jl_String_valueOf($error);
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(477)), var$3);
-    clc_Logger_error($rt_s(463), $rt_s(464), jl_StringBuilder_toString(var$4));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(544)), var$3);
+    clc_Logger_error($rt_s(530), $rt_s(442), jl_StringBuilder_toString(var$4));
     var$5 = jl_String_valueOf($error);
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(477)), var$5);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(544)), var$5);
     $onError.$accept0(jl_StringBuilder_toString(var$6));
     return null;
 },
-clcs_NoteRepository_lambda$save$2 = ($this, $note, $onSuccess, $result) => {
-    let var$4, var$5, var$6, var$7, var$8;
-    var$4 = $note.$getId();
-    var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(478)), var$4);
-    clc_Logger_info($rt_s(463), $rt_s(464), jl_StringBuilder_toString(var$5));
+clcs_NoteRepository_lambda$save$0 = ($this, $note, $result) => {
+    let var$3, var$4;
+    var$3 = $note.$getId();
+    var$4 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(545)), var$3);
+    clc_Logger_info($rt_s(530), $rt_s(442), jl_StringBuilder_toString(var$4));
     $this.$cache0.$put1($note.$getId(), $note);
-    var$6 = $this.$settingsRepository;
-    var$7 = $note.$getId();
-    var$8 = clcs_NoteRepository$lambda$save$2$lambda$_18_0__init_0($onSuccess);
-    var$4 = clcs_NoteRepository$lambda$save$2$lambda$_18_1__init_0($onSuccess);
-    var$6.$set0($rt_s(317), var$7, var$8, var$4);
+    clc_AppUtilities_setMRUNoteSetting($note);
     return null;
-},
-clcs_NoteRepository_lambda$save$1 = ($onSuccess, $error) => {
-    let var$3;
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(479)), $error);
-    clc_Logger_warn($rt_s(463), $rt_s(464), jl_StringBuilder_toString(var$3));
-    clc_Logger_exit0($rt_s(463), $rt_s(464));
-    $onSuccess.$run();
-},
-clcs_NoteRepository_lambda$save$0 = $onSuccess => {
-    clc_Logger_exit0($rt_s(463), $rt_s(464));
-    $onSuccess.$run();
 };
 function jur_AbstractCharClass$LazyJavaLetter$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$031 = null;
+    this.$this$033 = null;
 }
 let jur_AbstractCharClass$LazyJavaLetter$1__init_ = ($this, $this$0) => {
-    $this.$this$031 = $this$0;
+    $this.$this$033 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaLetter$1__init_0 = var_0 => {
@@ -17401,28 +18959,9 @@ jur_ReluctantQuantifierSet_matches = ($this, $stringIndex, $testString, $matchRe
     }
     return var$4;
 };
-function clce_EditorManager$waitForCodeMirror$lambda$_6_0() {
-    jl_Object.call(this);
-    this.$_029 = null;
-}
-let clce_EditorManager$waitForCodeMirror$lambda$_6_0__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_029 = var$1;
-},
-clce_EditorManager$waitForCodeMirror$lambda$_6_0__init_0 = var_0 => {
-    let var_1 = new clce_EditorManager$waitForCodeMirror$lambda$_6_0();
-    clce_EditorManager$waitForCodeMirror$lambda$_6_0__init_(var_1, var_0);
-    return var_1;
-},
-clce_EditorManager$waitForCodeMirror$lambda$_6_0_handleEvent = (var$0, var$1) => {
-    clce_EditorManager_lambda$waitForCodeMirror$2(var$0.$_029, var$1);
-},
-clce_EditorManager$waitForCodeMirror$lambda$_6_0_handleEvent$exported$0 = (var$0, var$1) => {
-    var$0.$handleEvent(var$1);
-};
 function clcm_Library() {
     let a = this; jl_Object.call(a);
-    a.$name0 = null;
+    a.$name1 = null;
     a.$rootNoteId = null;
     a.$version = 0;
     a.$exported = null;
@@ -17440,10 +18979,10 @@ clcm_Library__init_0 = () => {
     return var_0;
 },
 clcm_Library_getName = $this => {
-    return $this.$name0;
+    return $this.$name1;
 },
 clcm_Library_setName = ($this, $name) => {
-    $this.$name0 = $name;
+    $this.$name1 = $name;
 },
 clcm_Library_setRootNoteId = ($this, $rootNoteId) => {
     $this.$rootNoteId = $rootNoteId;
@@ -17492,12 +19031,12 @@ ju_Map$Entry = $rt_classWithoutFields(0);
 function ju_MapEntry() {
     let a = this; jl_Object.call(a);
     a.$key = null;
-    a.$value = null;
+    a.$value0 = null;
 }
 let ju_MapEntry__init_ = ($this, $theKey, $theValue) => {
     jl_Object__init_($this);
     $this.$key = $theKey;
-    $this.$value = $theValue;
+    $this.$value0 = $theValue;
 },
 ju_MapEntry__init_0 = (var_0, var_1) => {
     let var_2 = new ju_MapEntry();
@@ -17535,19 +19074,16 @@ clcu_TreeOperations$appendChild$lambda$_2_1_accept = (var$0, var$1) => {
 };
 function clcu_TreeOperations$appendChild$lambda$_2_0() {
     jl_Object.call(this);
-    this.$_024 = null;
+    this.$_068 = null;
 }
 let clcu_TreeOperations$appendChild$lambda$_2_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_024 = var$1;
+    var$0.$_068 = var$1;
 },
 clcu_TreeOperations$appendChild$lambda$_2_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$appendChild$lambda$_2_0();
     clcu_TreeOperations$appendChild$lambda$_2_0__init_(var_1, var_0);
     return var_1;
-},
-clcu_TreeOperations$appendChild$lambda$_2_0_run = var$0 => {
-    clcu_TreeOperations_lambda$appendChild$1(var$0.$_024);
 },
 jur_EOISet = $rt_classWithoutFields(jur_AbstractSet),
 jur_EOISet__init_ = $this => {
@@ -17571,7 +19107,27 @@ jur_EOISet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_EOISet_getName = $this => {
-    return $rt_s(480);
+    return $rt_s(546);
+},
+clcic_Extensions$UpdateCallback = $rt_classWithoutFields(0);
+function clce_EditorManager$lambda$new$1$lambda$_13_0() {
+    jl_Object.call(this);
+    this.$_043 = null;
+}
+let clce_EditorManager$lambda$new$1$lambda$_13_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_043 = var$1;
+},
+clce_EditorManager$lambda$new$1$lambda$_13_0__init_0 = var_0 => {
+    let var_1 = new clce_EditorManager$lambda$new$1$lambda$_13_0();
+    clce_EditorManager$lambda$new$1$lambda$_13_0__init_(var_1, var_0);
+    return var_1;
+},
+clce_EditorManager$lambda$new$1$lambda$_13_0_onUpdate = var$0 => {
+    clce_EditorManager_lambda$new$0(var$0.$_043);
+},
+clce_EditorManager$lambda$new$1$lambda$_13_0_onUpdate$exported$0 = var$0 => {
+    var$0.$onUpdate();
 },
 jur_AbstractCharClass$LazyUpper = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyUpper__init_ = $this => {
@@ -17630,7 +19186,7 @@ otji_JSWrapper_wrap = $o => {
         return null;
     $js = $o;
     $type = $rt_str(typeof $js);
-    $isObject = !$type.$equals($rt_s(481)) && !$type.$equals($rt_s(482)) ? 0 : 1;
+    $isObject = !$type.$equals($rt_s(547)) && !$type.$equals($rt_s(548)) ? 0 : 1;
     if ($isObject && $o[$rt_jso_marker] === true)
         return $o;
     if (otji_JSWrapper_wrappers !== null) {
@@ -17643,7 +19199,7 @@ otji_JSWrapper_wrap = $o => {
             otji_JSWrapper_wrappers.set($js, new WeakRef($wrapper));
             return $wrapper;
         }
-        if ($type.$equals($rt_s(483))) {
+        if ($type.$equals($rt_s(549))) {
             $jsString = $js;
             $existingRef = otji_JSWrapper_stringWrappers.get($jsString);
             $existing = (typeof $existingRef == 'undefined' ? 1 : 0) ? void 0 : $existingRef.deref();
@@ -17655,7 +19211,7 @@ otji_JSWrapper_wrap = $o => {
             otji_JSWrapper_register$js_body$_4(otji_JSWrapper_stringFinalizationRegistry, $wrapperAsJs, $jsString);
             return $wrapper;
         }
-        if ($type.$equals($rt_s(484))) {
+        if ($type.$equals($rt_s(550))) {
             $jsNumber = $js;
             $existingRef = otji_JSWrapper_numberWrappers.get($jsNumber);
             $existing = (typeof $existingRef == 'undefined' ? 1 : 0) ? void 0 : $existingRef.deref();
@@ -17667,7 +19223,7 @@ otji_JSWrapper_wrap = $o => {
             otji_JSWrapper_register$js_body$_4(otji_JSWrapper_numberFinalizationRegistry, $wrapperAsJs, $jsNumber);
             return $wrapper;
         }
-        if ($type.$equals($rt_s(485))) {
+        if ($type.$equals($rt_s(551))) {
             $existingRef = otji_JSWrapper_undefinedWrapper;
             $existing = $existingRef === null ? void 0 : $existingRef.deref();
             if (!(typeof $existing == 'undefined' ? 1 : 0))
@@ -17704,8 +19260,17 @@ otji_JSWrapper_jsToJava = $o => {
         return null;
     return $o instanceof $rt_objcls() ? $o : otji_JSWrapper_wrap($o);
 },
+otji_JSWrapper_equals = ($this, $obj) => {
+    if ($obj === $this)
+        return 1;
+    if ($obj === null)
+        return 0;
+    if (!($obj instanceof otji_JSWrapper))
+        return 0;
+    return $this.$js !== $obj.$js ? 0 : 1;
+},
 otji_JSWrapper_toString = $this => {
-    return (typeof $this.$js == 'undefined' ? 1 : 0) ? $rt_s(485) : $rt_str($this.$js.toString());
+    return (typeof $this.$js == 'undefined' ? 1 : 0) ? $rt_s(551) : $rt_str($this.$js.toString());
 },
 otji_JSWrapper_lambda$static$1 = $token => {
     let var$2, var$3;
@@ -17780,51 +19345,66 @@ ju_HashSet_iterator = $this => {
 },
 ju_HashSet_remove = ($this, $object) => {
     return $this.$backingMap.$remove2($object) === null ? 0 : 1;
-};
-function clcu_AutoSaveManager$performSave$lambda$_2_1() {
-    jl_Object.call(this);
-    this.$_034 = null;
-}
-let clcu_AutoSaveManager$performSave$lambda$_2_1__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_034 = var$1;
 },
-clcu_AutoSaveManager$performSave$lambda$_2_1__init_0 = var_0 => {
-    let var_1 = new clcu_AutoSaveManager$performSave$lambda$_2_1();
-    clcu_AutoSaveManager$performSave$lambda$_2_1__init_(var_1, var_0);
-    return var_1;
+ju_HashSet_size = $this => {
+    return $this.$backingMap.$size();
+},
+clcu_AutoSaveManager$performSave$lambda$_2_1 = $rt_classWithoutFields(),
+clcu_AutoSaveManager$performSave$lambda$_2_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clcu_AutoSaveManager$performSave$lambda$_2_1__init_0 = () => {
+    let var_0 = new clcu_AutoSaveManager$performSave$lambda$_2_1();
+    clcu_AutoSaveManager$performSave$lambda$_2_1__init_(var_0);
+    return var_0;
 },
 clcu_AutoSaveManager$performSave$lambda$_2_1_accept0 = (var$0, var$1) => {
     clcu_AutoSaveManager$performSave$lambda$_2_1_accept(var$0, var$1);
 },
 clcu_AutoSaveManager$performSave$lambda$_2_1_accept = (var$0, var$1) => {
-    clcu_AutoSaveManager_lambda$performSave$3(var$0.$_034, var$1);
+    clcu_AutoSaveManager_lambda$performSave$3(var$1);
+};
+function clcs_AttachmentRepository$delete$lambda$_4_1() {
+    jl_Object.call(this);
+    this.$_010 = null;
+}
+let clcs_AttachmentRepository$delete$lambda$_4_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_010 = var$1;
+},
+clcs_AttachmentRepository$delete$lambda$_4_1__init_0 = var_0 => {
+    let var_1 = new clcs_AttachmentRepository$delete$lambda$_4_1();
+    clcs_AttachmentRepository$delete$lambda$_4_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_AttachmentRepository$delete$lambda$_4_1_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$delete$7(var$0.$_010, var$1);
+},
+clcs_AttachmentRepository$delete$lambda$_4_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function clcu_AutoSaveManager$performSave$lambda$_2_0() {
     jl_Object.call(this);
-    this.$_044 = null;
+    this.$_070 = null;
 }
 let clcu_AutoSaveManager$performSave$lambda$_2_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_044 = var$1;
+    var$0.$_070 = var$1;
 },
 clcu_AutoSaveManager$performSave$lambda$_2_0__init_0 = var_0 => {
     let var_1 = new clcu_AutoSaveManager$performSave$lambda$_2_0();
     clcu_AutoSaveManager$performSave$lambda$_2_0__init_(var_1, var_0);
     return var_1;
-},
-clcu_AutoSaveManager$performSave$lambda$_2_0_run = var$0 => {
-    clcu_AutoSaveManager_lambda$performSave$2(var$0.$_044);
 };
 function clce_EditorManager$_init_$lambda$_0_0() {
     let a = this; jl_Object.call(a);
-    a.$_08 = null;
-    a.$_11 = null;
+    a.$_015 = null;
+    a.$_12 = null;
 }
 let clce_EditorManager$_init_$lambda$_0_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_08 = var$1;
-    var$0.$_11 = var$2;
+    var$0.$_015 = var$1;
+    var$0.$_12 = var$2;
 },
 clce_EditorManager$_init_$lambda$_0_0__init_0 = (var_0, var_1) => {
     let var_2 = new clce_EditorManager$_init_$lambda$_0_0();
@@ -17832,7 +19412,31 @@ clce_EditorManager$_init_$lambda$_0_0__init_0 = (var_0, var_1) => {
     return var_2;
 },
 clce_EditorManager$_init_$lambda$_0_0_run = var$0 => {
-    clce_EditorManager_lambda$new$1(var$0.$_08, var$0.$_11);
+    clce_EditorManager_lambda$new$1(var$0.$_015, var$0.$_12);
+};
+function clcs_AttachmentRepository$delete$lambda$_4_0() {
+    let a = this; jl_Object.call(a);
+    a.$_037 = null;
+    a.$_111 = null;
+}
+let clcs_AttachmentRepository$delete$lambda$_4_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_037 = var$1;
+    var$0.$_111 = var$2;
+},
+clcs_AttachmentRepository$delete$lambda$_4_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_AttachmentRepository$delete$lambda$_4_0();
+    clcs_AttachmentRepository$delete$lambda$_4_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcs_AttachmentRepository$delete$lambda$_4_0_apply0 = (var$0, var$1) => {
+    return clcs_AttachmentRepository$delete$lambda$_4_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_AttachmentRepository$delete$lambda$_4_0_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$delete$6(var$0.$_037, var$0.$_111, var$1);
+},
+clcs_AttachmentRepository$delete$lambda$_4_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function jur_MultiLineSOLSet() {
     jur_AbstractSet.call(this);
@@ -17868,7 +19472,7 @@ jur_MultiLineSOLSet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_MultiLineSOLSet_getName = $this => {
-    return $rt_s(486);
+    return $rt_s(552);
 };
 function ju_LinkedList() {
     let a = this; ju_AbstractSequentialList.call(a);
@@ -17943,13 +19547,13 @@ ju_LinkedList_removeEntry = ($this, $entry) => {
 clcu_ContextMenu$ClickHandler = $rt_classWithoutFields(0);
 function clcu_ContextMenu$createMenuItem$lambda$_5_0() {
     let a = this; jl_Object.call(a);
-    a.$_04 = null;
-    a.$_10 = null;
+    a.$_02 = null;
+    a.$_1 = null;
 }
 let clcu_ContextMenu$createMenuItem$lambda$_5_0__init_ = (var$0, var$1, var$2) => {
     jl_Object__init_(var$0);
-    var$0.$_04 = var$1;
-    var$0.$_10 = var$2;
+    var$0.$_02 = var$1;
+    var$0.$_1 = var$2;
 },
 clcu_ContextMenu$createMenuItem$lambda$_5_0__init_0 = (var_0, var_1) => {
     let var_2 = new clcu_ContextMenu$createMenuItem$lambda$_5_0();
@@ -17957,18 +19561,18 @@ clcu_ContextMenu$createMenuItem$lambda$_5_0__init_0 = (var_0, var_1) => {
     return var_2;
 },
 clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick = var$0 => {
-    clcu_ContextMenu_lambda$createMenuItem$0(var$0.$_04, var$0.$_10);
+    clcu_ContextMenu_lambda$createMenuItem$0(var$0.$_02, var$0.$_1);
 },
 clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick$exported$0 = var$0 => {
     var$0.$onClick();
 };
 function clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0() {
     jl_Object.call(this);
-    this.$_049 = null;
+    this.$_063 = null;
 }
 let clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_049 = var$1;
+    var$0.$_063 = var$1;
 },
 clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0();
@@ -17976,7 +19580,7 @@ clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent = (var$0, var$1) => {
-    clcu_TreeNavigator_lambda$setupKeyboardHandler$0(var$0.$_049, var$1);
+    clcu_TreeNavigator_lambda$setupKeyboardHandler$0(var$0.$_063, var$1);
 },
 clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
     var$0.$handleEvent(var$1);
@@ -17992,24 +19596,6 @@ jur_AbstractCharClass$LazyLower__init_0 = () => {
 },
 jur_AbstractCharClass$LazyLower_computeValue = $this => {
     return (jur_CharClass__init_()).$add0(97, 122);
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$main$2$lambda$_22_0();
-    clc_LemmaNetApp$lambda$main$2$lambda$_22_0__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply0 = (var$0, var$1) => {
-    return clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply = (var$0, var$1) => {
-    return clc_LemmaNetApp_lambda$main$0(var$1);
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 };
 function ju_IllegalFormatConversionException() {
     let a = this; ju_IllegalFormatException.call(a);
@@ -18019,7 +19605,7 @@ function ju_IllegalFormatConversionException() {
 let ju_IllegalFormatConversionException__init_0 = ($this, $conversion, $argumentClass) => {
     let var$3;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(487)), $argumentClass), $rt_s(488)), $conversion), $rt_s(489));
+    jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(553)), $argumentClass), $rt_s(554)), $conversion), $rt_s(555));
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$3));
     $this.$conversion = $conversion;
     $this.$argumentClass = $argumentClass;
@@ -18028,21 +19614,6 @@ ju_IllegalFormatConversionException__init_ = (var_0, var_1) => {
     let var_2 = new ju_IllegalFormatConversionException();
     ju_IllegalFormatConversionException__init_0(var_2, var_0, var_1);
     return var_2;
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1 = $rt_classWithoutFields(),
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1__init_ = var$0 => {
-    jl_Object__init_(var$0);
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1__init_0 = () => {
-    let var_0 = new clc_LemmaNetApp$lambda$main$2$lambda$_22_1();
-    clc_LemmaNetApp$lambda$main$2$lambda$_22_1__init_(var_0);
-    return var_0;
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1_apply = (var$0, var$1) => {
-    return clc_LemmaNetApp_lambda$main$1(var$1);
-},
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1_apply$exported$0 = (var$0, var$1) => {
-    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jt_DecimalFormat$PercentField = $rt_classWithoutFields(),
 jt_DecimalFormat$PercentField__init_ = $this => {
@@ -18055,6 +19626,9 @@ jt_DecimalFormat$PercentField__init_0 = () => {
 },
 jt_DecimalFormat$PercentField_render = ($this, $format, $buffer) => {
     $buffer.$append14($format.$symbols.$getPercent());
+},
+jt_DecimalFormat$PercentField_equals = ($this, $obj) => {
+    return $obj instanceof jt_DecimalFormat$PercentField;
 },
 jur_AbstractCharClass$LazyJavaTitleCase = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyJavaTitleCase__init_ = $this => {
@@ -18089,12 +19663,12 @@ function clcm_Note() {
 }
 let clcm_Note__init_0 = $this => {
     jl_Object__init_($this);
-    $this.$id = $rt_str(clcm_Note_generateId$js_body$_23());
-    $this.$title = $rt_s(383);
-    $this.$content = $rt_s(10);
+    $this.$id = clcm_Note_safeGenerateId();
+    $this.$title = $rt_s(426);
+    $this.$content = $rt_s(11);
     $this.$tags = ju_ArrayList__init_();
     $this.$dependencies = ju_ArrayList__init_();
-    $this.$created = Date.now();
+    $this.$created = clcm_Note_safeCurrentTimeMillis();
     $this.$updated = $this.$created;
 },
 clcm_Note__init_ = () => {
@@ -18103,7 +19677,7 @@ clcm_Note__init_ = () => {
     return var_0;
 },
 clcm_Note_touch = $this => {
-    $this.$updated = Date.now();
+    $this.$updated = clcm_Note_safeCurrentTimeMillis();
 },
 clcm_Note_toJSO = $this => {
     let $jso, var$2;
@@ -18116,9 +19690,9 @@ clcm_Note_toJSO = $this => {
     $jso.parentId = var$2;
     var$2 = $rt_ustr($this.$content);
     $jso.content = var$2;
-    var$2 = $rt_ustr(jl_String_join($rt_s(417), $this.$tags));
+    var$2 = $rt_ustr(jl_String_join($rt_s(495), $this.$tags));
     $jso.tags = var$2;
-    var$2 = $rt_ustr(jl_String_join($rt_s(417), $this.$dependencies));
+    var$2 = $rt_ustr(jl_String_join($rt_s(495), $this.$dependencies));
     $jso.dependencies = var$2;
     var$2 = $this.$created;
     $jso.created = var$2;
@@ -18132,13 +19706,13 @@ clcm_Note_fromJSO = $jso => {
     $note.$id = $rt_str($jso.id);
     $note.$title = $rt_str($jso.title);
     $note.$parentId = $rt_str($jso.parentId);
-    var$3 = $rt_str($jso.content) === null ? $rt_s(10) : $rt_str($jso.content);
+    var$3 = $rt_str($jso.content) === null ? $rt_s(11) : $rt_str($jso.content);
     a: {
         $note.$content = var$3;
         $tagsStr = $rt_str($jso.tags);
         $note.$tags = ju_ArrayList__init_();
         if ($tagsStr !== null && !$tagsStr.$isEmpty()) {
-            var$5 = ($tagsStr.$split1($rt_s(417))).data;
+            var$5 = ($tagsStr.$split1($rt_s(495))).data;
             var$6 = var$5.length;
             var$7 = 0;
             while (true) {
@@ -18155,7 +19729,7 @@ clcm_Note_fromJSO = $jso => {
         $depsStr = $rt_str($jso.dependencies);
         $note.$dependencies = ju_ArrayList__init_();
         if ($depsStr !== null && !$depsStr.$isEmpty()) {
-            var$5 = ($depsStr.$split1($rt_s(417))).data;
+            var$5 = ($depsStr.$split1($rt_s(495))).data;
             var$6 = var$5.length;
             var$10 = 0;
             while (true) {
@@ -18214,11 +19788,77 @@ clcm_Note_getUpdated = $this => {
 clcm_Note_setUpdated = ($this, $updated) => {
     $this.$updated = $updated;
 },
+clcm_Note_isTestEnvironment = () => {
+    let $$je;
+    try {
+        $rt_throw(jl_ClassNotFoundException__init_0());
+    } catch ($$e) {
+        $$je = $rt_wrapException($$e);
+        if ($$je instanceof jl_ClassNotFoundException) {
+        } else {
+            throw $$e;
+        }
+    }
+    return 0;
+},
+clcm_Note_safeCurrentTimeMillis = () => {
+    if (!clcm_Note_isTestEnvironment())
+        return Date.now();
+    return Long_toNumber(jl_System_currentTimeMillis());
+},
+clcm_Note_safeGenerateId = () => {
+    let var$1, var$2, var$3;
+    if (!clcm_Note_isTestEnvironment())
+        return $rt_str(clcm_Note_generateId$js_body$_23());
+    var$1 = jl_System_currentTimeMillis();
+    var$2 = jl_Math_random();
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append2(jl_StringBuilder_append(var$3, $rt_s(556)), var$1), 95), var$2);
+    return jl_StringBuilder_toString(var$3);
+},
 clcm_Note_createJSO$js_body$_21 = () => {
     return {  };
 },
 clcm_Note_generateId$js_body$_23 = () => {
     return 'note_' + Date.now() + '_' + ((Math.random()).toString(36)).substr(2, 9);
+};
+function clcu_Modal$setupEventHandlers$lambda$_3_0() {
+    jl_Object.call(this);
+    this.$_035 = null;
+}
+let clcu_Modal$setupEventHandlers$lambda$_3_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_035 = var$1;
+},
+clcu_Modal$setupEventHandlers$lambda$_3_0__init_0 = var_0 => {
+    let var_1 = new clcu_Modal$setupEventHandlers$lambda$_3_0();
+    clcu_Modal$setupEventHandlers$lambda$_3_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_Modal$setupEventHandlers$lambda$_3_0_handleEvent = (var$0, var$1) => {
+    clcu_Modal_lambda$setupEventHandlers$0(var$0.$_035, var$1);
+},
+clcu_Modal$setupEventHandlers$lambda$_3_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
+};
+function clcu_Modal$setupEventHandlers$lambda$_3_1() {
+    jl_Object.call(this);
+    this.$_012 = null;
+}
+let clcu_Modal$setupEventHandlers$lambda$_3_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_012 = var$1;
+},
+clcu_Modal$setupEventHandlers$lambda$_3_1__init_0 = var_0 => {
+    let var_1 = new clcu_Modal$setupEventHandlers$lambda$_3_1();
+    clcu_Modal$setupEventHandlers$lambda$_3_1__init_(var_1, var_0);
+    return var_1;
+},
+clcu_Modal$setupEventHandlers$lambda$_3_1_handleEvent = (var$0, var$1) => {
+    clcu_Modal_lambda$setupEventHandlers$1(var$0.$_012, var$1);
+},
+clcu_Modal$setupEventHandlers$lambda$_3_1_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 },
 jur_PreviousMatch = $rt_classWithoutFields(jur_AbstractSet),
 jur_PreviousMatch__init_ = $this => {
@@ -18238,7 +19878,278 @@ jur_PreviousMatch_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_PreviousMatch_getName = $this => {
-    return $rt_s(490);
+    return $rt_s(557);
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$loadInitialNote$lambda$_8_1();
+    clc_LemmaNetApp$loadInitialNote$lambda$_8_1__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$loadInitialNote$lambda$_8_1_accept(var$0, var$1);
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$11(var$1);
+};
+function clcu_AttachmentPanel() {
+    let a = this; jl_Object.call(a);
+    a.$panel = null;
+    a.$list = null;
+    a.$currentNoteId = null;
+    a.$attachments = null;
+}
+let clcu_AttachmentPanel__init_ = $this => {
+    jl_Object__init_($this);
+    clcu_AttachmentPanel_createPanel($this);
+},
+clcu_AttachmentPanel__init_0 = () => {
+    let var_0 = new clcu_AttachmentPanel();
+    clcu_AttachmentPanel__init_(var_0);
+    return var_0;
+},
+clcu_AttachmentPanel_createPanel = $this => {
+    let $header, $title, $uploadBtn, var$4, $editorContainer;
+    clc_Logger_enter($rt_s(558), $rt_s(559));
+    $this.$panel = document.getElementById("attachment-panel");
+    if ($this.$panel !== null)
+        $this.$list = $this.$panel.querySelector(".attachment-list");
+    else {
+        $this.$panel = document.createElement("div");
+        clcu_AttachmentPanel_setId$js_body$_15($this.$panel, "attachment-panel");
+        $header = document.createElement("div");
+        $header.classList.add("attachment-header");
+        $title = document.createElement("div");
+        $title.classList.add("attachment-title");
+        $title.innerHTML = "Attachments";
+        $header.appendChild($title);
+        $uploadBtn = document.createElement("button");
+        $uploadBtn.classList.add("attachment-upload-btn");
+        $uploadBtn.innerHTML = "+ Upload";
+        var$4 = clcu_AttachmentPanel$createPanel$lambda$_1_0__init_0($this);
+        $uploadBtn.addEventListener("click", otji_JS_function(var$4, "handleEvent"));
+        $header.appendChild($uploadBtn);
+        $this.$panel.appendChild($header);
+        $this.$list = document.createElement("div");
+        $this.$list.classList.add("attachment-list");
+        $this.$panel.appendChild($this.$list);
+        $editorContainer = document.getElementById("editor-container");
+        if ($editorContainer !== null)
+            $editorContainer.appendChild($this.$panel);
+    }
+    clc_Logger_exit($rt_s(558), $rt_s(559));
+},
+clcu_AttachmentPanel_loadAttachments = ($this, $noteId) => {
+    clc_Logger_enter($rt_s(558), $rt_s(560));
+    $this.$currentNoteId = $noteId;
+    clc_AppState_attachmentRepository.$getAllForNote($noteId, clcu_AttachmentPanel$loadAttachments$lambda$_2_0__init_0($this), clcu_AttachmentPanel$loadAttachments$lambda$_2_1__init_0());
+    clc_Logger_exit($rt_s(558), $rt_s(560));
+},
+clcu_AttachmentPanel_render = $this => {
+    let var$1, $attachment, $item;
+    a: {
+        clc_Logger_enter($rt_s(558), $rt_s(287));
+        $this.$list.innerHTML = "";
+        if (!($this.$attachments !== null && !$this.$attachments.$isEmpty()))
+            $this.$panel.classList.remove("visible");
+        else {
+            $this.$panel.classList.add("visible");
+            var$1 = $this.$attachments.$iterator();
+            while (true) {
+                if (!var$1.$hasNext())
+                    break a;
+                $attachment = var$1.$next();
+                $item = clcu_AttachmentPanel_createAttachmentItem($this, $attachment);
+                $this.$list.appendChild($item);
+            }
+        }
+    }
+    clc_Logger_exit($rt_s(558), $rt_s(287));
+},
+clcu_AttachmentPanel_createAttachmentItem = ($this, $attachment) => {
+    let $item, $type, $img, var$5, var$6, var$7, $icon, $name, $deleteBtn;
+    $item = document.createElement("div");
+    $item.classList.add("attachment-item");
+    $type = $attachment.$getType2();
+    if ($rt_s(561).$equals($type)) {
+        $img = document.createElement("img");
+        var$5 = $attachment.$getMimeType();
+        var$6 = $attachment.$getBlobData();
+        var$7 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(562)), var$5), $rt_s(563)), var$6);
+        clcu_AttachmentPanel_setSrc$js_body$_16($img, $rt_ustr(jl_StringBuilder_toString(var$7)));
+        $item.appendChild($img);
+    } else if ($rt_s(564).$equals($type)) {
+        $icon = document.createElement("div");
+        $icon.classList.add("attachment-item-icon");
+        $icon.innerHTML = "\ud83d\udcc4";
+        $item.appendChild($icon);
+    } else if ($rt_s(565).$equals($type)) {
+        $icon = document.createElement("div");
+        $icon.classList.add("attachment-item-icon");
+        $icon.innerHTML = "\ud83d\udd17";
+        $item.appendChild($icon);
+    }
+    $name = document.createElement("div");
+    $name.classList.add("attachment-item-name");
+    $name.innerHTML = $rt_ustr($attachment.$getName());
+    $item.appendChild($name);
+    $deleteBtn = document.createElement("button");
+    $deleteBtn.classList.add("attachment-delete-btn");
+    $deleteBtn.innerHTML = "×";
+    var$7 = clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0__init_0($this, $attachment);
+    $deleteBtn.addEventListener("click", otji_JS_function(var$7, "handleEvent"));
+    $item.appendChild($deleteBtn);
+    var$7 = clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1__init_0($this, $attachment);
+    $item.addEventListener("click", otji_JS_function(var$7, "handleEvent"));
+    return $item;
+},
+clcu_AttachmentPanel_handleUpload = $this => {
+    clc_Logger_info($rt_s(558), $rt_s(566), $rt_s(567));
+    clcu_AttachmentPanel_createFileInput$js_body$_19(clcu_AttachmentPanel$handleUpload$lambda$_5_0__init_0($this));
+},
+clcu_AttachmentPanel_handleDelete = ($this, $attachment) => {
+    let var$2, var$3, $confirmed;
+    var$2 = $attachment.$getName();
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(568)), var$2), $rt_s(569));
+    $confirmed = confirm($rt_ustr(jl_StringBuilder_toString(var$3))) ? 1 : 0;
+    if (!$confirmed)
+        return;
+    clc_AppState_attachmentRepository.$delete($attachment.$getId(), clcu_AttachmentPanel$handleDelete$lambda$_6_0__init_0($this), clcu_AttachmentPanel$handleDelete$lambda$_6_1__init_0());
+},
+clcu_AttachmentPanel_handleView = ($this, $attachment) => {
+    let var$2, var$3, $type, var$5, var$6, $dataUrl;
+    var$2 = $attachment.$getName();
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(570)), var$2);
+    clc_Logger_info($rt_s(558), $rt_s(571), jl_StringBuilder_toString(var$3));
+    $type = $attachment.$getType2();
+    if ($rt_s(561).$equals($type)) {
+        var$5 = $attachment.$getMimeType();
+        var$6 = $attachment.$getBlobData();
+        var$2 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(562)), var$5), $rt_s(563)), var$6);
+        $dataUrl = jl_StringBuilder_toString(var$2);
+        window.open($rt_ustr($dataUrl), '_blank');
+    } else if ($rt_s(564).$equals($type)) {
+        var$5 = $attachment.$getBlobData();
+        var$6 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(572)), var$5);
+        $dataUrl = jl_StringBuilder_toString(var$6);
+        window.open($rt_ustr($dataUrl), '_blank');
+    }
+},
+clcu_AttachmentPanel_lambda$handleDelete$9 = $error => {
+    let var$2, var$3;
+    var$2 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(573)), $error);
+    clc_Logger_error($rt_s(558), $rt_s(574), jl_StringBuilder_toString(var$2));
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(446)), $error);
+    var$2 = jl_StringBuilder_toString(var$3);
+    alert($rt_ustr(var$2));
+},
+clcu_AttachmentPanel_lambda$handleDelete$8 = $this => {
+    clc_Logger_info($rt_s(558), $rt_s(574), $rt_s(575));
+    $this.$loadAttachments($this.$currentNoteId);
+},
+clcu_AttachmentPanel_lambda$handleUpload$7 = ($this, $fileName, $mimeType, $base64Data) => {
+    let $attachment;
+    $attachment = clcm_Attachment__init_0();
+    $attachment.$setNoteId($this.$currentNoteId);
+    $attachment.$setName($fileName);
+    $attachment.$setMimeType($mimeType);
+    $attachment.$setBlobData($base64Data);
+    $attachment.$setSize(Long_fromInt($base64Data.$length()));
+    if ($mimeType.$startsWith1($rt_s(576)))
+        $attachment.$setType0($rt_s(561));
+    else {
+        if (!$rt_s(577).$equals($mimeType)) {
+            alert("Unsupported file type. Only images and PDFs are supported.");
+            return;
+        }
+        $attachment.$setType0($rt_s(564));
+    }
+    clc_AppState_attachmentRepository.$save1($attachment, clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0__init_0($this), clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1__init_0());
+},
+clcu_AttachmentPanel_lambda$handleUpload$6 = $error => {
+    let var$2, var$3;
+    var$2 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(383)), $error);
+    clc_Logger_error($rt_s(558), $rt_s(566), jl_StringBuilder_toString(var$2));
+    var$3 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(451)), $error);
+    var$2 = jl_StringBuilder_toString(var$3);
+    alert($rt_ustr(var$2));
+},
+clcu_AttachmentPanel_lambda$handleUpload$5 = $this => {
+    clc_Logger_info($rt_s(558), $rt_s(566), $rt_s(578));
+    $this.$loadAttachments($this.$currentNoteId);
+},
+clcu_AttachmentPanel_lambda$createAttachmentItem$4 = ($this, $attachment, $evt) => {
+    clcu_AttachmentPanel_handleView($this, $attachment);
+},
+clcu_AttachmentPanel_lambda$createAttachmentItem$3 = ($this, $attachment, $evt) => {
+    $evt.stopPropagation();
+    clcu_AttachmentPanel_handleDelete($this, $attachment);
+},
+clcu_AttachmentPanel_lambda$loadAttachments$2 = $error => {
+    let var$2;
+    var$2 = jl_StringBuilder__init_();
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(579)), $error);
+    clc_Logger_error($rt_s(558), $rt_s(560), jl_StringBuilder_toString(var$2));
+},
+clcu_AttachmentPanel_lambda$loadAttachments$1 = ($this, $attachmentList) => {
+    $this.$attachments = $attachmentList;
+    clcu_AttachmentPanel_render($this);
+},
+clcu_AttachmentPanel_lambda$createPanel$0 = ($this, $evt) => {
+    clcu_AttachmentPanel_handleUpload($this);
+},
+clcu_AttachmentPanel_setId$js_body$_15 = (var$1, var$2) => {
+    var$1.id = var$2;
+},
+clcu_AttachmentPanel_setSrc$js_body$_16 = (var$1, var$2) => {
+    var$1.src = var$2;
+},
+clcu_AttachmentPanel_createFileInput$js_body$_19 = var$1 => {
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*,application/pdf';
+    input.onchange = function(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 10485760) {
+            alert('File size exceeds 10MB limit');
+            return;
+        }
+        var reader = new FileReader();
+        reader.onload = function(evt) {
+            var base64 = (evt.target.result.split(','))[1];
+            var$1(file.name, file.type, base64);
+        };
+        reader.readAsDataURL(file);
+    };
+    input.click();
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$loadInitialNote$lambda$_8_0();
+    clc_LemmaNetApp$loadInitialNote$lambda$_8_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$loadInitialNote$lambda$_8_0_accept(var$0, var$1);
+},
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$10(var$1);
 },
 jur_NonCapFSet = $rt_classWithoutFields(jur_FSet),
 jur_NonCapFSet__init_ = ($this, $groupIndex) => {
@@ -18256,11 +20167,28 @@ jur_NonCapFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$next1.$matches($stringIndex, $testString, $matchResult);
 },
 jur_NonCapFSet_getName = $this => {
-    return $rt_s(491);
+    return $rt_s(580);
 },
 jur_NonCapFSet_hasConsumed = ($this, $mr) => {
     return 0;
-};
+},
+clc_AppState = $rt_classWithoutFields(),
+clc_AppState_statusBar = null,
+clc_AppState_treeView = null,
+clc_AppState_treeNavigator = null,
+clc_AppState_commandPalette = null,
+clc_AppState_attachmentPanel = null,
+clc_AppState_indexedDBWrapper = null,
+clc_AppState_settingsRepository = null,
+clc_AppState_noteRepository = null,
+clc_AppState_attachmentRepository = null,
+clc_AppState_undoTreeRepository = null,
+clc_AppState_editorManager = null,
+clc_AppState_autoSaveManager = null,
+clc_AppState_treeOperations = null,
+clc_AppState_focusManager = null,
+clc_AppState_commandRegistry = null,
+clc_AppState_undoTreeManager = null;
 function jur_UCISupplCharSet() {
     jur_LeafSet.call(this);
     this.$ch3 = 0;
@@ -18286,11 +20214,35 @@ jur_UCISupplCharSet_getName = $this => {
     let var$1, var$2;
     var$1 = jl_String__init_(jl_Character_toChars($this.$ch3));
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(305)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(316)), var$1);
     return jl_StringBuilder_toString(var$2);
+};
+function clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0() {
+    jl_Object.call(this);
+    this.$_055 = null;
+}
+let clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_055 = var$1;
 },
-clcii_IDBDatabase = $rt_classWithoutFields(0),
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0__init_0 = var_0 => {
+    let var_1 = new clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0();
+    clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0__init_(var_1, var_0);
+    return var_1;
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0_onUpgrade = (var$0, var$1) => {
+    clcs_IndexedDBWrapper_upgradeDatabase(var$0.$_055, var$1);
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0_onUpgrade$exported$0 = (var$0, var$1) => {
+    var$0.$onUpgrade(var$1);
+},
 jl_System = $rt_classWithoutFields(),
+jl_System_outCache = null,
+jl_System_out = () => {
+    if (jl_System_outCache === null)
+        jl_System_outCache = otcic_JSStdoutPrintStream__init_0();
+    return jl_System_outCache;
+},
 jl_System_arraycopy = ($src, $srcPos, $dest, $destPos, $length) => {
     let var$6, $srcType, $targetType, $srcArray, $i, var$11, var$12, $elem;
     if ($src !== null && $dest !== null) {
@@ -18341,7 +20293,7 @@ jl_System_arraycopy = ($src, $srcPos, $dest, $destPos, $length) => {
         }
         $rt_throw(jl_IndexOutOfBoundsException__init_());
     }
-    $rt_throw(jl_NullPointerException__init_1($rt_s(492)));
+    $rt_throw(jl_NullPointerException__init_1($rt_s(581)));
 },
 jl_System_fastArraycopy = ($src, $srcPos, $dest, $destPos, $length) => {
     let var$6;
@@ -18371,6 +20323,10 @@ jl_System_doArrayCopy = (var$1, var$2, var$3, var$4, var$5) => {
         }
     }
 },
+jl_System_currentTimeMillis = () => {
+    return Long_fromNumber((new Date()).getTime());
+},
+clcii_IDBDatabase = $rt_classWithoutFields(0),
 jm_Conversion = $rt_classWithoutFields(),
 jm_Conversion_digitFitInInt = null,
 jm_Conversion_bigRadices = null,
@@ -18414,60 +20370,151 @@ jm_Conversion_bigInteger2Double = var$1 => {
 jm_Conversion__clinit_ = () => {
     jm_Conversion_digitFitInInt = $rt_createIntArrayFromData([(-1), (-1), 31, 19, 15, 13, 11, 11, 10, 9, 9, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5]);
     jm_Conversion_bigRadices = $rt_createIntArrayFromData([(-2147483648), 1162261467, 1073741824, 1220703125, 362797056, 1977326743, 1073741824, 387420489, 1000000000, 214358881, 429981696, 815730721, 1475789056, 170859375, 268435456, 410338673, 612220032, 893871739, 1280000000, 1801088541, 113379904, 148035889, 191102976, 244140625, 308915776, 387420489, 481890304, 594823321, 729000000, 887503681, 1073741824, 1291467969, 1544804416, 1838265625, 60466176]);
+};
+function clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1() {
+    jl_Object.call(this);
+    this.$_020 = null;
+}
+let clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_020 = var$1;
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1__init_0 = var_0 => {
+    let var_1 = new clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1();
+    clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply0 = (var$0, var$1) => {
+    return otji_JSWrapper_wrap(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply(var$0, otji_JSWrapper_unwrap(var$1)));
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply = (var$0, var$1) => {
+    return clcs_IndexedDBWrapper_lambda$resolveDatabase$0(var$0.$_020, var$1);
+},
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 clc_Logger = $rt_classWithoutFields(),
+clc_Logger_IS_TEST_ENV = 0,
+clc_Logger_ENABLE_FUNCTION_TRACING = 0,
+clc_Logger_ENABLE_STACK_TRACES = 0,
+clc_Logger_$assertionsDisabled = 0,
+clc_Logger_$callClinit = () => {
+    clc_Logger_$callClinit = $rt_eraseClinit(clc_Logger);
+    clc_Logger__clinit_();
+},
+clc_Logger_isTestEnvironment = () => {
+    let $$je;
+    clc_Logger_$callClinit();
+    try {
+        $rt_throw(jl_ClassNotFoundException__init_0());
+    } catch ($$e) {
+        $$je = $rt_wrapException($$e);
+        if ($$je instanceof jl_ClassNotFoundException) {
+        } else {
+            throw $$e;
+        }
+    }
+    return 0;
+},
 clc_Logger_enter = ($className, $methodName) => {
     let var$3;
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(493)), $className), 46), $methodName), $rt_s(494));
-    clc_Logger_log(jl_StringBuilder_toString(var$3));
+    clc_Logger_$callClinit();
+    if (clc_Logger_ENABLE_FUNCTION_TRACING) {
+        var$3 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(582)), $className), 46), $methodName), $rt_s(583));
+        clc_Logger_log(jl_StringBuilder_toString(var$3));
+    }
 },
-clc_Logger_exit0 = ($className, $methodName) => {
+clc_Logger_exit = ($className, $methodName) => {
     let var$3;
-    var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(495)), $className), 46), $methodName), $rt_s(494));
-    clc_Logger_log(jl_StringBuilder_toString(var$3));
+    clc_Logger_$callClinit();
+    if (clc_Logger_ENABLE_FUNCTION_TRACING) {
+        var$3 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(584)), $className), 46), $methodName), $rt_s(583));
+        clc_Logger_log(jl_StringBuilder_toString(var$3));
+    }
 },
-clc_Logger_exit = ($className, $methodName, $returnValue) => {
+clc_Logger_exit0 = ($className, $methodName, $returnValue) => {
     let var$4, var$5;
-    var$4 = jl_String_valueOf($returnValue);
-    var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(495)), $className), 46), $methodName), $rt_s(496)), var$4);
-    clc_Logger_log(jl_StringBuilder_toString(var$5));
+    clc_Logger_$callClinit();
+    if (clc_Logger_ENABLE_FUNCTION_TRACING) {
+        var$4 = jl_String_valueOf($returnValue);
+        var$5 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(584)), $className), 46), $methodName), $rt_s(585)), var$4);
+        clc_Logger_log(jl_StringBuilder_toString(var$5));
+    }
 },
 clc_Logger_error = ($className, $methodName, $message) => {
     let var$4, $fullMsg, $stackTrace;
+    clc_Logger_$callClinit();
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(497)), $className), 46), $methodName), $rt_s(498)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(586)), $className), 46), $methodName), $rt_s(587)), $message);
     $fullMsg = jl_StringBuilder_toString(var$4);
     clc_Logger_log($fullMsg);
-    $stackTrace = $rt_str(clc_Logger_captureStackTrace$js_body$_10());
-    var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(499)), $stackTrace);
-    clc_Logger_log(jl_StringBuilder_toString(var$4));
+    if (clc_Logger_ENABLE_STACK_TRACES) {
+        $stackTrace = clc_Logger_IS_TEST_ENV ? clc_Logger_getJavaTestStackTrace() : $rt_str(clc_Logger_getJavascriptStackTrace$js_body$_11());
+        var$4 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(588)), $stackTrace);
+        clc_Logger_log(jl_StringBuilder_toString(var$4));
+    }
 },
 clc_Logger_warn = ($className, $methodName, $message) => {
     let var$4;
+    clc_Logger_$callClinit();
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(500)), $className), 46), $methodName), $rt_s(498)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(589)), $className), 46), $methodName), $rt_s(587)), $message);
     clc_Logger_log(jl_StringBuilder_toString(var$4));
 },
 clc_Logger_info = ($className, $methodName, $message) => {
     let var$4;
+    clc_Logger_$callClinit();
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(501)), $className), 46), $methodName), $rt_s(502)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(590)), $className), 46), $methodName), $rt_s(591)), $message);
     clc_Logger_log(jl_StringBuilder_toString(var$4));
 },
 clc_Logger_debug = $message => {
     let var$2;
+    clc_Logger_$callClinit();
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(503)), $message);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(592)), $message);
     clc_Logger_log(jl_StringBuilder_toString(var$2));
 },
 clc_Logger_log = $message => {
-    console.log($rt_ustr($message));
+    let var$2, var$3;
+    clc_Logger_$callClinit();
+    if (!clc_Logger_IS_TEST_ENV)
+        console.log($rt_ustr($message));
+    else {
+        var$2 = jl_System_out();
+        var$3 = jl_StringBuilder__init_();
+        jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(593)), $message);
+        var$2.$println(jl_StringBuilder_toString(var$3));
+    }
 },
-clc_Logger_captureStackTrace$js_body$_10 = () => {
+clc_Logger_getJavaTestStackTrace = () => {
+    let $sb, $elements, $i, var$4;
+    clc_Logger_$callClinit();
+    if (!clc_Logger_$assertionsDisabled && !clc_Logger_IS_TEST_ENV)
+        $rt_throw(jl_AssertionError__init_2());
+    $sb = jl_StringBuilder__init_();
+    $elements = (jl_Thread_currentThread0()).$getStackTrace();
+    $i = 0;
+    while (true) {
+        var$4 = $elements.data;
+        if ($i >= jl_Math_min(10, var$4.length))
+            break;
+        (($sb.$append12($rt_s(594))).$append12(jl_StackTraceElement_toString(var$4[$i]))).$append12($rt_s(267));
+        $i = $i + 1 | 0;
+    }
+    return $sb.$toString();
+},
+clc_Logger__clinit_ = () => {
+    clc_Logger_$assertionsDisabled = $rt_cls(clc_Logger).$desiredAssertionStatus() ? 0 : 1;
+    clc_Logger_IS_TEST_ENV = clc_Logger_isTestEnvironment();
+    clc_Logger_ENABLE_FUNCTION_TRACING = clc_Logger_IS_TEST_ENV ? 0 : 1;
+    clc_Logger_ENABLE_STACK_TRACES = clc_Logger_IS_TEST_ENV ? 0 : 1;
+},
+clc_Logger_getJavascriptStackTrace$js_body$_11 = () => {
     try {
         var stack = (new Error()).stack || '';
         return stack.toString();
@@ -18625,7 +20672,7 @@ jur_Matcher_processReplacement = ($this, $replacement) => {
         }
         $rt_throw(jl_IndexOutOfBoundsException__init_());
     }
-    $rt_throw(jl_IllegalArgumentException__init_2($rt_s(10)));
+    $rt_throw(jl_IllegalArgumentException__init_2($rt_s(11)));
 },
 jur_Matcher_reset = $this => {
     $this.$leftBound = 0;
@@ -18758,7 +20805,7 @@ jur_DotAllSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $this.$next1.$matches(var$5, $testString, $matchResult);
 },
 jur_DotAllSet_getName = $this => {
-    return $rt_s(504);
+    return $rt_s(595);
 },
 jur_DotAllSet_setNext = ($this, $next) => {
     $this.$next1 = $next;
@@ -18784,10 +20831,10 @@ jt_FieldPosition__init_0 = var_0 => {
 };
 function jur_AbstractCharClass$LazyJavaLowerCase$1() {
     jur_AbstractCharClass.call(this);
-    this.$this$023 = null;
+    this.$this$024 = null;
 }
 let jur_AbstractCharClass$LazyJavaLowerCase$1__init_ = ($this, $this$0) => {
-    $this.$this$023 = $this$0;
+    $this.$this$024 = $this$0;
     jur_AbstractCharClass__init_($this);
 },
 jur_AbstractCharClass$LazyJavaLowerCase$1__init_0 = var_0 => {
@@ -18812,10 +20859,10 @@ jur_UCISupplRangeSet_contains = ($this, $ch) => {
 },
 jur_UCISupplRangeSet_getName = $this => {
     let var$1, var$2, var$3;
-    var$1 = !$this.$alt0 ? $rt_s(16) : $rt_s(17);
+    var$1 = !$this.$alt0 ? $rt_s(17) : $rt_s(18);
     var$2 = $this.$chars.$toString();
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(262)), var$1), var$2);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(266)), var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_AbstractCharClass$LazyJavaUpperCase = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
@@ -18840,7 +20887,7 @@ function ju_DuplicateFormatFlagsException() {
 let ju_DuplicateFormatFlagsException__init_ = ($this, $flags) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(505)), $flags);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(596)), $flags);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$flags2 = $flags;
 },
@@ -18877,7 +20924,7 @@ jur_HangulDecomposedCharSet_getName = $this => {
     let var$1, var$2;
     var$1 = jur_HangulDecomposedCharSet_getDecomposedChar($this);
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(506)), var$1);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(597)), var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_HangulDecomposedCharSet_matches = ($this, $strIndex, $testString, $matchResult) => {
@@ -18970,7 +21017,7 @@ function ju_MissingFormatWidthException() {
 let ju_MissingFormatWidthException__init_0 = ($this, $formatSpecifier) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(507)), $formatSpecifier);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(598)), $formatSpecifier);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$formatSpecifier = $formatSpecifier;
 },
@@ -18978,9 +21025,12 @@ ju_MissingFormatWidthException__init_ = var_0 => {
     let var_1 = new ju_MissingFormatWidthException();
     ju_MissingFormatWidthException__init_0(var_1, var_0);
     return var_1;
-},
-clcu_FocusManager = $rt_classWithoutFields(),
-clcu_FocusManager__init_ = $this => {
+};
+function clcu_FocusManager() {
+    jl_Object.call(this);
+    this.$commandPalette = null;
+}
+let clcu_FocusManager__init_ = $this => {
     jl_Object__init_($this);
     clcu_FocusManager_setupKeyboardHandler($this);
 },
@@ -18989,28 +21039,46 @@ clcu_FocusManager__init_0 = () => {
     clcu_FocusManager__init_(var_0);
     return var_0;
 },
+clcu_FocusManager_setCommandPalette = ($this, $palette) => {
+    $this.$commandPalette = $palette;
+},
 clcu_FocusManager_setupKeyboardHandler = $this => {
     let var$1, var$2;
     var$1 = window.document;
-    var$2 = clcu_FocusManager$setupKeyboardHandler$lambda$_1_0__init_0($this);
+    var$2 = clcu_FocusManager$setupKeyboardHandler$lambda$_2_0__init_0($this);
     var$1.addEventListener("keydown", otji_JS_function(var$2, "handleEvent"));
 },
 clcu_FocusManager_focusTree = $this => {
-    clc_Logger_enter($rt_s(508), $rt_s(509));
-    clcu_FocusManager_focusElement$js_body$_6("tree-container");
-    clc_Logger_info($rt_s(508), $rt_s(509), $rt_s(510));
-    clc_Logger_exit($rt_s(508), $rt_s(509), jl_Boolean_valueOf(1));
+    clc_Logger_enter($rt_s(599), $rt_s(600));
+    clcu_FocusManager_focusElement$js_body$_8("tree-container");
+    clc_Logger_info($rt_s(599), $rt_s(600), $rt_s(601));
+    clc_Logger_exit0($rt_s(599), $rt_s(600), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_FocusManager_focusEditor = $this => {
-    clc_Logger_enter($rt_s(508), $rt_s(511));
-    clcu_FocusManager_focusCodeMirror$js_body$_7();
-    clc_Logger_info($rt_s(508), $rt_s(511), $rt_s(512));
-    clc_Logger_exit($rt_s(508), $rt_s(511), jl_Boolean_valueOf(1));
+    clc_Logger_enter($rt_s(599), $rt_s(602));
+    clcu_FocusManager_focusCodeMirror$js_body$_9();
+    clc_Logger_info($rt_s(599), $rt_s(602), $rt_s(603));
+    clc_Logger_exit0($rt_s(599), $rt_s(602), jl_Boolean_valueOf(1));
+    return 1;
+},
+clcu_FocusManager_openCommandPalette = $this => {
+    clc_Logger_enter($rt_s(599), $rt_s(604));
+    if ($this.$commandPalette === null) {
+        clc_Logger_warn($rt_s(599), $rt_s(604), $rt_s(605));
+        clc_Logger_exit0($rt_s(599), $rt_s(604), jl_Boolean_valueOf(0));
+        return 0;
+    }
+    $this.$commandPalette.$open();
+    clc_Logger_info($rt_s(599), $rt_s(604), $rt_s(606));
+    clc_Logger_exit0($rt_s(599), $rt_s(604), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_FocusManager_focusEditorStatic = () => {
-    clcu_FocusManager_focusCodeMirror$js_body$_7();
+    clcu_FocusManager_focusCodeMirror$js_body$_9();
+},
+clcu_FocusManager_focusTreeStatic = () => {
+    clcu_FocusManager_focusElement$js_body$_8("tree-container");
 },
 clcu_FocusManager_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
     let $isCtrl, $key, $handled, var$5;
@@ -19023,14 +21091,19 @@ clcu_FocusManager_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
         var$5 = (-1);
         switch ($key.$hashCode0()) {
             case 104:
-                if (!$key.$equals($rt_s(513)))
+                if (!$key.$equals($rt_s(607)))
                     break a;
                 var$5 = 0;
                 break a;
             case 108:
-                if (!$key.$equals($rt_s(514)))
+                if (!$key.$equals($rt_s(608)))
                     break a;
                 var$5 = 1;
+                break a;
+            case 112:
+                if (!$key.$equals($rt_s(609)))
+                    break a;
+                var$5 = 2;
                 break a;
             default:
         }
@@ -19043,13 +21116,16 @@ clcu_FocusManager_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
             case 1:
                 $handled = clcu_FocusManager_focusEditor($this);
                 break b;
+            case 2:
+                $handled = clcu_FocusManager_openCommandPalette($this);
+                break b;
             default:
         }
     }
     if ($handled)
         $keyEvent.preventDefault();
 },
-clcu_FocusManager_focusElement$js_body$_6 = var$1 => {
+clcu_FocusManager_focusElement$js_body$_8 = var$1 => {
     var element = document.getElementById(var$1);
     if (element) {
         element.focus();
@@ -19057,7 +21133,7 @@ clcu_FocusManager_focusElement$js_body$_6 = var$1 => {
     }
     return false;
 },
-clcu_FocusManager_focusCodeMirror$js_body$_7 = () => {
+clcu_FocusManager_focusCodeMirror$js_body$_9 = () => {
     var cmEditor = document.querySelector('.cm-content');
     if (cmEditor) {
         cmEditor.focus();
@@ -19065,25 +21141,35 @@ clcu_FocusManager_focusCodeMirror$js_body$_7 = () => {
     }
     return false;
 },
-clcu_AutoSaveManager$TimeoutCallback = $rt_classWithoutFields(0);
-function clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0() {
-    jl_Object.call(this);
-    this.$_030 = null;
-}
-let clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0__init_ = (var$0, var$1) => {
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1__init_ = var$0 => {
     jl_Object__init_(var$0);
-    var$0.$_030 = var$1;
 },
-clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0__init_0 = var_0 => {
-    let var_1 = new clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0();
-    clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0__init_(var_1, var_0);
-    return var_1;
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1();
+    clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1__init_(var_0);
+    return var_0;
 },
-clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0_call = var$0 => {
-    clcu_AutoSaveManager_lambda$performSave$1(var$0.$_030);
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1_accept(var$0, var$1);
 },
-clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0_call$exported$0 = var$0 => {
-    var$0.$call();
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$9(var$1);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0();
+    clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0_accept0 = (var$0, var$1) => {
+    clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0_accept(var$0, var$1);
+},
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0_accept = (var$0, var$1) => {
+    clc_LemmaNetApp_lambda$loadInitialNote$8(var$1);
 },
 jm_Multiplication = $rt_classWithoutFields(),
 jm_Multiplication_tenPows = null,
@@ -19264,7 +21350,7 @@ jm_Multiplication_powerOf10 = $exp => {
         return (jm_Multiplication_bigFivePows.data[1].$pow0($intExp)).$shiftLeft1($intExp);
     $byteArraySize = Long_add(Long_fromInt(1), Long_fromNumber(Long_toNumber($exp) / 2.4082399653118496));
     if (Long_gt($byteArraySize, Long_fromInt(1000000)))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(515)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(610)));
     if (Long_le($exp, Long_fromInt(2147483647)))
         return (jm_Multiplication_bigFivePows.data[1].$pow0($intExp)).$shiftLeft1($intExp);
     $powerOfFive = jm_Multiplication_bigFivePows.data[1].$pow0(2147483647);
@@ -19314,19 +21400,16 @@ jm_Multiplication__clinit_ = () => {
 };
 function clcu_TreeOperations$moveNote$lambda$_5_0() {
     jl_Object.call(this);
-    this.$_00 = null;
+    this.$_064 = null;
 }
 let clcu_TreeOperations$moveNote$lambda$_5_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_00 = var$1;
+    var$0.$_064 = var$1;
 },
 clcu_TreeOperations$moveNote$lambda$_5_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$moveNote$lambda$_5_0();
     clcu_TreeOperations$moveNote$lambda$_5_0__init_(var_1, var_0);
     return var_1;
-},
-clcu_TreeOperations$moveNote$lambda$_5_0_run = var$0 => {
-    clcu_TreeOperations_lambda$moveNote$7(var$0.$_00);
 };
 function jur_WordBoundary() {
     jur_AbstractSet.call(this);
@@ -19354,7 +21437,7 @@ jur_WordBoundary_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_WordBoundary_getName = $this => {
-    return $rt_s(516);
+    return $rt_s(611);
 },
 jur_WordBoundary_isSpace = ($this, $ch, $index, $leftBound, $testString) => {
     let var$5;
@@ -19440,7 +21523,7 @@ ju_HashMap$2_iterator = $this => {
 };
 function jl_Double() {
     jl_Number.call(this);
-    this.$value0 = 0.0;
+    this.$value1 = 0.0;
 }
 let jl_Double_TYPE = null,
 jl_Double_$callClinit = () => {
@@ -19450,7 +21533,7 @@ jl_Double_$callClinit = () => {
 jl_Double__init_ = ($this, $value) => {
     jl_Double_$callClinit();
     jl_Number__init_($this);
-    $this.$value0 = $value;
+    $this.$value1 = $value;
 },
 jl_Double__init_0 = var_0 => {
     let var_1 = new jl_Double();
@@ -19458,13 +21541,13 @@ jl_Double__init_0 = var_0 => {
     return var_1;
 },
 jl_Double_doubleValue = $this => {
-    return $this.$value0;
+    return $this.$value1;
 },
 jl_Double_intValue = $this => {
-    return $this.$value0 | 0;
+    return $this.$value1 | 0;
 },
 jl_Double_longValue = $this => {
-    return Long_fromNumber($this.$value0);
+    return Long_fromNumber($this.$value1);
 },
 jl_Double_valueOf = $d => {
     jl_Double_$callClinit();
@@ -19475,10 +21558,10 @@ jl_Double_toString = $d => {
     return ((jl_StringBuilder__init_()).$append24($d)).$toString();
 },
 jl_Double_toString0 = $this => {
-    return jl_Double_toString($this.$value0);
+    return jl_Double_toString($this.$value1);
 },
 jl_Double_hashCode = $this => {
-    return jl_Double_hashCode0($this.$value0);
+    return jl_Double_hashCode0($this.$value1);
 },
 jl_Double_hashCode0 = $d => {
     let $h;
@@ -19664,14 +21747,15 @@ jm_Elementary_subtract = ($a, $aSize, $b, $bSize) => {
     $res = $rt_createIntArray($aSize);
     jm_Elementary_subtract1($res, $a, $aSize, $b, $bSize);
     return $res;
-};
+},
+clcu_AutoSaveManager$TimeoutCallback = $rt_classWithoutFields(0);
 function clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0() {
     jl_Object.call(this);
-    this.$_03 = null;
+    this.$_01 = null;
 }
 let clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_03 = var$1;
+    var$0.$_01 = var$1;
 },
 clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0__init_0 = var_0 => {
     let var_1 = new clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0();
@@ -19679,7 +21763,7 @@ clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0__init_0 = var_0 => {
     return var_1;
 },
 clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call = var$0 => {
-    clcu_AutoSaveManager_lambda$scheduleAutosave$0(var$0.$_03);
+    clcu_AutoSaveManager_lambda$scheduleAutosave$0(var$0.$_01);
 },
 clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call$exported$0 = var$0 => {
     var$0.$call();
@@ -19701,19 +21785,54 @@ clcu_TreeOperations$createNewRoot$lambda$_3_1_accept = (var$0, var$1) => {
 };
 function clcu_TreeOperations$createNewRoot$lambda$_3_0() {
     jl_Object.call(this);
-    this.$_010 = null;
+    this.$_066 = null;
 }
 let clcu_TreeOperations$createNewRoot$lambda$_3_0__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_010 = var$1;
+    var$0.$_066 = var$1;
 },
 clcu_TreeOperations$createNewRoot$lambda$_3_0__init_0 = var_0 => {
     let var_1 = new clcu_TreeOperations$createNewRoot$lambda$_3_0();
     clcu_TreeOperations$createNewRoot$lambda$_3_0__init_(var_1, var_0);
     return var_1;
+};
+function clcu_CommandPalette$buildContent$lambda$_1_0() {
+    jl_Object.call(this);
+    this.$_09 = null;
+}
+let clcu_CommandPalette$buildContent$lambda$_1_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_09 = var$1;
 },
-clcu_TreeOperations$createNewRoot$lambda$_3_0_run = var$0 => {
-    clcu_TreeOperations_lambda$createNewRoot$3(var$0.$_010);
+clcu_CommandPalette$buildContent$lambda$_1_0__init_0 = var_0 => {
+    let var_1 = new clcu_CommandPalette$buildContent$lambda$_1_0();
+    clcu_CommandPalette$buildContent$lambda$_1_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_CommandPalette$buildContent$lambda$_1_0_handleEvent = (var$0, var$1) => {
+    clcu_CommandPalette_lambda$buildContent$0(var$0.$_09, var$1);
+},
+clcu_CommandPalette$buildContent$lambda$_1_0_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
+};
+function clcu_CommandPalette$buildContent$lambda$_1_1() {
+    jl_Object.call(this);
+    this.$_034 = null;
+}
+let clcu_CommandPalette$buildContent$lambda$_1_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_034 = var$1;
+},
+clcu_CommandPalette$buildContent$lambda$_1_1__init_0 = var_0 => {
+    let var_1 = new clcu_CommandPalette$buildContent$lambda$_1_1();
+    clcu_CommandPalette$buildContent$lambda$_1_1__init_(var_1, var_0);
+    return var_1;
+},
+clcu_CommandPalette$buildContent$lambda$_1_1_handleEvent = (var$0, var$1) => {
+    clcu_CommandPalette_lambda$buildContent$1(var$0.$_034, var$1);
+},
+clcu_CommandPalette$buildContent$lambda$_1_1_handleEvent$exported$0 = (var$0, var$1) => {
+    var$0.$handleEvent(var$1);
 };
 function ju_LinkedList$SequentialListIterator() {
     let a = this; jl_Object.call(a);
@@ -19773,6 +21892,15 @@ ju_LinkedList$SequentialListIterator_checkConcurrentModification = $this => {
     $rt_throw(ju_ConcurrentModificationException__init_());
 },
 jur_IntHash = $rt_classWithoutFields(),
+jl_NegativeArraySizeException = $rt_classWithoutFields(jl_RuntimeException),
+jl_NegativeArraySizeException__init_ = $this => {
+    jl_RuntimeException__init_($this);
+},
+jl_NegativeArraySizeException__init_0 = () => {
+    let var_0 = new jl_NegativeArraySizeException();
+    jl_NegativeArraySizeException__init_(var_0);
+    return var_0;
+},
 jur_ReluctantAltQuantifierSet = $rt_classWithoutFields(jur_AltQuantifierSet),
 jur_ReluctantAltQuantifierSet__init_ = ($this, $innerSet, $next, $type) => {
     jur_AltQuantifierSet__init_($this, $innerSet, $next, $type);
@@ -19788,15 +21916,6 @@ jur_ReluctantAltQuantifierSet_matches = ($this, $stringIndex, $testString, $matc
     if ($shift >= 0)
         return $shift;
     return $this.$innerSet.$matches($stringIndex, $testString, $matchResult);
-},
-jl_NegativeArraySizeException = $rt_classWithoutFields(jl_RuntimeException),
-jl_NegativeArraySizeException__init_ = $this => {
-    jl_RuntimeException__init_($this);
-},
-jl_NegativeArraySizeException__init_0 = () => {
-    let var_0 = new jl_NegativeArraySizeException();
-    jl_NegativeArraySizeException__init_(var_0);
-    return var_0;
 },
 jur_AbstractCharClass$LazyJavaWhitespace = $rt_classWithoutFields(jur_AbstractCharClass$LazyCharClass),
 jur_AbstractCharClass$LazyJavaWhitespace__init_ = $this => {
@@ -19829,6 +21948,49 @@ jur_Matcher$1__init_0 = (var_0, var_1) => {
 },
 jur_Matcher$1_toString = $this => {
     return jur_Matcher_group($this.$this$08, $this.$grN);
+};
+function clcs_AttachmentRepository$getAllForNote$lambda$_3_0() {
+    let a = this; jl_Object.call(a);
+    a.$_014 = null;
+    a.$_11 = null;
+}
+let clcs_AttachmentRepository$getAllForNote$lambda$_3_0__init_ = (var$0, var$1, var$2) => {
+    jl_Object__init_(var$0);
+    var$0.$_014 = var$1;
+    var$0.$_11 = var$2;
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_0__init_0 = (var_0, var_1) => {
+    let var_2 = new clcs_AttachmentRepository$getAllForNote$lambda$_3_0();
+    clcs_AttachmentRepository$getAllForNote$lambda$_3_0__init_(var_2, var_0, var_1);
+    return var_2;
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply0 = (var$0, var$1) => {
+    return clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$getAllForNote$4(var$0.$_014, var$0.$_11, var$1);
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
+};
+function clcs_AttachmentRepository$getAllForNote$lambda$_3_1() {
+    jl_Object.call(this);
+    this.$_026 = null;
+}
+let clcs_AttachmentRepository$getAllForNote$lambda$_3_1__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_026 = var$1;
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_1__init_0 = var_0 => {
+    let var_1 = new clcs_AttachmentRepository$getAllForNote$lambda$_3_1();
+    clcs_AttachmentRepository$getAllForNote$lambda$_3_1__init_(var_1, var_0);
+    return var_1;
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_1_apply = (var$0, var$1) => {
+    return clcs_AttachmentRepository_lambda$getAllForNote$5(var$0.$_026, var$1);
+},
+clcs_AttachmentRepository$getAllForNote$lambda$_3_1_apply$exported$0 = (var$0, var$1) => {
+    return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
 },
 jl_IllegalStateException = $rt_classWithoutFields(jl_RuntimeException),
 jl_IllegalStateException__init_ = $this => {
@@ -19864,6 +22026,18 @@ jl_NumberFormatException__init_0 = var_0 => {
     let var_1 = new jl_NumberFormatException();
     jl_NumberFormatException__init_(var_1, var_0);
     return var_1;
+},
+clc_LemmaNetApp$initializeTree$lambda$_5_0 = $rt_classWithoutFields(),
+clc_LemmaNetApp$initializeTree$lambda$_5_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clc_LemmaNetApp$initializeTree$lambda$_5_0__init_0 = () => {
+    let var_0 = new clc_LemmaNetApp$initializeTree$lambda$_5_0();
+    clc_LemmaNetApp$initializeTree$lambda$_5_0__init_(var_0);
+    return var_0;
+},
+clc_LemmaNetApp$initializeTree$lambda$_5_0_run = var$0 => {
+    clc_LemmaNetApp_lambda$initializeTree$3();
 };
 function clcu_TreeNavigator() {
     let a = this; jl_Object.call(a);
@@ -19889,20 +22063,20 @@ clcu_TreeNavigator_setupKeyboardHandler = $this => {
 },
 clcu_TreeNavigator_navigateDown = $this => {
     let $currentId, $allNotes, $visibleNodes, $currentIndex, $i, $nextNode, var$7, var$8;
-    clc_Logger_enter($rt_s(517), $rt_s(518));
+    clc_Logger_enter($rt_s(612), $rt_s(613));
     $currentId = $this.$treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(518), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(613), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     if ($allNotes === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(518), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(613), jl_Boolean_valueOf(0));
         return 0;
     }
     $visibleNodes = $this.$treeView.$getVisibleNodesInOrder($allNotes);
     if ($visibleNodes.$isEmpty()) {
-        clc_Logger_exit($rt_s(517), $rt_s(518), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(613), jl_Boolean_valueOf(0));
         return 0;
     }
     $currentIndex = (-1);
@@ -19923,30 +22097,30 @@ clcu_TreeNavigator_navigateDown = $this => {
         clcu_TreeNavigator_selectNote($this, $nextNode);
         var$7 = $nextNode.$getTitle();
         var$8 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(519)), var$7);
-        clc_Logger_info($rt_s(517), $rt_s(518), jl_StringBuilder_toString(var$8));
-        clc_Logger_exit($rt_s(517), $rt_s(518), jl_Boolean_valueOf(1));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(614)), var$7);
+        clc_Logger_info($rt_s(612), $rt_s(613), jl_StringBuilder_toString(var$8));
+        clc_Logger_exit0($rt_s(612), $rt_s(613), jl_Boolean_valueOf(1));
         return 1;
     }
-    clc_Logger_exit($rt_s(517), $rt_s(518), jl_Boolean_valueOf(0));
+    clc_Logger_exit0($rt_s(612), $rt_s(613), jl_Boolean_valueOf(0));
     return 0;
 },
 clcu_TreeNavigator_navigateUp = $this => {
     let $currentId, $allNotes, $visibleNodes, $currentIndex, $i, $prevNode, var$7, var$8;
-    clc_Logger_enter($rt_s(517), $rt_s(520));
+    clc_Logger_enter($rt_s(612), $rt_s(615));
     $currentId = $this.$treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(520), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(615), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     if ($allNotes === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(520), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(615), jl_Boolean_valueOf(0));
         return 0;
     }
     $visibleNodes = $this.$treeView.$getVisibleNodesInOrder($allNotes);
     if ($visibleNodes.$isEmpty()) {
-        clc_Logger_exit($rt_s(517), $rt_s(520), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(615), jl_Boolean_valueOf(0));
         return 0;
     }
     $currentIndex = (-1);
@@ -19963,34 +22137,34 @@ clcu_TreeNavigator_navigateUp = $this => {
         }
     }
     if ($i <= 0) {
-        clc_Logger_exit($rt_s(517), $rt_s(520), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(615), jl_Boolean_valueOf(0));
         return 0;
     }
     $prevNode = $visibleNodes.$get($i - 1 | 0);
     clcu_TreeNavigator_selectNote($this, $prevNode);
     var$7 = $prevNode.$getTitle();
     var$8 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(519)), var$7);
-    clc_Logger_info($rt_s(517), $rt_s(520), jl_StringBuilder_toString(var$8));
-    clc_Logger_exit($rt_s(517), $rt_s(520), jl_Boolean_valueOf(1));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$8, $rt_s(614)), var$7);
+    clc_Logger_info($rt_s(612), $rt_s(615), jl_StringBuilder_toString(var$8));
+    clc_Logger_exit0($rt_s(612), $rt_s(615), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_TreeNavigator_collapseOrMoveUp = $this => {
     let $currentId, $allNotes, $currentNote, $firstChild, $parent, var$6, var$7;
-    clc_Logger_enter($rt_s(517), $rt_s(521));
+    clc_Logger_enter($rt_s(612), $rt_s(616));
     $currentId = $this.$treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(521), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(616), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     if ($allNotes === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(521), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(616), jl_Boolean_valueOf(0));
         return 0;
     }
     $currentNote = $this.$treeView.$findNote($allNotes, $currentId);
     if ($currentNote === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(521), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(616), jl_Boolean_valueOf(0));
         return 0;
     }
     $firstChild = $this.$treeView.$getFirstChild($allNotes, $currentId);
@@ -19999,76 +22173,76 @@ clcu_TreeNavigator_collapseOrMoveUp = $this => {
         $parent = $this.$treeView.$getParent($allNotes, $currentId);
         if ($parent === null) {
             $this.$treeView.$render0($allNotes);
-            clc_Logger_info($rt_s(517), $rt_s(521), $rt_s(522));
-            clc_Logger_exit($rt_s(517), $rt_s(521), jl_Boolean_valueOf(1));
+            clc_Logger_info($rt_s(612), $rt_s(616), $rt_s(617));
+            clc_Logger_exit0($rt_s(612), $rt_s(616), jl_Boolean_valueOf(1));
             return 1;
         }
         clcu_TreeNavigator_selectNote($this, $parent);
         var$6 = $parent.$getTitle();
         var$7 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(523)), var$6);
-        clc_Logger_info($rt_s(517), $rt_s(521), jl_StringBuilder_toString(var$7));
-        clc_Logger_exit($rt_s(517), $rt_s(521), jl_Boolean_valueOf(1));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(618)), var$6);
+        clc_Logger_info($rt_s(612), $rt_s(616), jl_StringBuilder_toString(var$7));
+        clc_Logger_exit0($rt_s(612), $rt_s(616), jl_Boolean_valueOf(1));
         return 1;
     }
-    clc_Logger_exit0($rt_s(517), $rt_s(521));
+    clc_Logger_exit($rt_s(612), $rt_s(616));
     return clcu_TreeNavigator_navigateUp($this);
 },
 clcu_TreeNavigator_expandOrMoveDown = $this => {
     let $currentId, $allNotes, $currentNote, $firstChild, var$5, var$6;
-    clc_Logger_enter($rt_s(517), $rt_s(524));
+    clc_Logger_enter($rt_s(612), $rt_s(619));
     $currentId = $this.$treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(524), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(619), jl_Boolean_valueOf(0));
         return 0;
     }
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     if ($allNotes === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(524), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(619), jl_Boolean_valueOf(0));
         return 0;
     }
     $currentNote = $this.$treeView.$findNote($allNotes, $currentId);
     if ($currentNote === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(524), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(619), jl_Boolean_valueOf(0));
         return 0;
     }
     $firstChild = $this.$treeView.$getFirstChild($allNotes, $currentId);
     if ($firstChild === null) {
-        clc_Logger_exit0($rt_s(517), $rt_s(524));
+        clc_Logger_exit($rt_s(612), $rt_s(619));
         return clcu_TreeNavigator_navigateDown($this);
     }
     if (!$this.$treeView.$isExpanded($currentId)) {
         $this.$treeView.$toggleExpand($currentId);
         $this.$treeView.$expandToNode($allNotes, $firstChild.$getId());
-        clc_Logger_info($rt_s(517), $rt_s(524), $rt_s(525));
+        clc_Logger_info($rt_s(612), $rt_s(619), $rt_s(620));
     }
     clcu_TreeNavigator_selectNote($this, $firstChild);
     var$5 = $firstChild.$getTitle();
     var$6 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(526)), var$5);
-    clc_Logger_info($rt_s(517), $rt_s(524), jl_StringBuilder_toString(var$6));
-    clc_Logger_exit($rt_s(517), $rt_s(524), jl_Boolean_valueOf(1));
+    jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(621)), var$5);
+    clc_Logger_info($rt_s(612), $rt_s(619), jl_StringBuilder_toString(var$6));
+    clc_Logger_exit0($rt_s(612), $rt_s(619), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_TreeNavigator_selectNote = ($this, $note) => {
     let $allNotes;
-    $allNotes = clc_LemmaNetApp_getCachedNotes();
+    $allNotes = clc_AppState_noteRepository.$getCachedNotes();
     $this.$treeView.$selectNote($note.$getId());
     $this.$treeView.$expandToNode($allNotes, $note.$getId());
     $this.$treeView.$render0($allNotes);
 },
 clcu_TreeNavigator_openNote = $this => {
     let $currentId;
-    clc_Logger_enter($rt_s(517), $rt_s(527));
+    clc_Logger_enter($rt_s(612), $rt_s(622));
     $currentId = $this.$treeView.$getSelectedNoteId();
     if ($currentId === null) {
-        clc_Logger_exit($rt_s(517), $rt_s(527), jl_Boolean_valueOf(0));
+        clc_Logger_exit0($rt_s(612), $rt_s(622), jl_Boolean_valueOf(0));
         return 0;
     }
     $this.$treeView.$triggerNoteSelected();
     clcu_FocusManager_focusEditorStatic();
-    clc_Logger_info($rt_s(517), $rt_s(527), $rt_s(528));
-    clc_Logger_exit($rt_s(517), $rt_s(527), jl_Boolean_valueOf(1));
+    clc_Logger_info($rt_s(612), $rt_s(622), $rt_s(623));
+    clc_Logger_exit0($rt_s(612), $rt_s(622), jl_Boolean_valueOf(1));
     return 1;
 },
 clcu_TreeNavigator_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
@@ -20083,27 +22257,27 @@ clcu_TreeNavigator_lambda$setupKeyboardHandler$0 = ($this, $keyEvent) => {
         var$4 = (-1);
         switch ($key.$hashCode0()) {
             case 104:
-                if (!$key.$equals($rt_s(513)))
+                if (!$key.$equals($rt_s(607)))
                     break a;
                 var$4 = 2;
                 break a;
             case 106:
-                if (!$key.$equals($rt_s(529)))
+                if (!$key.$equals($rt_s(624)))
                     break a;
                 var$4 = 0;
                 break a;
             case 107:
-                if (!$key.$equals($rt_s(530)))
+                if (!$key.$equals($rt_s(625)))
                     break a;
                 var$4 = 1;
                 break a;
             case 108:
-                if (!$key.$equals($rt_s(514)))
+                if (!$key.$equals($rt_s(608)))
                     break a;
                 var$4 = 3;
                 break a;
             case 67114680:
-                if (!$key.$equals($rt_s(531)))
+                if (!$key.$equals($rt_s(362)))
                     break a;
                 var$4 = 4;
                 break a;
@@ -20170,7 +22344,7 @@ jur_AbstractCharClass$LazyJavaISOControl_computeValue = $this => {
 function ju_Formatter$FormatWriter() {
     let a = this; jl_Object.call(a);
     a.$formatter = null;
-    a.$out = null;
+    a.$out0 = null;
     a.$locale0 = null;
     a.$format8 = null;
     a.$args = null;
@@ -20186,7 +22360,7 @@ function ju_Formatter$FormatWriter() {
 let ju_Formatter$FormatWriter__init_ = ($this, $formatter, $out, $locale, $format, $args) => {
     jl_Object__init_($this);
     $this.$formatter = $formatter;
-    $this.$out = $out;
+    $this.$out0 = $out;
     $this.$locale0 = $locale;
     $this.$format8 = $format;
     $this.$args = $args;
@@ -20202,14 +22376,14 @@ ju_Formatter$FormatWriter_write = $this => {
         $next = $this.$format8.$indexOf1(37, $this.$index1);
         if ($next < 0)
             break;
-        $this.$out.$append26($this.$format8.$substring0($this.$index1, $next));
+        $this.$out0.$append26($this.$format8.$substring0($this.$index1, $next));
         $this.$index1 = $next + 1 | 0;
         $this.$formatSpecifierStart = $this.$index1;
         $specifier = ju_Formatter$FormatWriter_parseFormatSpecifier($this);
         ju_Formatter$FormatWriter_configureFormat($this);
         ju_Formatter$FormatWriter_formatValue($this, $specifier);
     }
-    $this.$out.$append26($this.$format8.$substring($this.$index1));
+    $this.$out0.$append26($this.$format8.$substring($this.$index1));
 },
 ju_Formatter$FormatWriter_formatValue = ($this, $specifier) => {
     a: {
@@ -20337,13 +22511,13 @@ ju_Formatter$FormatWriter_formatFloat = ($this, $specifier, $upperCase) => {
     $format.$setMinimumFractionDigits($this.$precision0);
     $format.$setGroupingUsed(!($this.$flags & 64) ? 0 : 1);
     if ($this.$flags & 128) {
-        $format.$setNegativePrefix($rt_s(532));
-        $format.$setNegativeSuffix($rt_s(533));
+        $format.$setNegativePrefix($rt_s(626));
+        $format.$setNegativeSuffix($rt_s(460));
     }
     if ($this.$flags & 8)
-        $format.$setPositivePrefix($rt_s(534));
+        $format.$setPositivePrefix($rt_s(627));
     else if ($this.$flags & 16)
-        $format.$setPositivePrefix($rt_s(16));
+        $format.$setPositivePrefix($rt_s(17));
     $str = jt_Format_format($format, $arg);
     $this.$precision0 = (-1);
     ju_Formatter$FormatWriter_formatGivenString($this, $upperCase, $str);
@@ -20364,9 +22538,9 @@ ju_Formatter$FormatWriter_predictDecimalSize = ($this, $negative, $format) => {
 },
 ju_Formatter$FormatWriter_verifyFloatFlags = $this => {
     if ($this.$flags & 8 && $this.$flags & 16)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(535)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(628)));
     if ($this.$flags & 32 && $this.$flags & 1)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(536)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(629)));
     if ($this.$flags & 1 && $this.$width < 0)
         $rt_throw(ju_MissingFormatWidthException__init_($this.$format8.$substring0($this.$formatSpecifierStart, $this.$index1)));
 },
@@ -20381,7 +22555,7 @@ ju_Formatter$FormatWriter_formatHex = ($this, $specifier, $upperCase) => {
     let $arg, $s;
     ju_Formatter$FormatWriter_verifyFlagsForGeneralFormat($this, $specifier);
     $arg = $this.$args.data[$this.$argumentIndex];
-    $s = $arg === null ? $rt_s(21) : jl_Integer_toHexString($arg.$hashCode0());
+    $s = $arg === null ? $rt_s(22) : jl_Integer_toHexString($arg.$hashCode0());
     ju_Formatter$FormatWriter_formatGivenString($this, $upperCase, $s);
 },
 ju_Formatter$FormatWriter_formatString = ($this, $specifier, $upperCase) => {
@@ -20412,7 +22586,7 @@ ju_Formatter$FormatWriter_formatChar = ($this, $specifier, $upperCase) => {
     else {
         if (!($arg instanceof jl_Integer)) {
             if ($arg === null) {
-                ju_Formatter$FormatWriter_formatGivenString($this, $upperCase, $rt_s(21));
+                ju_Formatter$FormatWriter_formatGivenString($this, $upperCase, $rt_s(22));
                 return;
             }
             $rt_throw(ju_IllegalFormatConversionException__init_($specifier, jl_Object_getClass($arg)));
@@ -20509,7 +22683,7 @@ ju_Formatter$FormatWriter_formatRadixInt = ($this, $specifier, $radixLog2, $uppe
     }
     $sb = jl_StringBuilder__init_();
     if ($this.$flags & 4) {
-        $prefix = $radixLog2 != 4 ? $rt_s(258) : $rt_s(537);
+        $prefix = $radixLog2 != 4 ? $rt_s(262) : $rt_s(630);
         var$8 = jl_StringBuilder__init_();
         jl_StringBuilder_append(jl_StringBuilder_append(var$8, $prefix), $str);
         $str = jl_StringBuilder_toString(var$8);
@@ -20530,9 +22704,9 @@ ju_Formatter$FormatWriter_formatRadixInt = ($this, $specifier, $radixLog2, $uppe
 },
 ju_Formatter$FormatWriter_verifyIntFlags = $this => {
     if ($this.$flags & 8 && $this.$flags & 16)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(535)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(628)));
     if ($this.$flags & 32 && $this.$flags & 1)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(536)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(629)));
     if ($this.$precision0 >= 0)
         $rt_throw(ju_IllegalFormatPrecisionException__init_0($this.$precision0));
     if ($this.$flags & 1 && $this.$width < 0)
@@ -20545,9 +22719,9 @@ ju_Formatter$FormatWriter_formatGivenString = ($this, $upperCase, $str) => {
         $str = $str.$toUpperCase1();
     if (!($this.$flags & 1)) {
         ju_Formatter$FormatWriter_mayBeAppendSpaces($this, $str);
-        $this.$out.$append26($str);
+        $this.$out0.$append26($str);
     } else {
-        $this.$out.$append26($str);
+        $this.$out0.$append26($str);
         ju_Formatter$FormatWriter_mayBeAppendSpaces($this, $str);
     }
 },
@@ -20562,7 +22736,7 @@ ju_Formatter$FormatWriter_verifyFlags = ($this, $conversion, $mask) => {
 ju_Formatter$FormatWriter_flagsToString = ($this, $flags) => {
     let $flagIndex;
     $flagIndex = jl_Integer_numberOfTrailingZeros($flags);
-    return jl_String_valueOf0($rt_s(538).$charAt($flagIndex));
+    return jl_String_valueOf0($rt_s(631).$charAt($flagIndex));
 },
 ju_Formatter$FormatWriter_mayBeAppendSpaces = ($this, $str) => {
     let $diff, $sb, $i;
@@ -20574,7 +22748,7 @@ ju_Formatter$FormatWriter_mayBeAppendSpaces = ($this, $str) => {
             $sb.$append0(32);
             $i = $i + 1 | 0;
         }
-        $this.$out.$append26($sb);
+        $this.$out0.$append26($sb);
     }
 },
 ju_Formatter$FormatWriter_configureFormat = $this => {
@@ -20857,6 +23031,107 @@ jur_ReluctantCompositeQuantifierSet_matches = ($this, $stringIndex, $testString,
         $i = $i + 1 | 0;
     }
     return (-1);
+};
+function clce_UndoTree() {
+    let a = this; jl_Object.call(a);
+    a.$noteId0 = null;
+    a.$rootId = null;
+    a.$currentId = null;
+    a.$nodes = null;
+}
+let clce_UndoTree__init_ = ($this, $noteId) => {
+    jl_Object__init_($this);
+    $this.$noteId0 = $noteId;
+    $this.$nodes = ju_HashMap__init_();
+},
+clce_UndoTree__init_0 = var_0 => {
+    let var_1 = new clce_UndoTree();
+    clce_UndoTree__init_(var_1, var_0);
+    return var_1;
+},
+clce_UndoTree_initialize = ($this, $initialContent) => {
+    let $root;
+    $root = clce_UndoNode__init_0($initialContent);
+    $this.$rootId = $root.$getId();
+    $this.$currentId = $root.$getId();
+    $this.$nodes.$put($root.$getId(), $root);
+},
+clce_UndoTree_push = ($this, $content) => {
+    let $newNode, $currentNode;
+    $newNode = clce_UndoNode__init_0($content);
+    $newNode.$setParentId($this.$currentId);
+    $currentNode = $this.$nodes.$get0($this.$currentId);
+    if ($currentNode !== null)
+        $currentNode.$addChild($newNode.$getId());
+    $this.$nodes.$put($newNode.$getId(), $newNode);
+    $this.$currentId = $newNode.$getId();
+},
+clce_UndoTree_undo = $this => {
+    let $current;
+    $current = $this.$nodes.$get0($this.$currentId);
+    if ($current !== null && $current.$getParentId() !== null) {
+        $this.$currentId = $current.$getParentId();
+        return $this.$nodes.$get0($this.$currentId);
+    }
+    return null;
+},
+clce_UndoTree_redo = $this => {
+    let $current, $childId;
+    $current = $this.$nodes.$get0($this.$currentId);
+    if ($current !== null && !($current.$getChildIds()).$isEmpty()) {
+        $childId = ($current.$getChildIds()).$get(($current.$getChildIds()).$size() - 1 | 0);
+        $this.$currentId = $childId;
+        return $this.$nodes.$get0($this.$currentId);
+    }
+    return null;
+},
+clce_UndoTree_temporalUndo = $this => {
+    let $current, $parent, $currentIndex, $prevSiblingId;
+    $current = $this.$nodes.$get0($this.$currentId);
+    if ($current !== null && $current.$getParentId() !== null) {
+        $parent = $this.$nodes.$get0($current.$getParentId());
+        if ($parent === null)
+            return null;
+        $currentIndex = ($parent.$getChildIds()).$indexOf3($this.$currentId);
+        if ($currentIndex <= 0) {
+            $this.$currentId = $parent.$getId();
+            return $parent;
+        }
+        $prevSiblingId = ($parent.$getChildIds()).$get($currentIndex - 1 | 0);
+        $this.$currentId = $prevSiblingId;
+        return $this.$nodes.$get0($this.$currentId);
+    }
+    return null;
+},
+clce_UndoTree_temporalRedo = $this => {
+    let $current, $parent, $currentIndex, $nextSiblingId, $firstChildId;
+    $current = $this.$nodes.$get0($this.$currentId);
+    if ($current === null)
+        return null;
+    if ($current.$getParentId() !== null) {
+        $parent = $this.$nodes.$get0($current.$getParentId());
+        if ($parent !== null) {
+            $currentIndex = ($parent.$getChildIds()).$indexOf3($this.$currentId);
+            if ($currentIndex >= 0 && $currentIndex < (($parent.$getChildIds()).$size() - 1 | 0)) {
+                $nextSiblingId = ($parent.$getChildIds()).$get($currentIndex + 1 | 0);
+                $this.$currentId = $nextSiblingId;
+                return $this.$nodes.$get0($this.$currentId);
+            }
+        }
+    }
+    if (($current.$getChildIds()).$isEmpty())
+        return null;
+    $firstChildId = ($current.$getChildIds()).$get(0);
+    $this.$currentId = $firstChildId;
+    return $this.$nodes.$get0($this.$currentId);
+},
+clce_UndoTree_getCurrentContent = $this => {
+    let $current;
+    $current = $this.$nodes.$get0($this.$currentId);
+    return $current === null ? null : $current.$getContent();
+},
+clce_UndoTree_getNoteId = $this => {
+    return $this.$noteId0;
 },
 jur_SOLSet = $rt_classWithoutFields(jur_AbstractSet),
 jur_SOLSet__init_ = $this => {
@@ -20876,20 +23151,81 @@ jur_SOLSet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_SOLSet_getName = $this => {
-    return $rt_s(539);
+    return $rt_s(632);
+},
+clce_UndoTreeManager$saveTree$lambda$_7_1 = $rt_classWithoutFields(),
+clce_UndoTreeManager$saveTree$lambda$_7_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clce_UndoTreeManager$saveTree$lambda$_7_1__init_0 = () => {
+    let var_0 = new clce_UndoTreeManager$saveTree$lambda$_7_1();
+    clce_UndoTreeManager$saveTree$lambda$_7_1__init_(var_0);
+    return var_0;
+},
+clce_UndoTreeManager$saveTree$lambda$_7_1_accept0 = (var$0, var$1) => {
+    clce_UndoTreeManager$saveTree$lambda$_7_1_accept(var$0, var$1);
+},
+clce_UndoTreeManager$saveTree$lambda$_7_1_accept = (var$0, var$1) => {
+    clce_UndoTreeManager_lambda$saveTree$5(var$1);
+},
+clce_UndoTreeManager$saveTree$lambda$_7_0 = $rt_classWithoutFields(),
+clce_UndoTreeManager$saveTree$lambda$_7_0__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clce_UndoTreeManager$saveTree$lambda$_7_0__init_0 = () => {
+    let var_0 = new clce_UndoTreeManager$saveTree$lambda$_7_0();
+    clce_UndoTreeManager$saveTree$lambda$_7_0__init_(var_0);
+    return var_0;
+},
+clce_UndoTreeManager$saveTree$lambda$_7_0_run = var$0 => {
+    clce_UndoTreeManager_lambda$saveTree$4();
 };
 function jl_Enum() {
     let a = this; jl_Object.call(a);
-    a.$name1 = null;
+    a.$name2 = null;
     a.$ordinal0 = 0;
 }
 let jl_Enum__init_ = ($this, $name, $ordinal) => {
     jl_Object__init_($this);
-    $this.$name1 = $name;
+    $this.$name2 = $name;
     $this.$ordinal0 = $ordinal;
 },
 jl_Enum_ordinal = $this => {
     return $this.$ordinal0;
+};
+function clcu_AttachmentPanel$loadAttachments$lambda$_2_0() {
+    jl_Object.call(this);
+    this.$_019 = null;
+}
+let clcu_AttachmentPanel$loadAttachments$lambda$_2_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_019 = var$1;
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_0__init_0 = var_0 => {
+    let var_1 = new clcu_AttachmentPanel$loadAttachments$lambda$_2_0();
+    clcu_AttachmentPanel$loadAttachments$lambda$_2_0__init_(var_1, var_0);
+    return var_1;
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_0_accept0 = (var$0, var$1) => {
+    clcu_AttachmentPanel$loadAttachments$lambda$_2_0_accept(var$0, var$1);
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_0_accept = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$loadAttachments$1(var$0.$_019, var$1);
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1 = $rt_classWithoutFields(),
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1__init_ = var$0 => {
+    jl_Object__init_(var$0);
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1__init_0 = () => {
+    let var_0 = new clcu_AttachmentPanel$loadAttachments$lambda$_2_1();
+    clcu_AttachmentPanel$loadAttachments$lambda$_2_1__init_(var_0);
+    return var_0;
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1_accept0 = (var$0, var$1) => {
+    clcu_AttachmentPanel$loadAttachments$lambda$_2_1_accept(var$0, var$1);
+},
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1_accept = (var$0, var$1) => {
+    clcu_AttachmentPanel_lambda$loadAttachments$2(var$1);
 };
 function jl_Byte() {
     jl_Number.call(this);
@@ -20976,14 +23312,14 @@ jm_RoundingMode_$values = () => {
     return var$1;
 },
 jm_RoundingMode__clinit_ = () => {
-    jm_RoundingMode_UP = jm_RoundingMode__init_($rt_s(540), 0, 0);
-    jm_RoundingMode_DOWN = jm_RoundingMode__init_($rt_s(541), 1, 1);
-    jm_RoundingMode_CEILING = jm_RoundingMode__init_($rt_s(542), 2, 2);
-    jm_RoundingMode_FLOOR = jm_RoundingMode__init_($rt_s(543), 3, 3);
-    jm_RoundingMode_HALF_UP = jm_RoundingMode__init_($rt_s(544), 4, 4);
-    jm_RoundingMode_HALF_DOWN = jm_RoundingMode__init_($rt_s(545), 5, 5);
-    jm_RoundingMode_HALF_EVEN = jm_RoundingMode__init_($rt_s(546), 6, 6);
-    jm_RoundingMode_UNNECESSARY = jm_RoundingMode__init_($rt_s(547), 7, 7);
+    jm_RoundingMode_UP = jm_RoundingMode__init_($rt_s(633), 0, 0);
+    jm_RoundingMode_DOWN = jm_RoundingMode__init_($rt_s(634), 1, 1);
+    jm_RoundingMode_CEILING = jm_RoundingMode__init_($rt_s(635), 2, 2);
+    jm_RoundingMode_FLOOR = jm_RoundingMode__init_($rt_s(636), 3, 3);
+    jm_RoundingMode_HALF_UP = jm_RoundingMode__init_($rt_s(637), 4, 4);
+    jm_RoundingMode_HALF_DOWN = jm_RoundingMode__init_($rt_s(638), 5, 5);
+    jm_RoundingMode_HALF_EVEN = jm_RoundingMode__init_($rt_s(639), 6, 6);
+    jm_RoundingMode_UNNECESSARY = jm_RoundingMode__init_($rt_s(640), 7, 7);
     jm_RoundingMode_$VALUES = jm_RoundingMode_$values();
 },
 clc_AppUtilities$setMRUNoteSetting$lambda$_2_0 = $rt_classWithoutFields(),
@@ -21015,7 +23351,7 @@ clc_AppUtilities$setMRUNoteSetting$lambda$_2_1_accept = (var$0, var$1) => {
 };
 function clcs_IndexedDBWrapper() {
     jl_Object.call(this);
-    this.$database1 = null;
+    this.$database3 = null;
 }
 let clcs_IndexedDBWrapper__init_ = $this => {
     jl_Object__init_($this);
@@ -21025,51 +23361,51 @@ clcs_IndexedDBWrapper__init_0 = () => {
     clcs_IndexedDBWrapper__init_(var_0);
     return var_0;
 },
-clcs_IndexedDBWrapper_initialize = $this => {
+clcs_IndexedDBWrapper_resolveDatabase = $this => {
     let var$1, $promise, var$3;
-    clc_Logger_enter($rt_s(548), $rt_s(266));
-    var$1 = clcs_IndexedDBWrapper$initialize$lambda$_1_0__init_0($this);
+    clc_Logger_enter($rt_s(641), $rt_s(271));
+    var$1 = clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0__init_0($this);
     $promise = clcii_IDB_openDB$js_body$_1("lemmanet", 1, otji_JS_function(var$1, "onUpgrade"));
-    var$3 = clcs_IndexedDBWrapper$initialize$lambda$_1_1__init_0($this);
+    var$3 = clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1__init_0($this);
     return $promise.then(otji_JS_function(var$3, "apply"));
 },
 clcs_IndexedDBWrapper_upgradeDatabase = ($this, $db) => {
     let $notesStore;
-    clc_Logger_enter($rt_s(548), $rt_s(549));
-    clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(550));
+    clc_Logger_enter($rt_s(641), $rt_s(642));
+    clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(643));
     if (!($db.objectStoreNames.contains("notes") ? 1 : 0)) {
         $notesStore = clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "notes", "id");
         $notesStore.createIndex("parent_id", "parentId");
         $notesStore.createIndex("updated", "updated");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(551));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(644));
     }
     if (!($db.objectStoreNames.contains("attachments") ? 1 : 0)) {
         clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "attachments", "id");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(552));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(645));
     }
     if (!($db.objectStoreNames.contains("todos") ? 1 : 0)) {
         clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "todos", "id");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(553));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(646));
     }
     if (!($db.objectStoreNames.contains("undoTrees") ? 1 : 0)) {
         clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "undoTrees", "noteId");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(554));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(647));
     }
     if (!($db.objectStoreNames.contains("settings") ? 1 : 0)) {
         clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "settings", "key");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(555));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(648));
     }
     if (!($db.objectStoreNames.contains("syncMeta") ? 1 : 0)) {
         clcii_IDBUpgradeDB_createObjectStore$js_body$_0($db, "syncMeta", "key");
-        clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(556));
+        clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(649));
     }
-    clc_Logger_info($rt_s(548), $rt_s(549), $rt_s(557));
-    clc_Logger_exit0($rt_s(548), $rt_s(549));
+    clc_Logger_info($rt_s(641), $rt_s(642), $rt_s(650));
+    clc_Logger_exit($rt_s(641), $rt_s(642));
 },
-clcs_IndexedDBWrapper_lambda$initialize$0 = ($this, $db) => {
-    $this.$database1 = $db;
-    clc_Logger_info($rt_s(548), $rt_s(266), $rt_s(558));
-    clc_Logger_exit0($rt_s(548), $rt_s(266));
+clcs_IndexedDBWrapper_lambda$resolveDatabase$0 = ($this, $db) => {
+    $this.$database3 = $db;
+    clc_Logger_info($rt_s(641), $rt_s(271), $rt_s(651));
+    clc_Logger_exit($rt_s(641), $rt_s(271));
     return $db;
 },
 clcic_CM = $rt_classWithoutFields(),
@@ -21170,7 +23506,7 @@ ju_HashMap_get = ($this, $key) => {
     $m = ju_HashMap_entryByKey($this, $key);
     if ($m === null)
         return null;
-    return $m.$value;
+    return $m.$value0;
 },
 ju_HashMap_entryByKey = ($this, $key) => {
     let $m, $hash, $index;
@@ -21232,8 +23568,8 @@ ju_HashMap_putImpl = ($this, $key, $value) => {
                 $this.$rehash();
         }
     }
-    $result = $entry.$value;
-    $entry.$value = $value;
+    $result = $entry.$value0;
+    $entry.$value0 = $value;
     return $result;
 },
 ju_HashMap_createHashedEntry = ($this, $key, $index, $hash) => {
@@ -21272,7 +23608,7 @@ ju_HashMap_remove = ($this, $key) => {
     $entry = ju_HashMap_removeByKey($this, $key);
     if ($entry === null)
         return null;
-    return $entry.$value;
+    return $entry.$value0;
 },
 ju_HashMap_removeByKey = ($this, $key) => {
     let $index, $last, $entry, $entry_0, $hash;
@@ -21322,15 +23658,15 @@ ju_HashMap_areEqualKeys = ($key1, $key2) => {
 };
 function clcs_SettingsRepository$set$lambda$_2_0() {
     let a = this; jl_Object.call(a);
-    a.$_045 = null;
-    a.$_113 = null;
-    a.$_28 = null;
+    a.$_058 = null;
+    a.$_121 = null;
+    a.$_27 = null;
 }
 let clcs_SettingsRepository$set$lambda$_2_0__init_ = (var$0, var$1, var$2, var$3) => {
     jl_Object__init_(var$0);
-    var$0.$_045 = var$1;
-    var$0.$_113 = var$2;
-    var$0.$_28 = var$3;
+    var$0.$_058 = var$1;
+    var$0.$_121 = var$2;
+    var$0.$_27 = var$3;
 },
 clcs_SettingsRepository$set$lambda$_2_0__init_0 = (var_0, var_1, var_2) => {
     let var_3 = new clcs_SettingsRepository$set$lambda$_2_0();
@@ -21341,7 +23677,7 @@ clcs_SettingsRepository$set$lambda$_2_0_apply0 = (var$0, var$1) => {
     return clcs_SettingsRepository$set$lambda$_2_0_apply(var$0, otji_JSWrapper_unwrap(var$1));
 },
 clcs_SettingsRepository$set$lambda$_2_0_apply = (var$0, var$1) => {
-    return clcs_SettingsRepository_lambda$set$2(var$0.$_045, var$0.$_113, var$0.$_28, var$1);
+    return clcs_SettingsRepository_lambda$set$2(var$0.$_058, var$0.$_121, var$0.$_27, var$1);
 },
 clcs_SettingsRepository$set$lambda$_2_0_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
@@ -21357,6 +23693,9 @@ jt_DecimalFormat$MinusField__init_0 = () => {
 },
 jt_DecimalFormat$MinusField_render = ($this, $format, $buffer) => {
     $buffer.$append14($format.$symbols.$getMinusSign());
+},
+jt_DecimalFormat$MinusField_equals = ($this, $obj) => {
+    return $obj instanceof jt_DecimalFormat$MinusField;
 };
 function jur_UMultiLineEOLSet() {
     jur_AbstractSet.call(this);
@@ -21390,15 +23729,15 @@ jur_UMultiLineEOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_UMultiLineEOLSet_getName = $this => {
-    return $rt_s(559);
+    return $rt_s(652);
 };
 function clcs_SettingsRepository$set$lambda$_2_1() {
     jl_Object.call(this);
-    this.$_02 = null;
+    this.$_00 = null;
 }
 let clcs_SettingsRepository$set$lambda$_2_1__init_ = (var$0, var$1) => {
     jl_Object__init_(var$0);
-    var$0.$_02 = var$1;
+    var$0.$_00 = var$1;
 },
 clcs_SettingsRepository$set$lambda$_2_1__init_0 = var_0 => {
     let var_1 = new clcs_SettingsRepository$set$lambda$_2_1();
@@ -21406,7 +23745,7 @@ clcs_SettingsRepository$set$lambda$_2_1__init_0 = var_0 => {
     return var_1;
 },
 clcs_SettingsRepository$set$lambda$_2_1_apply = (var$0, var$1) => {
-    return clcs_SettingsRepository_lambda$set$3(var$0.$_02, var$1);
+    return clcs_SettingsRepository_lambda$set$3(var$0.$_00, var$1);
 },
 clcs_SettingsRepository$set$lambda$_2_1_apply$exported$0 = (var$0, var$1) => {
     return otji_JSWrapper_javaToJs(var$0.$apply0(otji_JSWrapper_jsToJava(var$1)));
@@ -21604,25 +23943,6 @@ otcit_DoubleAnalyzer__clinit_ = () => {
     1764, 1767, 1771, 1774, 1777, 1781, 1784, 1787, 1791, 1794, 1797, 1801, 1804, 1807, 1811, 1814, 1817, 1821, 1824, 1827, 1831, 1834, 1837, 1841, 1844, 1847, 1851, 1854, 1857, 1861, 1864, 1867, 1870, 1874, 1877, 1880, 1884, 1887, 1890, 1894, 1897, 1900, 1904, 1907, 1910, 1914, 1917, 1920, 1924, 1927, 1930, 1934, 1937, 1940, 1944, 1947, 1950, 1954, 1957, 1960, 1963, 1967, 1970, 1973, 1977, 1980, 1983, 1987, 1990, 1993, 1997, 2000, 2003, 2007, 2010, 2013, 2017, 2020, 2023, 2027, 2030, 2033, 2037, 2040, 2043,
     2047, 2050, 2053, 2057, 2060, 2063, 2066, 2070, 2073, 2076, 2080, 2083, 2086, 2090, 2093, 2096, 2100, 2103, 2106, 2110, 2113, 2116, 2120]);
 };
-function clcs_NoteRepository$lambda$save$2$lambda$_18_1() {
-    jl_Object.call(this);
-    this.$_033 = null;
-}
-let clcs_NoteRepository$lambda$save$2$lambda$_18_1__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_033 = var$1;
-},
-clcs_NoteRepository$lambda$save$2$lambda$_18_1__init_0 = var_0 => {
-    let var_1 = new clcs_NoteRepository$lambda$save$2$lambda$_18_1();
-    clcs_NoteRepository$lambda$save$2$lambda$_18_1__init_(var_1, var_0);
-    return var_1;
-},
-clcs_NoteRepository$lambda$save$2$lambda$_18_1_accept0 = (var$0, var$1) => {
-    clcs_NoteRepository$lambda$save$2$lambda$_18_1_accept(var$0, var$1);
-},
-clcs_NoteRepository$lambda$save$2$lambda$_18_1_accept = (var$0, var$1) => {
-    clcs_NoteRepository_lambda$save$1(var$0.$_033, var$1);
-};
 function jur_EOLSet() {
     jur_AbstractSet.call(this);
     this.$consCounter0 = 0;
@@ -21675,23 +23995,7 @@ jur_EOLSet_hasConsumed = ($this, $matchResult) => {
     return $res;
 },
 jur_EOLSet_getName = $this => {
-    return $rt_s(304);
-};
-function clcs_NoteRepository$lambda$save$2$lambda$_18_0() {
-    jl_Object.call(this);
-    this.$_016 = null;
-}
-let clcs_NoteRepository$lambda$save$2$lambda$_18_0__init_ = (var$0, var$1) => {
-    jl_Object__init_(var$0);
-    var$0.$_016 = var$1;
-},
-clcs_NoteRepository$lambda$save$2$lambda$_18_0__init_0 = var_0 => {
-    let var_1 = new clcs_NoteRepository$lambda$save$2$lambda$_18_0();
-    clcs_NoteRepository$lambda$save$2$lambda$_18_0__init_(var_1, var_0);
-    return var_1;
-},
-clcs_NoteRepository$lambda$save$2$lambda$_18_0_run = var$0 => {
-    clcs_NoteRepository_lambda$save$0(var$0.$_016);
+    return $rt_s(315);
 };
 function jur_Lexer() {
     let a = this; jl_Object.call(a);
@@ -21841,7 +24145,7 @@ jur_Lexer_movePointer = $this => {
                                                 jur_Lexer_nextIndex($this);
                                                 break b;
                                             default:
-                                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                                         }
                                         $this.$lookAhead0 = (-67108824);
                                         jur_Lexer_nextIndex($this);
@@ -21952,7 +24256,7 @@ jur_Lexer_movePointer = $this => {
                     $this.$lookAhead0 = var$5;
                     switch ($this.$lookAhead0) {
                         case -1:
-                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                         case 0:
                         case 1:
                         case 2:
@@ -22065,7 +24369,7 @@ jur_Lexer_movePointer = $this => {
                         case 111:
                         case 113:
                         case 121:
-                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                         case 68:
                         case 83:
                         case 87:
@@ -22097,7 +24401,7 @@ jur_Lexer_movePointer = $this => {
                             break a;
                         case 99:
                             if ($this.$index0 >= ($this.$pattern0.data.length - 2 | 0))
-                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                                $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                             $this.$lookAhead0 = $this.$pattern0.data[jur_Lexer_nextIndex($this)] & 31;
                             break a;
                         case 101:
@@ -22137,7 +24441,7 @@ jur_Lexer_movePointer = $this => {
                 } catch ($$e) {
                     $$je = $rt_wrapException($$e);
                     if ($$je instanceof ju_MissingResourceException) {
-                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                     } else {
                         throw $$e;
                     }
@@ -22158,7 +24462,7 @@ jur_Lexer_parseCharClassName = $this => {
         if ($this.$pattern0.data[$this.$index0] != 123) {
             var$2 = jl_String__init_1($this.$pattern0, jur_Lexer_nextIndex($this), 1);
             var$3 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(560)), var$2);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$3, $rt_s(653)), var$2);
             return jl_StringBuilder_toString(var$3);
         }
         jur_Lexer_nextIndex($this);
@@ -22172,22 +24476,22 @@ jur_Lexer_parseCharClassName = $this => {
             }
         }
         if ($ch != 125)
-            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     }
     if (!$sb.$length())
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     $res = $sb.$toString();
     if ($res.$length() == 1) {
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(560)), $res);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(653)), $res);
         return jl_StringBuilder_toString(var$2);
     }
     b: {
         c: {
             if ($res.$length() > 3) {
-                if ($res.$startsWith1($rt_s(560)))
+                if ($res.$startsWith1($rt_s(653)))
                     break c;
-                if ($res.$startsWith1($rt_s(561)))
+                if ($res.$startsWith1($rt_s(654)))
                     break c;
             }
             break b;
@@ -22223,10 +24527,10 @@ jur_Lexer_processQuantifier = ($this, $ch) => {
                 }
             $sb.$append0($ch & 65535);
         }
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     }
     if ($ch != 125)
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     if ($sb.$length() > 0)
         b: {
             try {
@@ -22242,12 +24546,12 @@ jur_Lexer_processQuantifier = ($this, $ch) => {
                     throw $$e;
                 }
             }
-            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
         }
     else if ($min < 0)
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     if (($min | $max | ($max - $min | 0)) < 0)
-        $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+        $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
     $mod = $this.$index0 >= $this.$pattern0.data.length ? 42 : $this.$pattern0.data[$this.$index0];
     c: {
         switch ($mod) {
@@ -22317,7 +24621,7 @@ jur_Lexer_readHex = ($this, $max) => {
             }
             return var$5;
         }
-    $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+    $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
 },
 jur_Lexer_readOctals = $this => {
     let $max, $i, $length, $res, var$5;
@@ -22348,7 +24652,7 @@ jur_Lexer_readOctals = $this => {
             }
             return $res;
     }
-    $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+    $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
 },
 jur_Lexer_readFlags = $this => {
     let $pos, $res, $ch;
@@ -22356,7 +24660,7 @@ jur_Lexer_readFlags = $this => {
     $res = $this.$flags1;
     a: while (true) {
         if ($this.$index0 >= $this.$pattern0.data.length)
-            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
         b: {
             c: {
                 $ch = $this.$pattern0.data[$this.$index0];
@@ -22366,7 +24670,7 @@ jur_Lexer_readFlags = $this => {
                         return $res | 256;
                     case 45:
                         if (!$pos)
-                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(10), $this.$toString(), $this.$index0));
+                            $rt_throw(jur_PatternSyntaxException__init_($rt_s(11), $this.$toString(), $this.$index0));
                         $pos = 0;
                         break b;
                     case 58:
@@ -22514,7 +24818,7 @@ function ju_IllegalFormatFlagsException() {
 let ju_IllegalFormatFlagsException__init_0 = ($this, $flags) => {
     let var$2;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(562)), $flags);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(655)), $flags);
     ju_IllegalFormatException__init_($this, jl_StringBuilder_toString(var$2));
     $this.$flags4 = $flags;
 },
@@ -22538,37 +24842,82 @@ clcu_TreeOperations$exportLibrary$lambda$_13_0_accept0 = (var$0, var$1) => {
 clcu_TreeOperations$exportLibrary$lambda$_13_0_accept = (var$0, var$1) => {
     clcu_TreeOperations_lambda$exportLibrary$15(var$1);
 };
-$rt_packages([-1, "com", 0, "lemmanet", 1, "client", 2, "ui", 2, "model", -1, "java", 5, "util", 6, "regex", 5, "text", 5, "lang", -1, "org", 10, "teavm", 11, "jso", 12, "impl", 11, "classlib", 14, "impl", 15, "unicode"
+function clce_UndoTreeManager$loadTree$lambda$_1_1() {
+    let a = this; jl_Object.call(a);
+    a.$_045 = null;
+    a.$_116 = null;
+    a.$_24 = null;
+}
+let clce_UndoTreeManager$loadTree$lambda$_1_1__init_ = (var$0, var$1, var$2, var$3) => {
+    jl_Object__init_(var$0);
+    var$0.$_045 = var$1;
+    var$0.$_116 = var$2;
+    var$0.$_24 = var$3;
+},
+clce_UndoTreeManager$loadTree$lambda$_1_1__init_0 = (var_0, var_1, var_2) => {
+    let var_3 = new clce_UndoTreeManager$loadTree$lambda$_1_1();
+    clce_UndoTreeManager$loadTree$lambda$_1_1__init_(var_3, var_0, var_1, var_2);
+    return var_3;
+},
+clce_UndoTreeManager$loadTree$lambda$_1_1_accept0 = (var$0, var$1) => {
+    clce_UndoTreeManager$loadTree$lambda$_1_1_accept(var$0, var$1);
+},
+clce_UndoTreeManager$loadTree$lambda$_1_1_accept = (var$0, var$1) => {
+    clce_UndoTreeManager_lambda$loadTree$1(var$0.$_045, var$0.$_116, var$0.$_24, var$1);
+};
+function clce_UndoTreeManager$loadTree$lambda$_1_0() {
+    jl_Object.call(this);
+    this.$_050 = null;
+}
+let clce_UndoTreeManager$loadTree$lambda$_1_0__init_ = (var$0, var$1) => {
+    jl_Object__init_(var$0);
+    var$0.$_050 = var$1;
+},
+clce_UndoTreeManager$loadTree$lambda$_1_0__init_0 = var_0 => {
+    let var_1 = new clce_UndoTreeManager$loadTree$lambda$_1_0();
+    clce_UndoTreeManager$loadTree$lambda$_1_0__init_(var_1, var_0);
+    return var_1;
+},
+clce_UndoTreeManager$loadTree$lambda$_1_0_accept0 = (var$0, var$1) => {
+    clce_UndoTreeManager$loadTree$lambda$_1_0_accept(var$0, var$1);
+},
+clce_UndoTreeManager$loadTree$lambda$_1_0_accept = (var$0, var$1) => {
+    clce_UndoTreeManager_lambda$loadTree$0(var$0.$_050, var$1);
+};
+$rt_packages([-1, "com", 0, "lemmanet", 1, "client", 2, "editor", 2, "ui", 4, "commands", 2, "model", -1, "java", 7, "util", 8, "regex", 7, "text", 7, "lang", -1, "org", 12, "teavm", 13, "jso", 14, "impl", 13, "classlib", 16, "impl", 17, "unicode"
 ]);
-$rt_metadata([jl_Object, "Object", 9, 0, [], 0, 3, 0, 0, ["$getClass0", $rt_wrapFunction0(jl_Object_getClass), "$toString", $rt_wrapFunction0(jl_Object_toString), "$identity", $rt_wrapFunction0(jl_Object_identity), "$clone0", $rt_wrapFunction0(jl_Object_clone)],
+$rt_metadata([jl_Object, "Object", 11, 0, [], 0, 3, 0, 0, ["$getClass0", $rt_wrapFunction0(jl_Object_getClass), "$equals", $rt_wrapFunction1(jl_Object_equals), "$toString", $rt_wrapFunction0(jl_Object_toString), "$identity", $rt_wrapFunction0(jl_Object_identity), "$clone0", $rt_wrapFunction0(jl_Object_clone)],
 jur_AbstractCharClass$LazyCharClass, 0, jl_Object, [], 1, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyCharClass__init_), "$getValue", $rt_wrapFunction1(jur_AbstractCharClass$LazyCharClass_getValue)],
 jur_AbstractCharClass$LazyBlank, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyBlank__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyBlank_computeValue)],
 jur_AbstractCharClass$LazyCntrl, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyCntrl__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyCntrl_computeValue)],
-jl_Runnable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-clcl_LibraryManager$saveMultiple$lambda$_3_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_91", $rt_wrapFunction4(clcl_LibraryManager$saveMultiple$lambda$_3_0__init_), "$run", $rt_wrapFunction0(clcl_LibraryManager$saveMultiple$lambda$_3_0_run)],
 otj_JSObject, 0, jl_Object, [], 3, 3, 0, 0, 0,
+otjf_JSMapping, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clcs_NoteRepository$getAll$lambda$_5_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_105", $rt_wrapFunction2(clcs_NoteRepository$getAll$lambda$_5_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_0_apply$exported$0)],
 otjde_EventListener, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1__init_), "$handleEvent", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1_handleEvent$exported$0)],
-clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_90", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent$exported$0)],
+clcs_NoteRepository$getAll$lambda$_5_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_5_1_apply$exported$0)],
+clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_99", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0_handleEvent$exported$0)],
 ji_Serializable, 0, jl_Object, [], 3, 3, 0, 0, 0,
 jl_Cloneable, 0, jl_Object, [], 3, 3, 0, 0, 0,
 jt_Format, 0, jl_Object, [ji_Serializable, jl_Cloneable], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jt_Format__init_), "$format7", $rt_wrapFunction1(jt_Format_format)],
-juf_Consumer, 0, jl_Object, [], 3, 3, 0, 0, 0,
-clcl_LibraryManager$saveMultiple$lambda$_3_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_91", $rt_wrapFunction4(clcl_LibraryManager$saveMultiple$lambda$_3_1__init_), "$accept0", $rt_wrapFunction1(clcl_LibraryManager$saveMultiple$lambda$_3_1_accept0), "$accept", $rt_wrapFunction1(clcl_LibraryManager$saveMultiple$lambda$_3_1_accept)],
 jl_Number, 0, jl_Object, [ji_Serializable], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_Number__init_)],
 jl_Comparable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jl_Integer, "Integer", 9, jl_Number, [jl_Comparable], 0, 3, 0, jl_Integer_$callClinit, ["$_init_0", $rt_wrapFunction1(jl_Integer__init_), "$intValue", $rt_wrapFunction0(jl_Integer_intValue), "$longValue", $rt_wrapFunction0(jl_Integer_longValue), "$doubleValue", $rt_wrapFunction0(jl_Integer_doubleValue), "$toString", $rt_wrapFunction0(jl_Integer_toString1), "$hashCode0", $rt_wrapFunction0(jl_Integer_hashCode)],
+jl_Integer, "Integer", 11, jl_Number, [jl_Comparable], 0, 3, 0, jl_Integer_$callClinit, ["$_init_0", $rt_wrapFunction1(jl_Integer__init_), "$intValue", $rt_wrapFunction0(jl_Integer_intValue), "$longValue", $rt_wrapFunction0(jl_Integer_longValue), "$doubleValue", $rt_wrapFunction0(jl_Integer_doubleValue), "$toString", $rt_wrapFunction0(jl_Integer_toString1), "$hashCode0", $rt_wrapFunction0(jl_Integer_hashCode)],
 jl_AbstractStringBuilder$Constants, 0, jl_Object, [], 0, 0, 0, jl_AbstractStringBuilder$Constants_$callClinit, 0,
-jur_AbstractSet, 0, jl_Object, [], 1, 0, 0, jur_AbstractSet_$callClinit, ["$_init_", $rt_wrapFunction0(jur_AbstractSet__init_), "$_init_4", $rt_wrapFunction1(jur_AbstractSet__init_0), "$find", $rt_wrapFunction3(jur_AbstractSet_find), "$findBack", $rt_wrapFunction4(jur_AbstractSet_findBack), "$setType", $rt_wrapFunction1(jur_AbstractSet_setType), "$getType", $rt_wrapFunction0(jur_AbstractSet_getType), "$getQualifiedName", $rt_wrapFunction0(jur_AbstractSet_getQualifiedName), "$toString", $rt_wrapFunction0(jur_AbstractSet_toString),
+jur_AbstractSet, 0, jl_Object, [], 1, 0, 0, jur_AbstractSet_$callClinit, ["$_init_", $rt_wrapFunction0(jur_AbstractSet__init_), "$_init_5", $rt_wrapFunction1(jur_AbstractSet__init_0), "$find", $rt_wrapFunction3(jur_AbstractSet_find), "$findBack", $rt_wrapFunction4(jur_AbstractSet_findBack), "$setType", $rt_wrapFunction1(jur_AbstractSet_setType), "$getType", $rt_wrapFunction0(jur_AbstractSet_getType), "$getQualifiedName", $rt_wrapFunction0(jur_AbstractSet_getQualifiedName), "$toString", $rt_wrapFunction0(jur_AbstractSet_toString),
 "$getNext", $rt_wrapFunction0(jur_AbstractSet_getNext), "$setNext", $rt_wrapFunction1(jur_AbstractSet_setNext), "$first", $rt_wrapFunction1(jur_AbstractSet_first), "$processBackRefReplacement", $rt_wrapFunction0(jur_AbstractSet_processBackRefReplacement), "$processSecondPass", $rt_wrapFunction0(jur_AbstractSet_processSecondPass)],
-jur_JointSet, "JointSet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_JointSet__init_), "$_init_24", $rt_wrapFunction2(jur_JointSet__init_0), "$matches", $rt_wrapFunction3(jur_JointSet_matches), "$setNext", $rt_wrapFunction1(jur_JointSet_setNext), "$getName", $rt_wrapFunction0(jur_JointSet_getName), "$first", $rt_wrapFunction1(jur_JointSet_first), "$hasConsumed", $rt_wrapFunction1(jur_JointSet_hasConsumed), "$processSecondPass", $rt_wrapFunction0(jur_JointSet_processSecondPass)],
-jur_SingleSet, "SingleSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_3", $rt_wrapFunction2(jur_SingleSet__init_), "$matches", $rt_wrapFunction3(jur_SingleSet_matches), "$find", $rt_wrapFunction3(jur_SingleSet_find), "$findBack", $rt_wrapFunction4(jur_SingleSet_findBack), "$first", $rt_wrapFunction1(jur_SingleSet_first), "$processBackRefReplacement", $rt_wrapFunction0(jur_SingleSet_processBackRefReplacement), "$processSecondPass", $rt_wrapFunction0(jur_SingleSet_processSecondPass)],
+jur_JointSet, "JointSet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_JointSet__init_), "$_init_26", $rt_wrapFunction2(jur_JointSet__init_0), "$matches", $rt_wrapFunction3(jur_JointSet_matches), "$setNext", $rt_wrapFunction1(jur_JointSet_setNext), "$getName", $rt_wrapFunction0(jur_JointSet_getName), "$first", $rt_wrapFunction1(jur_JointSet_first), "$hasConsumed", $rt_wrapFunction1(jur_JointSet_hasConsumed), "$processSecondPass", $rt_wrapFunction0(jur_JointSet_processSecondPass)],
+jur_SingleSet, "SingleSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_4", $rt_wrapFunction2(jur_SingleSet__init_), "$matches", $rt_wrapFunction3(jur_SingleSet_matches), "$find", $rt_wrapFunction3(jur_SingleSet_find), "$findBack", $rt_wrapFunction4(jur_SingleSet_findBack), "$first", $rt_wrapFunction1(jur_SingleSet_first), "$processBackRefReplacement", $rt_wrapFunction0(jur_SingleSet_processBackRefReplacement), "$processSecondPass", $rt_wrapFunction0(jur_SingleSet_processSecondPass)],
+jl_Runnable, 0, jl_Object, [], 3, 3, 0, 0, 0,
+jl_Thread, 0, jl_Object, [jl_Runnable], 0, 3, 0, jl_Thread_$callClinit, ["$_init_1", $rt_wrapFunction1(jl_Thread__init_0), "$_init_3", $rt_wrapFunction2(jl_Thread__init_), "$getStackTrace", $rt_wrapFunction0(jl_Thread_getStackTrace)],
 jur_AbstractCharClass$LazyAlpha, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyAlpha__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyAlpha_computeValue)],
-jur_BackReferencedSingleSet, "BackReferencedSingleSet", 7, jur_SingleSet, [], 0, 0, 0, 0, ["$_init_2", $rt_wrapFunction1(jur_BackReferencedSingleSet__init_), "$find", $rt_wrapFunction3(jur_BackReferencedSingleSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferencedSingleSet_findBack), "$processBackRefReplacement", $rt_wrapFunction0(jur_BackReferencedSingleSet_processBackRefReplacement)],
+jur_BackReferencedSingleSet, "BackReferencedSingleSet", 9, jur_SingleSet, [], 0, 0, 0, 0, ["$_init_2", $rt_wrapFunction1(jur_BackReferencedSingleSet__init_), "$find", $rt_wrapFunction3(jur_BackReferencedSingleSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferencedSingleSet_findBack), "$processBackRefReplacement", $rt_wrapFunction0(jur_BackReferencedSingleSet_processBackRefReplacement)],
+clcs_UndoTreeRepository$get$lambda$_2_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_97", $rt_wrapFunction4(clcs_UndoTreeRepository$get$lambda$_2_0__init_), "$apply0", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_0_apply0), "$apply", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_0_apply$exported$0)],
 jur_AbstractCharClass$LazyWord, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyWord__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyWord_computeValue)],
 jur_AbstractCharClass$LazyNonWord, 0, jur_AbstractCharClass$LazyWord, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonWord__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonWord_computeValue)],
-jur_LeafSet, 0, jur_AbstractSet, [], 1, 0, 0, 0, ["$_init_4", $rt_wrapFunction1(jur_LeafSet__init_0), "$_init_", $rt_wrapFunction0(jur_LeafSet__init_), "$matches", $rt_wrapFunction3(jur_LeafSet_matches), "$charCount", $rt_wrapFunction0(jur_LeafSet_charCount), "$hasConsumed", $rt_wrapFunction1(jur_LeafSet_hasConsumed)],
-jur_CISequenceSet, "CISequenceSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_58", $rt_wrapFunction1(jur_CISequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_CISequenceSet_accepts), "$getName", $rt_wrapFunction0(jur_CISequenceSet_getName)],
+clcs_UndoTreeRepository$get$lambda$_2_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_1__init_), "$apply0", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_UndoTreeRepository$get$lambda$_2_1_apply$exported$0)],
+jur_LeafSet, 0, jur_AbstractSet, [], 1, 0, 0, 0, ["$_init_5", $rt_wrapFunction1(jur_LeafSet__init_0), "$_init_", $rt_wrapFunction0(jur_LeafSet__init_), "$matches", $rt_wrapFunction3(jur_LeafSet_matches), "$charCount", $rt_wrapFunction0(jur_LeafSet_charCount), "$hasConsumed", $rt_wrapFunction1(jur_LeafSet_hasConsumed)],
+jur_CISequenceSet, "CISequenceSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_62", $rt_wrapFunction1(jur_CISequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_CISequenceSet_accepts), "$getName", $rt_wrapFunction0(jur_CISequenceSet_getName)],
 otciu_CLDRHelper, 0, jl_Object, [], 4, 3, 0, 0, 0,
 jl_CharSequence, 0, jl_Object, [], 3, 3, 0, 0, 0,
 jl_Throwable, 0, jl_Object, [], 0, 3, 0, 0, ["$fillInStackTrace", $rt_wrapFunction0(jl_Throwable_fillInStackTrace), "$getMessage", $rt_wrapFunction0(jl_Throwable_getMessage), "$getCause", $rt_wrapFunction0(jl_Throwable_getCause)],
@@ -22576,472 +24925,535 @@ jl_Exception, 0, jl_Throwable, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_
 jl_RuntimeException, 0, jl_Exception, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_RuntimeException__init_), "$_init_1", $rt_wrapFunction1(jl_RuntimeException__init_0)],
 jl_IndexOutOfBoundsException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_IndexOutOfBoundsException__init_0), "$_init_1", $rt_wrapFunction1(jl_IndexOutOfBoundsException__init_1)],
 jl_StringIndexOutOfBoundsException, 0, jl_IndexOutOfBoundsException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_StringIndexOutOfBoundsException__init_0)],
-ju_MissingResourceException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_12", $rt_wrapFunction3(ju_MissingResourceException__init_)],
-jur_CIBackReferenceSet, "CIBackReferenceSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction2(jur_CIBackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_CIBackReferenceSet_matches), "$setNext", $rt_wrapFunction1(jur_CIBackReferenceSet_setNext), "$getString", $rt_wrapFunction1(jur_CIBackReferenceSet_getString), "$getName", $rt_wrapFunction0(jur_CIBackReferenceSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CIBackReferenceSet_hasConsumed)],
-jur_UCIBackReferenceSet, "UCIBackReferenceSet", 7, jur_CIBackReferenceSet, [], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction2(jur_UCIBackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_UCIBackReferenceSet_matches), "$getName", $rt_wrapFunction0(jur_UCIBackReferenceSet_getName)],
-jur_AbstractCharClass$LazyCategory, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_13", $rt_wrapFunction2(jur_AbstractCharClass$LazyCategory__init_0), "$_init_14", $rt_wrapFunction3(jur_AbstractCharClass$LazyCategory__init_1), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyCategory_computeValue)],
-jur_QuantifierSet, 0, jur_AbstractSet, [], 1, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_QuantifierSet__init_), "$getInnerSet", $rt_wrapFunction0(jur_QuantifierSet_getInnerSet), "$first", $rt_wrapFunction1(jur_QuantifierSet_first), "$hasConsumed", $rt_wrapFunction1(jur_QuantifierSet_hasConsumed), "$processSecondPass", $rt_wrapFunction0(jur_QuantifierSet_processSecondPass)],
-jur_DotAllQuantifierSet, "DotAllQuantifierSet", 7, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_DotAllQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_DotAllQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_DotAllQuantifierSet_find), "$getName", $rt_wrapFunction0(jur_DotAllQuantifierSet_getName)],
-jur_FSet, "FSet", 7, jur_AbstractSet, [], 0, 0, 0, jur_FSet_$callClinit, ["$_init_0", $rt_wrapFunction1(jur_FSet__init_), "$matches", $rt_wrapFunction3(jur_FSet_matches), "$getGroupIndex", $rt_wrapFunction0(jur_FSet_getGroupIndex), "$getName", $rt_wrapFunction0(jur_FSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_FSet_hasConsumed)],
-jur_BehindFSet, "BehindFSet", 7, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_BehindFSet__init_), "$matches", $rt_wrapFunction3(jur_BehindFSet_matches), "$getName", $rt_wrapFunction0(jur_BehindFSet_getName)],
-clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_18", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0)],
-otjf_JSMapping, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcs_NoteRepository$getAll$lambda$_4_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_96", $rt_wrapFunction2(clcs_NoteRepository$getAll$lambda$_4_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_0_apply$exported$0)],
-clcs_NoteRepository$getAll$lambda$_4_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$getAll$lambda$_4_1_apply$exported$0)],
-jur_LowHighSurrogateRangeSet, "LowHighSurrogateRangeSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet__init_), "$setNext", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_setNext), "$matches", $rt_wrapFunction3(jur_LowHighSurrogateRangeSet_matches), "$getName", $rt_wrapFunction0(jur_LowHighSurrogateRangeSet_getName)],
-jur_GroupQuantifierSet, "GroupQuantifierSet", 7, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_GroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_GroupQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_GroupQuantifierSet_getName)],
-jur_ReluctantGroupQuantifierSet, "ReluctantGroupQuantifierSet", 7, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_ReluctantGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantGroupQuantifierSet_matches)]]);
-$rt_metadata([ju_Currency, "Currency", 6, jl_Object, [ji_Serializable], 4, 3, 0, 0, ["$getCurrencyCode", $rt_wrapFunction0(ju_Currency_getCurrencyCode), "$getSymbol", $rt_wrapFunction1(ju_Currency_getSymbol), "$toString", $rt_wrapFunction0(ju_Currency_toString)],
+ju_MissingResourceException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_13", $rt_wrapFunction3(ju_MissingResourceException__init_)],
+jur_CIBackReferenceSet, "CIBackReferenceSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction2(jur_CIBackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_CIBackReferenceSet_matches), "$setNext", $rt_wrapFunction1(jur_CIBackReferenceSet_setNext), "$getString", $rt_wrapFunction1(jur_CIBackReferenceSet_getString), "$getName", $rt_wrapFunction0(jur_CIBackReferenceSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CIBackReferenceSet_hasConsumed)],
+jur_UCIBackReferenceSet, "UCIBackReferenceSet", 9, jur_CIBackReferenceSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction2(jur_UCIBackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_UCIBackReferenceSet_matches), "$getName", $rt_wrapFunction0(jur_UCIBackReferenceSet_getName)],
+jur_AbstractCharClass$LazyCategory, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_14", $rt_wrapFunction2(jur_AbstractCharClass$LazyCategory__init_0), "$_init_15", $rt_wrapFunction3(jur_AbstractCharClass$LazyCategory__init_1), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyCategory_computeValue)],
+jur_QuantifierSet, 0, jur_AbstractSet, [], 1, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_QuantifierSet__init_), "$getInnerSet", $rt_wrapFunction0(jur_QuantifierSet_getInnerSet), "$first", $rt_wrapFunction1(jur_QuantifierSet_first), "$hasConsumed", $rt_wrapFunction1(jur_QuantifierSet_hasConsumed), "$processSecondPass", $rt_wrapFunction0(jur_QuantifierSet_processSecondPass)],
+jur_DotAllQuantifierSet, "DotAllQuantifierSet", 9, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_DotAllQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_DotAllQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_DotAllQuantifierSet_find), "$getName", $rt_wrapFunction0(jur_DotAllQuantifierSet_getName)],
+jur_FSet, "FSet", 9, jur_AbstractSet, [], 0, 0, 0, jur_FSet_$callClinit, ["$_init_0", $rt_wrapFunction1(jur_FSet__init_), "$matches", $rt_wrapFunction3(jur_FSet_matches), "$getGroupIndex", $rt_wrapFunction0(jur_FSet_getGroupIndex), "$getName", $rt_wrapFunction0(jur_FSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_FSet_hasConsumed)],
+jur_BehindFSet, "BehindFSet", 9, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_BehindFSet__init_), "$matches", $rt_wrapFunction3(jur_BehindFSet_matches), "$getName", $rt_wrapFunction0(jur_BehindFSet_getName)],
+clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0)],
+clcs_NoteRepository$saveMultiple$lambda$_3_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_103", $rt_wrapFunction4(clcs_NoteRepository$saveMultiple$lambda$_3_0__init_)],
+juf_Consumer, 0, jl_Object, [], 3, 3, 0, 0, 0,
+clcs_NoteRepository$saveMultiple$lambda$_3_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_103", $rt_wrapFunction4(clcs_NoteRepository$saveMultiple$lambda$_3_1__init_), "$accept0", $rt_wrapFunction1(clcs_NoteRepository$saveMultiple$lambda$_3_1_accept0), "$accept", $rt_wrapFunction1(clcs_NoteRepository$saveMultiple$lambda$_3_1_accept)]]);
+$rt_metadata([jl_AutoCloseable, 0, jl_Object, [], 3, 3, 0, 0, 0,
+ji_Closeable, 0, jl_Object, [jl_AutoCloseable], 3, 3, 0, 0, 0,
+ji_Flushable, 0, jl_Object, [], 3, 3, 0, 0, 0,
+ji_OutputStream, 0, jl_Object, [ji_Closeable, ji_Flushable], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ji_OutputStream__init_)],
+ji_ByteArrayOutputStream, 0, ji_OutputStream, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ji_ByteArrayOutputStream__init_0), "$_init_0", $rt_wrapFunction1(ji_ByteArrayOutputStream__init_)],
+jur_LowHighSurrogateRangeSet, "LowHighSurrogateRangeSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_70", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet__init_), "$setNext", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_setNext), "$matches", $rt_wrapFunction3(jur_LowHighSurrogateRangeSet_matches), "$getName", $rt_wrapFunction0(jur_LowHighSurrogateRangeSet_getName)],
+jur_GroupQuantifierSet, "GroupQuantifierSet", 9, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_GroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_GroupQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_GroupQuantifierSet_getName)],
+jur_ReluctantGroupQuantifierSet, "ReluctantGroupQuantifierSet", 9, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_ReluctantGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantGroupQuantifierSet_matches)],
+jl_ReflectiveOperationException, 0, jl_Exception, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_ReflectiveOperationException__init_)],
+ju_Currency, "Currency", 8, jl_Object, [ji_Serializable], 4, 3, 0, 0, ["$getCurrencyCode", $rt_wrapFunction0(ju_Currency_getCurrencyCode), "$getSymbol", $rt_wrapFunction1(ju_Currency_getSymbol), "$toString", $rt_wrapFunction0(ju_Currency_toString)],
 jl_ClassCastException, 0, jl_RuntimeException, [], 0, 3, 0, 0, 0,
-jur_PosPlusGroupQuantifierSet, "PosPlusGroupQuantifierSet", 7, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_PosPlusGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PosPlusGroupQuantifierSet_matches)],
-jl_AbstractStringBuilder, 0, jl_Object, [ji_Serializable, jl_CharSequence], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jl_AbstractStringBuilder__init_0), "$_init_0", $rt_wrapFunction1(jl_AbstractStringBuilder__init_), "$_init_1", $rt_wrapFunction1(jl_AbstractStringBuilder__init_1), "$_init_8", $rt_wrapFunction1(jl_AbstractStringBuilder__init_2), "$append18", $rt_wrapFunction1(jl_AbstractStringBuilder_append7), "$append5", $rt_wrapFunction1(jl_AbstractStringBuilder_append1), "$insert0", $rt_wrapFunction2(jl_AbstractStringBuilder_insert1),
+jur_PosPlusGroupQuantifierSet, "PosPlusGroupQuantifierSet", 9, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_PosPlusGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PosPlusGroupQuantifierSet_matches)],
+jl_AbstractStringBuilder, 0, jl_Object, [ji_Serializable, jl_CharSequence], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jl_AbstractStringBuilder__init_0), "$_init_0", $rt_wrapFunction1(jl_AbstractStringBuilder__init_), "$_init_1", $rt_wrapFunction1(jl_AbstractStringBuilder__init_1), "$_init_9", $rt_wrapFunction1(jl_AbstractStringBuilder__init_2), "$append18", $rt_wrapFunction1(jl_AbstractStringBuilder_append7), "$append5", $rt_wrapFunction1(jl_AbstractStringBuilder_append1), "$insert0", $rt_wrapFunction2(jl_AbstractStringBuilder_insert1),
 "$append19", $rt_wrapFunction1(jl_AbstractStringBuilder_append5), "$append1", $rt_wrapFunction2(jl_AbstractStringBuilder_append9), "$insert1", $rt_wrapFunction3(jl_AbstractStringBuilder_insert6), "$append20", $rt_wrapFunction1(jl_AbstractStringBuilder_append8), "$insert2", $rt_wrapFunction2(jl_AbstractStringBuilder_insert5), "$insert3", $rt_wrapFunction3(jl_AbstractStringBuilder_insert7), "$append21", $rt_wrapFunction1(jl_AbstractStringBuilder_append6), "$insert4", $rt_wrapFunction2(jl_AbstractStringBuilder_insert3),
 "$append6", $rt_wrapFunction1(jl_AbstractStringBuilder_append0), "$insert5", $rt_wrapFunction2(jl_AbstractStringBuilder_insert2), "$insert", $rt_wrapFunction2(jl_AbstractStringBuilder_insert4), "$ensureCapacity", $rt_wrapFunction1(jl_AbstractStringBuilder_ensureCapacity), "$toString", $rt_wrapFunction0(jl_AbstractStringBuilder_toString), "$length", $rt_wrapFunction0(jl_AbstractStringBuilder_length), "$charAt", $rt_wrapFunction1(jl_AbstractStringBuilder_charAt), "$append3", $rt_wrapFunction3(jl_AbstractStringBuilder_append),
 "$insert6", $rt_wrapFunction4(jl_AbstractStringBuilder_insert0), "$append8", $rt_wrapFunction1(jl_AbstractStringBuilder_append4), "$append4", $rt_wrapFunction3(jl_AbstractStringBuilder_append3), "$insert7", $rt_wrapFunction4(jl_AbstractStringBuilder_insert), "$append7", $rt_wrapFunction1(jl_AbstractStringBuilder_append2), "$subSequence", $rt_wrapFunction2(jl_AbstractStringBuilder_subSequence), "$setLength", $rt_wrapFunction1(jl_AbstractStringBuilder_setLength), "$deleteCharAt0", $rt_wrapFunction1(jl_AbstractStringBuilder_deleteCharAt),
 "$delete0", $rt_wrapFunction2(jl_AbstractStringBuilder_delete), "$substring0", $rt_wrapFunction2(jl_AbstractStringBuilder_substring)],
 jl_Appendable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jl_StringBuffer, 0, jl_AbstractStringBuilder, [jl_Appendable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_StringBuffer__init_0), "$append13", $rt_wrapFunction1(jl_StringBuffer_append1), "$append14", $rt_wrapFunction1(jl_StringBuffer_append4), "$append9", $rt_wrapFunction3(jl_StringBuffer_append6), "$append16", $rt_wrapFunction1(jl_StringBuffer_append2), "$append10", $rt_wrapFunction3(jl_StringBuffer_append), "$append25", $rt_wrapFunction1(jl_StringBuffer_append5), "$insert9", $rt_wrapFunction4(jl_StringBuffer_insert2),
+jl_StringBuffer, 0, jl_AbstractStringBuilder, [jl_Appendable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_StringBuffer__init_0), "$append13", $rt_wrapFunction1(jl_StringBuffer_append1), "$append14", $rt_wrapFunction1(jl_StringBuffer_append4), "$append9", $rt_wrapFunction3(jl_StringBuffer_append6), "$append17", $rt_wrapFunction1(jl_StringBuffer_append2), "$append10", $rt_wrapFunction3(jl_StringBuffer_append), "$append25", $rt_wrapFunction1(jl_StringBuffer_append5), "$insert9", $rt_wrapFunction4(jl_StringBuffer_insert2),
 "$insert8", $rt_wrapFunction4(jl_StringBuffer_insert3), "$insert10", $rt_wrapFunction2(jl_StringBuffer_insert6), "$insert11", $rt_wrapFunction2(jl_StringBuffer_insert4), "$insert7", $rt_wrapFunction4(jl_StringBuffer_insert0), "$append4", $rt_wrapFunction3(jl_StringBuffer_append0), "$insert6", $rt_wrapFunction4(jl_StringBuffer_insert1), "$append3", $rt_wrapFunction3(jl_StringBuffer_append3), "$charAt", $rt_wrapFunction1(jl_StringBuffer_charAt), "$length", $rt_wrapFunction0(jl_StringBuffer_length), "$toString",
 $rt_wrapFunction0(jl_StringBuffer_toString), "$ensureCapacity", $rt_wrapFunction1(jl_StringBuffer_ensureCapacity), "$insert5", $rt_wrapFunction2(jl_StringBuffer_insert5), "$insert0", $rt_wrapFunction2(jl_StringBuffer_insert)],
 jur_SpecialToken, 0, jl_Object, [], 1, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_SpecialToken__init_)],
 jur_AbstractCharClass, 0, jur_SpecialToken, [], 1, 0, 0, jur_AbstractCharClass_$callClinit, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass__init_), "$getBits", $rt_wrapFunction0(jur_AbstractCharClass_getBits), "$getLowHighSurrogates", $rt_wrapFunction0(jur_AbstractCharClass_getLowHighSurrogates), "$hasLowHighSurrogates", $rt_wrapFunction0(jur_AbstractCharClass_hasLowHighSurrogates), "$mayContainSupplCodepoints", $rt_wrapFunction0(jur_AbstractCharClass_mayContainSupplCodepoints), "$getInstance", $rt_wrapFunction0(jur_AbstractCharClass_getInstance),
 "$getSurrogates", $rt_wrapFunction0(jur_AbstractCharClass_getSurrogates), "$getWithoutSurrogates", $rt_wrapFunction0(jur_AbstractCharClass_getWithoutSurrogates), "$hasUCI", $rt_wrapFunction0(jur_AbstractCharClass_hasUCI), "$setNegative", $rt_wrapFunction1(jur_AbstractCharClass_setNegative), "$isNegative", $rt_wrapFunction0(jur_AbstractCharClass_isNegative)],
-jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1, "AbstractCharClass$LazyJavaUnicodeIdentifierPart$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_52", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1_contains)],
+jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1, "AbstractCharClass$LazyJavaUnicodeIdentifierPart$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_56", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart$1_contains)],
 jur_AbstractCharClass$PredefinedCharacterClasses, 0, jl_Object, [], 4, 0, 0, jur_AbstractCharClass$PredefinedCharacterClasses_$callClinit, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$PredefinedCharacterClasses__init_), "$getObject", $rt_wrapFunction1(jur_AbstractCharClass$PredefinedCharacterClasses_getObject)],
 jur_AbstractCharClass$LazyDigit, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyDigit_computeValue)],
 jur_AbstractCharClass$LazyJavaLetter, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetter__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetter_computeValue)],
-ji_Flushable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jur_DecomposedCharSet, "DecomposedCharSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_16", $rt_wrapFunction2(jur_DecomposedCharSet__init_), "$setNext", $rt_wrapFunction1(jur_DecomposedCharSet_setNext), "$matches", $rt_wrapFunction3(jur_DecomposedCharSet_matches), "$getName", $rt_wrapFunction0(jur_DecomposedCharSet_getName), "$codePointAt", $rt_wrapFunction3(jur_DecomposedCharSet_codePointAt), "$first", $rt_wrapFunction1(jur_DecomposedCharSet_first), "$hasConsumed", $rt_wrapFunction1(jur_DecomposedCharSet_hasConsumed)],
-jur_CIDecomposedCharSet, "CIDecomposedCharSet", 7, jur_DecomposedCharSet, [], 0, 0, 0, 0, ["$_init_16", $rt_wrapFunction2(jur_CIDecomposedCharSet__init_)],
-clcu_TreeOperations, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_68", $rt_wrapFunction2(clcu_TreeOperations__init_), "$appendChild", $rt_wrapFunction0(clcu_TreeOperations_appendChild), "$createNewRoot", $rt_wrapFunction0(clcu_TreeOperations_createNewRoot), "$renameNote", $rt_wrapFunction0(clcu_TreeOperations_renameNote), "$moveNote", $rt_wrapFunction0(clcu_TreeOperations_moveNote), "$deleteNote", $rt_wrapFunction0(clcu_TreeOperations_deleteNote), "$exportLibrary0", $rt_wrapFunction0(clcu_TreeOperations_exportLibrary),
+jur_DecomposedCharSet, "DecomposedCharSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_17", $rt_wrapFunction2(jur_DecomposedCharSet__init_), "$setNext", $rt_wrapFunction1(jur_DecomposedCharSet_setNext), "$matches", $rt_wrapFunction3(jur_DecomposedCharSet_matches), "$getName", $rt_wrapFunction0(jur_DecomposedCharSet_getName), "$codePointAt", $rt_wrapFunction3(jur_DecomposedCharSet_codePointAt), "$first", $rt_wrapFunction1(jur_DecomposedCharSet_first), "$hasConsumed", $rt_wrapFunction1(jur_DecomposedCharSet_hasConsumed)],
+jur_CIDecomposedCharSet, "CIDecomposedCharSet", 9, jur_DecomposedCharSet, [], 0, 0, 0, 0, ["$_init_17", $rt_wrapFunction2(jur_CIDecomposedCharSet__init_)],
+clcs_UndoTreeRepository$save$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_1_apply$exported$0)],
+clcu_TreeOperations, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations__init_), "$appendChild", $rt_wrapFunction0(clcu_TreeOperations_appendChild), "$createNewRoot", $rt_wrapFunction0(clcu_TreeOperations_createNewRoot), "$renameNote", $rt_wrapFunction0(clcu_TreeOperations_renameNote), "$moveNote", $rt_wrapFunction0(clcu_TreeOperations_moveNote), "$deleteNote", $rt_wrapFunction0(clcu_TreeOperations_deleteNote), "$exportLibrary0", $rt_wrapFunction0(clcu_TreeOperations_exportLibrary),
 "$importLibrary0", $rt_wrapFunction0(clcu_TreeOperations_importLibrary)],
-jur_AheadFSet, "AheadFSet", 7, jur_FSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AheadFSet__init_), "$matches", $rt_wrapFunction3(jur_AheadFSet_matches), "$getName", $rt_wrapFunction0(jur_AheadFSet_getName)],
-clc_LemmaNetApp$initializeTreeView$lambda$_4_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$initializeTreeView$lambda$_4_0__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$initializeTreeView$lambda$_4_0_run)],
-jur_NonCapJointSet, "NonCapJointSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_NonCapJointSet__init_), "$matches", $rt_wrapFunction3(jur_NonCapJointSet_matches), "$getName", $rt_wrapFunction0(jur_NonCapJointSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_NonCapJointSet_hasConsumed)],
-jur_AtomicJointSet, "AtomicJointSet", 7, jur_NonCapJointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_AtomicJointSet__init_), "$matches", $rt_wrapFunction3(jur_AtomicJointSet_matches), "$setNext", $rt_wrapFunction1(jur_AtomicJointSet_setNext), "$getName", $rt_wrapFunction0(jur_AtomicJointSet_getName)],
-jur_PositiveLookAhead, "PositiveLookAhead", 7, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_PositiveLookAhead__init_), "$matches", $rt_wrapFunction3(jur_PositiveLookAhead_matches), "$hasConsumed", $rt_wrapFunction1(jur_PositiveLookAhead_hasConsumed), "$getName", $rt_wrapFunction0(jur_PositiveLookAhead_getName)],
-jur_NegativeLookAhead, "NegativeLookAhead", 7, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_NegativeLookAhead__init_), "$matches", $rt_wrapFunction3(jur_NegativeLookAhead_matches), "$hasConsumed", $rt_wrapFunction1(jur_NegativeLookAhead_hasConsumed), "$getName", $rt_wrapFunction0(jur_NegativeLookAhead_getName)],
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_0_accept)],
-clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$9$lambda$_15_1_accept)],
+jur_AheadFSet, "AheadFSet", 9, jur_FSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AheadFSet__init_), "$matches", $rt_wrapFunction3(jur_AheadFSet_matches), "$getName", $rt_wrapFunction0(jur_AheadFSet_getName)],
+clcu_Modal, 0, jl_Object, [], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_Modal__init_), "$createModal", $rt_wrapFunction0(clcu_Modal_createModal), "$setupEventHandlers", $rt_wrapFunction0(clcu_Modal_setupEventHandlers), "$open", $rt_wrapFunction0(clcu_Modal_open), "$close", $rt_wrapFunction0(clcu_Modal_close)],
+clcs_UndoTreeRepository$save$lambda$_1_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_96", $rt_wrapFunction2(clcs_UndoTreeRepository$save$lambda$_1_0__init_), "$apply0", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_0_apply0), "$apply", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_UndoTreeRepository$save$lambda$_1_0_apply$exported$0)],
+clcs_AttachmentRepository$save$lambda$_1_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_95", $rt_wrapFunction2(clcs_AttachmentRepository$save$lambda$_1_0__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_0_apply0), "$apply", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_0_apply$exported$0)],
+jur_NonCapJointSet, "NonCapJointSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_NonCapJointSet__init_), "$matches", $rt_wrapFunction3(jur_NonCapJointSet_matches), "$getName", $rt_wrapFunction0(jur_NonCapJointSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_NonCapJointSet_hasConsumed)],
+jur_AtomicJointSet, "AtomicJointSet", 9, jur_NonCapJointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_AtomicJointSet__init_), "$matches", $rt_wrapFunction3(jur_AtomicJointSet_matches), "$setNext", $rt_wrapFunction1(jur_AtomicJointSet_setNext), "$getName", $rt_wrapFunction0(jur_AtomicJointSet_getName)],
+jur_PositiveLookAhead, "PositiveLookAhead", 9, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_PositiveLookAhead__init_), "$matches", $rt_wrapFunction3(jur_PositiveLookAhead_matches), "$hasConsumed", $rt_wrapFunction1(jur_PositiveLookAhead_hasConsumed), "$getName", $rt_wrapFunction0(jur_PositiveLookAhead_getName)],
+clcs_AttachmentRepository$save$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$save$lambda$_1_1_apply$exported$0)],
+jur_NegativeLookAhead, "NegativeLookAhead", 9, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_NegativeLookAhead__init_), "$matches", $rt_wrapFunction3(jur_NegativeLookAhead_matches), "$hasConsumed", $rt_wrapFunction1(jur_NegativeLookAhead_hasConsumed), "$getName", $rt_wrapFunction0(jur_NegativeLookAhead_getName)],
 jlr_Array, 0, jl_Object, [], 4, 3, 0, 0, 0,
+clcs_NoteRepository$get$lambda$_4_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_104", $rt_wrapFunction4(clcs_NoteRepository$get$lambda$_4_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_0_apply$exported$0)],
 clcu_TreeOperations$FileContentCallback, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clcs_NoteRepository$get$lambda$_4_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_4_1_apply$exported$0)],
 otcit_DoubleAnalyzer$Result, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otcit_DoubleAnalyzer$Result__init_0)],
 jur_AbstractCharClass$LazyJavaDigit, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDigit_computeValue)],
 jl_Iterable, 0, jl_Object, [], 3, 3, 0, 0, 0,
 ju_Collection, 0, jl_Object, [jl_Iterable], 3, 3, 0, 0, 0,
-ju_AbstractCollection, 0, jl_Object, [ju_Collection], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractCollection__init_), "$isEmpty", $rt_wrapFunction0(ju_AbstractCollection_isEmpty), "$toArray", $rt_wrapFunction1(ju_AbstractCollection_toArray), "$remove1", $rt_wrapFunction1(ju_AbstractCollection_remove), "$toString", $rt_wrapFunction0(ju_AbstractCollection_toString)],
+ju_AbstractCollection, 0, jl_Object, [ju_Collection], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractCollection__init_), "$isEmpty", $rt_wrapFunction0(ju_AbstractCollection_isEmpty), "$contains0", $rt_wrapFunction1(ju_AbstractCollection_contains), "$toArray", $rt_wrapFunction1(ju_AbstractCollection_toArray), "$remove1", $rt_wrapFunction1(ju_AbstractCollection_remove), "$toString", $rt_wrapFunction0(ju_AbstractCollection_toString)],
 otci_IntegerUtil, 0, jl_Object, [], 4, 3, 0, 0, 0,
-jur_LeafQuantifierSet, "LeafQuantifierSet", 7, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_LeafQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_LeafQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_LeafQuantifierSet_getName)],
-jur_AltQuantifierSet, "AltQuantifierSet", 7, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_AltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_AltQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltQuantifierSet_setNext)],
-jur_PossessiveAltQuantifierSet, "PossessiveAltQuantifierSet", 7, jur_AltQuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_PossessiveAltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveAltQuantifierSet_matches)],
+jur_LeafQuantifierSet, "LeafQuantifierSet", 9, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_LeafQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_LeafQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_LeafQuantifierSet_getName)],
+jur_AltQuantifierSet, "AltQuantifierSet", 9, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_AltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_AltQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltQuantifierSet_setNext)],
+jur_PossessiveAltQuantifierSet, "PossessiveAltQuantifierSet", 9, jur_AltQuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_PossessiveAltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveAltQuantifierSet_matches)],
 otjc_JSObjects, 0, jl_Object, [], 4, 3, 0, 0, 0,
-otji_JS, 0, jl_Object, [], 4, 0, 0, 0, 0,
-otjc_JSFinalizationRegistryConsumer, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0__init_), "$handleEvent", $rt_wrapFunction1(clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0_handleEvent$exported$0)],
+otji_JS, 0, jl_Object, [], 4, 0, 0, 0, 0]);
+$rt_metadata([otjc_JSFinalizationRegistryConsumer, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 otji_JSWrapper$_clinit_$lambda$_33_0, 0, jl_Object, [otjc_JSFinalizationRegistryConsumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otji_JSWrapper$_clinit_$lambda$_33_0__init_), "$accept0", $rt_wrapFunction1(otji_JSWrapper$_clinit_$lambda$_33_0_accept), "$accept$exported$0", $rt_wrapFunction1(otji_JSWrapper$_clinit_$lambda$_33_0_accept$exported$0)],
-jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1, "AbstractCharClass$LazyJavaUnicodeIdentifierStart$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_73", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1_contains)],
+jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1, "AbstractCharClass$LazyJavaUnicodeIdentifierStart$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_79", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart$1_contains)],
 clcu_TreeView$ClickHandler, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcu_TreeView$createNodeElement$lambda$_8_0, 0, jl_Object, [clcu_TreeView$ClickHandler], 0, 3, 0, 0, ["$_init_40", $rt_wrapFunction2(clcu_TreeView$createNodeElement$lambda$_8_0__init_), "$onClick", $rt_wrapFunction0(clcu_TreeView$createNodeElement$lambda$_8_0_onClick), "$onClick$exported$0", $rt_wrapFunction0(clcu_TreeView$createNodeElement$lambda$_8_0_onClick$exported$0)],
+clcu_TreeView$createNodeElement$lambda$_8_0, 0, jl_Object, [clcu_TreeView$ClickHandler], 0, 3, 0, 0, ["$_init_44", $rt_wrapFunction2(clcu_TreeView$createNodeElement$lambda$_8_0__init_), "$onClick", $rt_wrapFunction0(clcu_TreeView$createNodeElement$lambda$_8_0_onClick), "$onClick$exported$0", $rt_wrapFunction0(clcu_TreeView$createNodeElement$lambda$_8_0_onClick$exported$0)],
 otciu_UnicodeHelper, 0, jl_Object, [], 4, 3, 0, 0, 0,
 clcu_TreeView$ContextMenuHandler, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcu_TreeView$createNodeElement$lambda$_8_1, 0, jl_Object, [clcu_TreeView$ContextMenuHandler], 0, 3, 0, 0, ["$_init_40", $rt_wrapFunction2(clcu_TreeView$createNodeElement$lambda$_8_1__init_), "$onContextMenu", $rt_wrapFunction1(clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu), "$onContextMenu$exported$0", $rt_wrapFunction1(clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu$exported$0)],
+clcu_TreeView$createNodeElement$lambda$_8_1, 0, jl_Object, [clcu_TreeView$ContextMenuHandler], 0, 3, 0, 0, ["$_init_44", $rt_wrapFunction2(clcu_TreeView$createNodeElement$lambda$_8_1__init_), "$onContextMenu", $rt_wrapFunction1(clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu), "$onContextMenu$exported$0", $rt_wrapFunction1(clcu_TreeView$createNodeElement$lambda$_8_1_onContextMenu$exported$0)],
 ju_Objects, 0, jl_Object, [], 4, 3, 0, 0, 0,
 otjc_JSUndefined, 0, jl_Object, [otj_JSObject], 0, 3, 0, 0, 0,
 jur_AbstractCharClass$LazyAlnum, 0, jur_AbstractCharClass$LazyAlpha, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyAlnum__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyAlnum_computeValue)],
 jur_AbstractCharClass$LazyGraph, 0, jur_AbstractCharClass$LazyAlnum, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyGraph__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyGraph_computeValue)],
-jur_AbstractCharClass$LazyPrint, 0, jur_AbstractCharClass$LazyGraph, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyPrint__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyPrint_computeValue)]]);
-$rt_metadata([jur_AbstractCharClass$LazyJavaSpaceChar, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaSpaceChar__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaSpaceChar_computeValue)],
-jur_PositiveLookBehind, "PositiveLookBehind", 7, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_PositiveLookBehind__init_), "$matches", $rt_wrapFunction3(jur_PositiveLookBehind_matches), "$hasConsumed", $rt_wrapFunction1(jur_PositiveLookBehind_hasConsumed), "$getName", $rt_wrapFunction0(jur_PositiveLookBehind_getName)],
-jur_SequenceSet, "SequenceSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_58", $rt_wrapFunction1(jur_SequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_SequenceSet_accepts), "$find", $rt_wrapFunction3(jur_SequenceSet_find), "$findBack", $rt_wrapFunction4(jur_SequenceSet_findBack), "$getName", $rt_wrapFunction0(jur_SequenceSet_getName), "$first", $rt_wrapFunction1(jur_SequenceSet_first), "$indexOf", $rt_wrapFunction3(jur_SequenceSet_indexOf), "$lastIndexOf0", $rt_wrapFunction3(jur_SequenceSet_lastIndexOf),
+jur_AbstractCharClass$LazyPrint, 0, jur_AbstractCharClass$LazyGraph, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyPrint__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyPrint_computeValue)],
+jur_AbstractCharClass$LazyJavaSpaceChar, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaSpaceChar__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaSpaceChar_computeValue)],
+jur_PositiveLookBehind, "PositiveLookBehind", 9, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_PositiveLookBehind__init_), "$matches", $rt_wrapFunction3(jur_PositiveLookBehind_matches), "$hasConsumed", $rt_wrapFunction1(jur_PositiveLookBehind_hasConsumed), "$getName", $rt_wrapFunction0(jur_PositiveLookBehind_getName)],
+jur_SequenceSet, "SequenceSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_62", $rt_wrapFunction1(jur_SequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_SequenceSet_accepts), "$find", $rt_wrapFunction3(jur_SequenceSet_find), "$findBack", $rt_wrapFunction4(jur_SequenceSet_findBack), "$getName", $rt_wrapFunction0(jur_SequenceSet_getName), "$first", $rt_wrapFunction1(jur_SequenceSet_first), "$indexOf", $rt_wrapFunction3(jur_SequenceSet_indexOf), "$lastIndexOf0", $rt_wrapFunction3(jur_SequenceSet_lastIndexOf),
 "$startsWith", $rt_wrapFunction2(jur_SequenceSet_startsWith)],
 ju_Comparator, 0, jl_Object, [], 3, 3, 0, 0, 0,
 ju_Comparator$NaturalOrder, 0, jl_Object, [ju_Comparator], 0, 3, 0, ju_Comparator$NaturalOrder_$callClinit, ["$_init_", $rt_wrapFunction0(ju_Comparator$NaturalOrder__init_), "$compare", $rt_wrapFunction2(ju_Comparator$NaturalOrder_compare)],
 jl_ArrayStoreException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_ArrayStoreException__init_0)],
 ju_SequencedCollection, 0, jl_Object, [ju_Collection], 3, 3, 0, 0, 0,
-jur_AltGroupQuantifierSet, "AltGroupQuantifierSet", 7, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_AltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_AltGroupQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltGroupQuantifierSet_setNext)],
+jur_AltGroupQuantifierSet, "AltGroupQuantifierSet", 9, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_AltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_AltGroupQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_AltGroupQuantifierSet_setNext)],
 jur_MatchResult, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jur_MatchResultImpl, 0, jl_Object, [jur_MatchResult], 0, 0, 0, 0, ["$_init_104", function(var_1, var_2, var_3, var_4, var_5, var_6) { jur_MatchResultImpl__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$setConsumed", $rt_wrapFunction2(jur_MatchResultImpl_setConsumed), "$getConsumed", $rt_wrapFunction1(jur_MatchResultImpl_getConsumed), "$end0", $rt_wrapFunction0(jur_MatchResultImpl_end), "$end", $rt_wrapFunction1(jur_MatchResultImpl_end0), "$setStart", $rt_wrapFunction2(jur_MatchResultImpl_setStart),
+jur_MatchResultImpl, 0, jl_Object, [jur_MatchResult], 0, 0, 0, 0, ["$_init_115", function(var_1, var_2, var_3, var_4, var_5, var_6) { jur_MatchResultImpl__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$setConsumed", $rt_wrapFunction2(jur_MatchResultImpl_setConsumed), "$getConsumed", $rt_wrapFunction1(jur_MatchResultImpl_getConsumed), "$end0", $rt_wrapFunction0(jur_MatchResultImpl_end), "$end", $rt_wrapFunction1(jur_MatchResultImpl_end0), "$setStart", $rt_wrapFunction2(jur_MatchResultImpl_setStart),
 "$setEnd", $rt_wrapFunction2(jur_MatchResultImpl_setEnd), "$getStart", $rt_wrapFunction1(jur_MatchResultImpl_getStart), "$getEnd", $rt_wrapFunction1(jur_MatchResultImpl_getEnd), "$group", $rt_wrapFunction1(jur_MatchResultImpl_group), "$getGroupNoCheck", $rt_wrapFunction1(jur_MatchResultImpl_getGroupNoCheck), "$start0", $rt_wrapFunction0(jur_MatchResultImpl_start0), "$start", $rt_wrapFunction1(jur_MatchResultImpl_start), "$finalizeMatch", $rt_wrapFunction0(jur_MatchResultImpl_finalizeMatch), "$getEnterCounter",
 $rt_wrapFunction1(jur_MatchResultImpl_getEnterCounter), "$setEnterCounter", $rt_wrapFunction2(jur_MatchResultImpl_setEnterCounter), "$setValid", $rt_wrapFunction0(jur_MatchResultImpl_setValid), "$isValid", $rt_wrapFunction0(jur_MatchResultImpl_isValid), "$reset", $rt_wrapFunction3(jur_MatchResultImpl_reset0), "$reset1", $rt_wrapFunction0(jur_MatchResultImpl_reset), "$setStartIndex", $rt_wrapFunction1(jur_MatchResultImpl_setStartIndex), "$getLeftBound", $rt_wrapFunction0(jur_MatchResultImpl_getLeftBound), "$getRightBound",
 $rt_wrapFunction0(jur_MatchResultImpl_getRightBound), "$setMode", $rt_wrapFunction1(jur_MatchResultImpl_setMode), "$mode", $rt_wrapFunction0(jur_MatchResultImpl_mode), "$useAnchoringBounds", $rt_wrapFunction1(jur_MatchResultImpl_useAnchoringBounds), "$hasAnchoringBounds", $rt_wrapFunction0(jur_MatchResultImpl_hasAnchoringBounds), "$hasTransparentBounds", $rt_wrapFunction0(jur_MatchResultImpl_hasTransparentBounds), "$getPreviousMatchEnd", $rt_wrapFunction0(jur_MatchResultImpl_getPreviousMatchEnd)],
-jur_UCIRangeSet, "UCIRangeSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction1(jur_UCIRangeSet__init_0), "$accepts", $rt_wrapFunction2(jur_UCIRangeSet_accepts), "$getName", $rt_wrapFunction0(jur_UCIRangeSet_getName)],
-clcs_NoteRepository$get$lambda$_3_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_95", $rt_wrapFunction4(clcs_NoteRepository$get$lambda$_3_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_0_apply$exported$0)],
-clcs_NoteRepository$get$lambda$_3_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$get$lambda$_3_1_apply$exported$0)],
-clcs_SettingsRepository$get$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1_apply$exported$0)],
-clcs_SettingsRepository$get$lambda$_1_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_85", $rt_wrapFunction2(clcs_SettingsRepository$get$lambda$_1_0__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply0), "$apply", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply$exported$0)],
-clcu_TreeView$handleContextMenu$lambda$_11_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_0__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_0_run)],
+jur_UCIRangeSet, "UCIRangeSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_70", $rt_wrapFunction1(jur_UCIRangeSet__init_0), "$accepts", $rt_wrapFunction2(jur_UCIRangeSet_accepts), "$getName", $rt_wrapFunction0(jur_UCIRangeSet_getName)],
+ji_FilterOutputStream, 0, ji_OutputStream, [], 0, 3, 0, 0, ["$_init_34", $rt_wrapFunction1(ji_FilterOutputStream__init_)],
+ji_PrintStream, 0, ji_FilterOutputStream, [jl_Appendable], 0, 3, 0, 0, ["$_init_35", $rt_wrapFunction2(ji_PrintStream__init_0), "$_init_34", $rt_wrapFunction1(ji_PrintStream__init_)],
+otcic_JsConsolePrintStream, 0, ji_PrintStream, [], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otcic_JsConsolePrintStream__init_), "$println", $rt_wrapFunction1(otcic_JsConsolePrintStream_println)],
+otcic_JSStdoutPrintStream, 0, otcic_JsConsolePrintStream, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otcic_JSStdoutPrintStream__init_), "$print", $rt_wrapFunction1(otcic_JSStdoutPrintStream_print)],
+clcs_SettingsRepository$get$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_1_apply$exported$0)],
+clcs_SettingsRepository$get$lambda$_1_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_91", $rt_wrapFunction2(clcs_SettingsRepository$get$lambda$_1_0__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply0), "$apply", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$get$lambda$_1_0_apply$exported$0)],
+clcu_TreeView$handleContextMenu$lambda$_11_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_0__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_0_run)],
 juf_Function, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1, "AbstractCharClass$LazyJavaJavaIdentifierPart$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_33", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1_contains)],
-clcu_TreeView$handleContextMenu$lambda$_11_4, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_4__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_4_run)],
-clcu_TreeView$handleContextMenu$lambda$_11_3, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_3__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_3_run)],
-clcu_TreeView$handleContextMenu$lambda$_11_2, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_2__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_2_run)],
-clcu_TreeView$handleContextMenu$lambda$_11_1, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_1__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_1_run)],
+jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1, "AbstractCharClass$LazyJavaJavaIdentifierPart$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_37", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierPart$1_contains)],
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1__init_), "$accept0", $rt_wrapFunction1(clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1_accept0), "$accept", $rt_wrapFunction1(clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_1_accept)],
+clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_112", $rt_wrapFunction1(clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0__init_), "$run", $rt_wrapFunction0(clcu_AttachmentPanel$lambda$handleUpload$7$lambda$_22_0_run)],
+clcu_TreeView$handleContextMenu$lambda$_11_4, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_4__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_4_run)],
+clcu_TreeView$handleContextMenu$lambda$_11_3, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_3__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_3_run)],
+clcu_TreeView$handleContextMenu$lambda$_11_2, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_2__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_2_run)],
+clcu_TreeView$handleContextMenu$lambda$_11_1, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_1__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_1_run)],
 otp_Platform, 0, jl_Object, [], 4, 3, 0, 0, 0,
-clcu_TreeView$handleContextMenu$lambda$_11_6, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_6__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_6_run)],
-clcu_TreeView$handleContextMenu$lambda$_11_5, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_5__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_5_run)],
-jl_Boolean, 0, jl_Object, [ji_Serializable, jl_Comparable], 0, 3, 0, jl_Boolean_$callClinit, ["$_init_32", $rt_wrapFunction1(jl_Boolean__init_0), "$toString", $rt_wrapFunction0(jl_Boolean_toString0)],
+jnc_Charset, 0, jl_Object, [jl_Comparable], 1, 3, 0, 0, ["$_init_53", $rt_wrapFunction2(jnc_Charset__init_)],
+clcu_TreeView$handleContextMenu$lambda$_11_6, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_6__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_6_run)],
+clcu_TreeView$handleContextMenu$lambda$_11_5, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeView$handleContextMenu$lambda$_11_5__init_), "$run", $rt_wrapFunction0(clcu_TreeView$handleContextMenu$lambda$_11_5_run)],
+jl_Boolean, 0, jl_Object, [ji_Serializable, jl_Comparable], 0, 3, 0, jl_Boolean_$callClinit, ["$_init_36", $rt_wrapFunction1(jl_Boolean__init_0), "$toString", $rt_wrapFunction0(jl_Boolean_toString0)],
+jl_IllegalArgumentException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_IllegalArgumentException__init_1), "$_init_1", $rt_wrapFunction1(jl_IllegalArgumentException__init_)],
+jnc_IllegalCharsetNameException, 0, jl_IllegalArgumentException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(jnc_IllegalCharsetNameException__init_0)],
 otji_JSWrapper$_clinit_$lambda$_33_1, 0, jl_Object, [otjc_JSFinalizationRegistryConsumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otji_JSWrapper$_clinit_$lambda$_33_1__init_), "$accept0", $rt_wrapFunction1(otji_JSWrapper$_clinit_$lambda$_33_1_accept), "$accept$exported$0", $rt_wrapFunction1(otji_JSWrapper$_clinit_$lambda$_33_1_accept$exported$0)],
 ju_NoSuchElementException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_NoSuchElementException__init_0)],
-clcu_StatusBar, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_StatusBar__init_), "$initialize", $rt_wrapFunction0(clcu_StatusBar_initialize), "$setTitle", $rt_wrapFunction1(clcu_StatusBar_setTitle), "$setSaving", $rt_wrapFunction0(clcu_StatusBar_setSaving), "$setSaved", $rt_wrapFunction0(clcu_StatusBar_setSaved), "$setReady", $rt_wrapFunction0(clcu_StatusBar_setReady), "$setError", $rt_wrapFunction1(clcu_StatusBar_setError)],
-jt_DecimalFormat$Constants, 0, jl_Object, [], 0, 0, 0, jt_DecimalFormat$Constants_$callClinit, 0,
-jur_NegativeLookBehind, "NegativeLookBehind", 7, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_24", $rt_wrapFunction2(jur_NegativeLookBehind__init_), "$matches", $rt_wrapFunction3(jur_NegativeLookBehind_matches), "$hasConsumed", $rt_wrapFunction1(jur_NegativeLookBehind_hasConsumed), "$getName", $rt_wrapFunction0(jur_NegativeLookBehind_getName)],
-jur_BackReferenceSet, "BackReferenceSet", 7, jur_CIBackReferenceSet, [], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction2(jur_BackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_BackReferenceSet_matches), "$find", $rt_wrapFunction3(jur_BackReferenceSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferenceSet_findBack), "$first", $rt_wrapFunction1(jur_BackReferenceSet_first), "$getName", $rt_wrapFunction0(jur_BackReferenceSet_getName)],
-jur_DotQuantifierSet, "DotQuantifierSet", 7, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_62", $rt_wrapFunction4(jur_DotQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_DotQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_DotQuantifierSet_find), "$getName", $rt_wrapFunction0(jur_DotQuantifierSet_getName)],
+clcu_StatusBar, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_StatusBar__init_), "$setTitle", $rt_wrapFunction1(clcu_StatusBar_setTitle), "$setSaving", $rt_wrapFunction0(clcu_StatusBar_setSaving), "$setReady", $rt_wrapFunction0(clcu_StatusBar_setReady), "$setError", $rt_wrapFunction1(clcu_StatusBar_setError)],
+jt_DecimalFormat$Constants, 0, jl_Object, [], 0, 0, 0, jt_DecimalFormat$Constants_$callClinit, 0]);
+$rt_metadata([jur_NegativeLookBehind, "NegativeLookBehind", 9, jur_AtomicJointSet, [], 0, 0, 0, 0, ["$_init_26", $rt_wrapFunction2(jur_NegativeLookBehind__init_), "$matches", $rt_wrapFunction3(jur_NegativeLookBehind_matches), "$hasConsumed", $rt_wrapFunction1(jur_NegativeLookBehind_hasConsumed), "$getName", $rt_wrapFunction0(jur_NegativeLookBehind_getName)],
+jur_BackReferenceSet, "BackReferenceSet", 9, jur_CIBackReferenceSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction2(jur_BackReferenceSet__init_), "$matches", $rt_wrapFunction3(jur_BackReferenceSet_matches), "$find", $rt_wrapFunction3(jur_BackReferenceSet_find), "$findBack", $rt_wrapFunction4(jur_BackReferenceSet_findBack), "$first", $rt_wrapFunction1(jur_BackReferenceSet_first), "$getName", $rt_wrapFunction0(jur_BackReferenceSet_getName)],
+jur_DotQuantifierSet, "DotQuantifierSet", 9, jur_QuantifierSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction4(jur_DotQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_DotQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_DotQuantifierSet_find), "$getName", $rt_wrapFunction0(jur_DotQuantifierSet_getName)],
 jur_AbstractCharClass$LazyJavaJavaIdentifierPart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaJavaIdentifierPart__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaJavaIdentifierPart_computeValue)],
-jl_IllegalArgumentException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_IllegalArgumentException__init_1), "$_init_1", $rt_wrapFunction1(jl_IllegalArgumentException__init_)],
 ju_IllegalFormatException, 0, jl_IllegalArgumentException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(ju_IllegalFormatException__init_)],
 ju_UnknownFormatConversionException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(ju_UnknownFormatConversionException__init_0)],
 jt_NumberFormat, 0, jt_Format, [], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jt_NumberFormat__init_), "$getCurrency", $rt_wrapFunction0(jt_NumberFormat_getCurrency), "$format", $rt_wrapFunction3(jt_NumberFormat_format), "$getMaximumFractionDigits", $rt_wrapFunction0(jt_NumberFormat_getMaximumFractionDigits), "$getMaximumIntegerDigits", $rt_wrapFunction0(jt_NumberFormat_getMaximumIntegerDigits), "$getMinimumFractionDigits", $rt_wrapFunction0(jt_NumberFormat_getMinimumFractionDigits), "$getMinimumIntegerDigits",
 $rt_wrapFunction0(jt_NumberFormat_getMinimumIntegerDigits), "$isGroupingUsed", $rt_wrapFunction0(jt_NumberFormat_isGroupingUsed), "$setGroupingUsed", $rt_wrapFunction1(jt_NumberFormat_setGroupingUsed), "$setMaximumFractionDigits", $rt_wrapFunction1(jt_NumberFormat_setMaximumFractionDigits), "$setMaximumIntegerDigits", $rt_wrapFunction1(jt_NumberFormat_setMaximumIntegerDigits), "$setMinimumFractionDigits", $rt_wrapFunction1(jt_NumberFormat_setMinimumFractionDigits), "$setMinimumIntegerDigits", $rt_wrapFunction1(jt_NumberFormat_setMinimumIntegerDigits),
 "$getRoundingMode", $rt_wrapFunction0(jt_NumberFormat_getRoundingMode)],
-jt_DecimalFormat, 0, jt_NumberFormat, [], 0, 3, 0, jt_DecimalFormat_$callClinit, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat__init_1), "$_init_1", $rt_wrapFunction1(jt_DecimalFormat__init_0), "$_init_34", $rt_wrapFunction2(jt_DecimalFormat__init_), "$applyPattern", $rt_wrapFunction1(jt_DecimalFormat_applyPattern), "$setDecimalFormatSymbols", $rt_wrapFunction1(jt_DecimalFormat_setDecimalFormatSymbols), "$setPositivePrefix", $rt_wrapFunction1(jt_DecimalFormat_setPositivePrefix), "$setNegativePrefix", $rt_wrapFunction1(jt_DecimalFormat_setNegativePrefix),
+jt_DecimalFormat, 0, jt_NumberFormat, [], 0, 3, 0, jt_DecimalFormat_$callClinit, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat__init_1), "$_init_1", $rt_wrapFunction1(jt_DecimalFormat__init_0), "$_init_38", $rt_wrapFunction2(jt_DecimalFormat__init_), "$applyPattern", $rt_wrapFunction1(jt_DecimalFormat_applyPattern), "$setDecimalFormatSymbols", $rt_wrapFunction1(jt_DecimalFormat_setDecimalFormatSymbols), "$setPositivePrefix", $rt_wrapFunction1(jt_DecimalFormat_setPositivePrefix), "$setNegativePrefix", $rt_wrapFunction1(jt_DecimalFormat_setNegativePrefix),
 "$setNegativeSuffix", $rt_wrapFunction1(jt_DecimalFormat_setNegativeSuffix), "$setMultiplier", $rt_wrapFunction1(jt_DecimalFormat_setMultiplier), "$getGroupingSize", $rt_wrapFunction0(jt_DecimalFormat_getGroupingSize), "$setGroupingSize", $rt_wrapFunction1(jt_DecimalFormat_setGroupingSize), "$isDecimalSeparatorAlwaysShown", $rt_wrapFunction0(jt_DecimalFormat_isDecimalSeparatorAlwaysShown), "$setDecimalSeparatorAlwaysShown", $rt_wrapFunction1(jt_DecimalFormat_setDecimalSeparatorAlwaysShown), "$format", $rt_wrapFunction3(jt_DecimalFormat_format3),
 "$format1", $rt_wrapFunction3(jt_DecimalFormat_format2), "$format0", $rt_wrapFunction3(jt_DecimalFormat_format1)],
 jt_DecimalFormat$FormatField, 0, jl_Object, [], 3, 0, 0, 0, 0,
-jt_DecimalFormat$PerMillField, "DecimalFormat$PerMillField", 8, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$PerMillField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$PerMillField_render)],
+jt_DecimalFormat$PerMillField, "DecimalFormat$PerMillField", 10, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$PerMillField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$PerMillField_render), "$equals", $rt_wrapFunction1(jt_DecimalFormat$PerMillField_equals)],
 clcic_EditorView, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 ju_IllegalFormatCodePointException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_0", $rt_wrapFunction1(ju_IllegalFormatCodePointException__init_)],
-ju_HashMap$AbstractMapIterator, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_38", $rt_wrapFunction1(ju_HashMap$AbstractMapIterator__init_), "$hasNext", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_hasNext), "$checkConcurrentMod", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_checkConcurrentMod), "$makeNext", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_makeNext)],
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0_accept0), "$accept1", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_0_accept)],
+ju_HashMap$AbstractMapIterator, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_42", $rt_wrapFunction1(ju_HashMap$AbstractMapIterator__init_), "$hasNext", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_hasNext), "$checkConcurrentMod", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_checkConcurrentMod), "$makeNext", $rt_wrapFunction0(ju_HashMap$AbstractMapIterator_makeNext)],
 ju_Iterator, 0, jl_Object, [], 3, 3, 0, 0, 0,
-ju_HashMap$ValueIterator, 0, ju_HashMap$AbstractMapIterator, [ju_Iterator], 0, 0, 0, 0, ["$_init_38", $rt_wrapFunction1(ju_HashMap$ValueIterator__init_), "$next", $rt_wrapFunction0(ju_HashMap$ValueIterator_next)],
-jur_UnifiedQuantifierSet, "UnifiedQuantifierSet", 7, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_61", $rt_wrapFunction1(jur_UnifiedQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_UnifiedQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_UnifiedQuantifierSet_find)],
+ju_HashMap$ValueIterator, 0, ju_HashMap$AbstractMapIterator, [ju_Iterator], 0, 0, 0, 0, ["$_init_42", $rt_wrapFunction1(ju_HashMap$ValueIterator__init_), "$next", $rt_wrapFunction0(ju_HashMap$ValueIterator_next)],
+clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$8$lambda$_19_1_accept)],
+jur_UnifiedQuantifierSet, "UnifiedQuantifierSet", 9, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_65", $rt_wrapFunction1(jur_UnifiedQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_UnifiedQuantifierSet_matches), "$find", $rt_wrapFunction3(jur_UnifiedQuantifierSet_find)],
 jlr_AnnotatedElement, 0, jl_Object, [], 3, 3, 0, 0, 0,
 jlr_Type, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jl_Class, "Class", 9, jl_Object, [jlr_AnnotatedElement, jlr_Type], 0, 3, 0, 0, ["$toString", $rt_wrapFunction0(jl_Class_toString), "$getPlatformClass", $rt_wrapFunction0(jl_Class_getPlatformClass), "$isInstance0", $rt_wrapFunction1(jl_Class_isInstance), "$getName", $rt_wrapFunction0(jl_Class_getName), "$isPrimitive", $rt_wrapFunction0(jl_Class_isPrimitive), "$isInterface", $rt_wrapFunction0(jl_Class_isInterface), "$getComponentType", $rt_wrapFunction0(jl_Class_getComponentType)]]);
-$rt_metadata([ju_BitSet, 0, jl_Object, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_BitSet__init_0), "$_init_0", $rt_wrapFunction1(ju_BitSet__init_), "$set1", $rt_wrapFunction1(ju_BitSet_set0), "$set", $rt_wrapFunction2(ju_BitSet_set), "$clear0", $rt_wrapFunction1(ju_BitSet_clear0), "$clear1", $rt_wrapFunction2(ju_BitSet_clear), "$get2", $rt_wrapFunction1(ju_BitSet_get), "$nextSetBit", $rt_wrapFunction1(ju_BitSet_nextSetBit), "$nextClearBit", $rt_wrapFunction1(ju_BitSet_nextClearBit),
-"$intersects", $rt_wrapFunction1(ju_BitSet_intersects), "$and", $rt_wrapFunction1(ju_BitSet_and), "$andNot", $rt_wrapFunction1(ju_BitSet_andNot), "$or", $rt_wrapFunction1(ju_BitSet_or), "$xor", $rt_wrapFunction1(ju_BitSet_xor), "$isEmpty", $rt_wrapFunction0(ju_BitSet_isEmpty)],
-jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1, "AbstractCharClass$LazyJavaJavaIdentifierStart$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1_contains)],
+jl_Class, "Class", 11, jl_Object, [jlr_AnnotatedElement, jlr_Type], 0, 3, 0, 0, ["$toString", $rt_wrapFunction0(jl_Class_toString), "$getPlatformClass", $rt_wrapFunction0(jl_Class_getPlatformClass), "$isInstance0", $rt_wrapFunction1(jl_Class_isInstance), "$getName", $rt_wrapFunction0(jl_Class_getName), "$isPrimitive", $rt_wrapFunction0(jl_Class_isPrimitive), "$isInterface", $rt_wrapFunction0(jl_Class_isInterface), "$getComponentType", $rt_wrapFunction0(jl_Class_getComponentType), "$desiredAssertionStatus", $rt_wrapFunction0(jl_Class_desiredAssertionStatus)],
+ju_BitSet, 0, jl_Object, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_BitSet__init_0), "$_init_0", $rt_wrapFunction1(ju_BitSet__init_), "$set1", $rt_wrapFunction1(ju_BitSet_set0), "$set", $rt_wrapFunction2(ju_BitSet_set), "$clear0", $rt_wrapFunction1(ju_BitSet_clear0), "$clear1", $rt_wrapFunction2(ju_BitSet_clear), "$get2", $rt_wrapFunction1(ju_BitSet_get), "$nextSetBit", $rt_wrapFunction1(ju_BitSet_nextSetBit), "$nextClearBit", $rt_wrapFunction1(ju_BitSet_nextClearBit), "$intersects",
+$rt_wrapFunction1(ju_BitSet_intersects), "$and", $rt_wrapFunction1(ju_BitSet_and), "$andNot", $rt_wrapFunction1(ju_BitSet_andNot), "$or", $rt_wrapFunction1(ju_BitSet_or), "$xor", $rt_wrapFunction1(ju_BitSet_xor), "$isEmpty", $rt_wrapFunction0(ju_BitSet_isEmpty)],
+jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1, "AbstractCharClass$LazyJavaJavaIdentifierStart$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_88", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaJavaIdentifierStart$1_contains)],
 clcs_SettingsRepository$SettingJSO, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 jl_Float, 0, jl_Number, [jl_Comparable], 0, 3, 0, jl_Float_$callClinit, 0,
 ju_Arrays, 0, jl_Object, [], 0, 3, 0, 0, 0,
-jur_CharSet, "CharSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_60", $rt_wrapFunction1(jur_CharSet__init_0), "$charCount", $rt_wrapFunction0(jur_CharSet_charCount), "$accepts", $rt_wrapFunction2(jur_CharSet_accepts), "$find", $rt_wrapFunction3(jur_CharSet_find), "$findBack", $rt_wrapFunction4(jur_CharSet_findBack), "$getName", $rt_wrapFunction0(jur_CharSet_getName), "$getChar", $rt_wrapFunction0(jur_CharSet_getChar), "$first", $rt_wrapFunction1(jur_CharSet_first)],
-jur_CharClass$3, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_77", $rt_wrapFunction3(jur_CharClass$3__init_), "$contains", $rt_wrapFunction1(jur_CharClass$3_contains)],
-jur_CharClass$4, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$4__init_), "$contains", $rt_wrapFunction1(jur_CharClass$4_contains)],
-jur_CharClass$1, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_76", $rt_wrapFunction2(jur_CharClass$1__init_), "$contains", $rt_wrapFunction1(jur_CharClass$1_contains)],
-jur_CharClass$2, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_77", $rt_wrapFunction3(jur_CharClass$2__init_), "$contains", $rt_wrapFunction1(jur_CharClass$2_contains)],
-jur_CharClass$7, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_76", $rt_wrapFunction2(jur_CharClass$7__init_), "$contains", $rt_wrapFunction1(jur_CharClass$7_contains)],
+jur_CharSet, "CharSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_CharSet__init_0), "$charCount", $rt_wrapFunction0(jur_CharSet_charCount), "$accepts", $rt_wrapFunction2(jur_CharSet_accepts), "$find", $rt_wrapFunction3(jur_CharSet_find), "$findBack", $rt_wrapFunction4(jur_CharSet_findBack), "$getName", $rt_wrapFunction0(jur_CharSet_getName), "$getChar", $rt_wrapFunction0(jur_CharSet_getChar), "$first", $rt_wrapFunction1(jur_CharSet_first)],
+jur_CharClass$3, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_83", $rt_wrapFunction3(jur_CharClass$3__init_), "$contains", $rt_wrapFunction1(jur_CharClass$3_contains)],
+jur_CharClass$4, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$4__init_), "$contains", $rt_wrapFunction1(jur_CharClass$4_contains)],
+jur_CharClass$1, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction2(jur_CharClass$1__init_), "$contains", $rt_wrapFunction1(jur_CharClass$1_contains)],
+jur_CharClass$2, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_83", $rt_wrapFunction3(jur_CharClass$2__init_), "$contains", $rt_wrapFunction1(jur_CharClass$2_contains)],
+jur_CharClass$7, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction2(jur_CharClass$7__init_), "$contains", $rt_wrapFunction1(jur_CharClass$7_contains)],
 clcu_TreeView, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeView__init_), "$setTreeOperations", $rt_wrapFunction1(clcu_TreeView_setTreeOperations), "$setOnNoteSelected", $rt_wrapFunction1(clcu_TreeView_setOnNoteSelected), "$triggerNoteSelected", $rt_wrapFunction0(clcu_TreeView_triggerNoteSelected), "$getSelectedNoteId", $rt_wrapFunction0(clcu_TreeView_getSelectedNoteId), "$selectNote", $rt_wrapFunction1(clcu_TreeView_selectNote), "$render0", $rt_wrapFunction1(clcu_TreeView_render), "$findNote",
 $rt_wrapFunction2(clcu_TreeView_findNote), "$getParent", $rt_wrapFunction2(clcu_TreeView_getParent), "$getFirstChild", $rt_wrapFunction2(clcu_TreeView_getFirstChild), "$getVisibleNodesInOrder", $rt_wrapFunction1(clcu_TreeView_getVisibleNodesInOrder), "$expandToNode", $rt_wrapFunction2(clcu_TreeView_expandToNode), "$isExpanded", $rt_wrapFunction1(clcu_TreeView_isExpanded), "$toggleExpand", $rt_wrapFunction1(clcu_TreeView_toggleExpand)],
-jur_CharClass$8, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_78", $rt_wrapFunction3(jur_CharClass$8__init_), "$contains", $rt_wrapFunction1(jur_CharClass$8_contains)],
-jur_CharClass$5, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$5__init_), "$contains", $rt_wrapFunction1(jur_CharClass$5_contains)],
-jur_CharClass$6, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_76", $rt_wrapFunction2(jur_CharClass$6__init_), "$contains", $rt_wrapFunction1(jur_CharClass$6_contains)],
-jm_BigDecimal, 0, jl_Number, [jl_Comparable, ji_Serializable], 0, 3, 0, jm_BigDecimal_$callClinit, ["$_init_36", $rt_wrapFunction1(jm_BigDecimal__init_2), "$_init_37", $rt_wrapFunction2(jm_BigDecimal__init_0), "$multiply", $rt_wrapFunction1(jm_BigDecimal_multiply), "$signum", $rt_wrapFunction0(jm_BigDecimal_signum), "$scale", $rt_wrapFunction0(jm_BigDecimal_scale), "$precision", $rt_wrapFunction0(jm_BigDecimal_precision), "$unscaledValue", $rt_wrapFunction0(jm_BigDecimal_unscaledValue), "$compareTo0", $rt_wrapFunction1(jm_BigDecimal_compareTo)],
-jur_DotSet, "DotSet", 7, jur_JointSet, [], 4, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_DotSet__init_), "$matches", $rt_wrapFunction3(jur_DotSet_matches), "$getName", $rt_wrapFunction0(jur_DotSet_getName), "$setNext", $rt_wrapFunction1(jur_DotSet_setNext), "$getType", $rt_wrapFunction0(jur_DotSet_getType), "$hasConsumed", $rt_wrapFunction1(jur_DotSet_hasConsumed)],
-jur_CharClass$9, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_78", $rt_wrapFunction3(jur_CharClass$9__init_), "$contains", $rt_wrapFunction1(jur_CharClass$9_contains)],
+jur_CharClass$8, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_84", $rt_wrapFunction3(jur_CharClass$8__init_), "$contains", $rt_wrapFunction1(jur_CharClass$8_contains)],
+clcuc_Command, 0, jl_Object, [], 3, 3, 0, 0, ["$isEnabled", $rt_wrapFunction0(clcuc_Command_isEnabled)],
+clcuc_CommandRegistry$1, "CommandRegistry$1", 5, jl_Object, [clcuc_Command], 0, 0, 0, 0, ["$isEnabled", $rt_wrapFunction0(clcuc_Command_isEnabled), "$_init_76", $rt_wrapFunction1(clcuc_CommandRegistry$1__init_), "$getLabel", $rt_wrapFunction0(clcuc_CommandRegistry$1_getLabel), "$getDescription", $rt_wrapFunction0(clcuc_CommandRegistry$1_getDescription), "$getShortcut", $rt_wrapFunction0(clcuc_CommandRegistry$1_getShortcut), "$execute", $rt_wrapFunction0(clcuc_CommandRegistry$1_execute)],
+jur_CharClass$5, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$5__init_), "$contains", $rt_wrapFunction1(jur_CharClass$5_contains)],
+clcuc_CommandRegistry$2, "CommandRegistry$2", 5, jl_Object, [clcuc_Command], 0, 0, 0, 0, ["$isEnabled", $rt_wrapFunction0(clcuc_Command_isEnabled), "$_init_76", $rt_wrapFunction1(clcuc_CommandRegistry$2__init_), "$getLabel", $rt_wrapFunction0(clcuc_CommandRegistry$2_getLabel), "$getDescription", $rt_wrapFunction0(clcuc_CommandRegistry$2_getDescription), "$getShortcut", $rt_wrapFunction0(clcuc_CommandRegistry$2_getShortcut), "$execute", $rt_wrapFunction0(clcuc_CommandRegistry$2_execute)],
+jur_CharClass$6, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction2(jur_CharClass$6__init_), "$contains", $rt_wrapFunction1(jur_CharClass$6_contains)],
+jm_BigDecimal, 0, jl_Number, [jl_Comparable, ji_Serializable], 0, 3, 0, jm_BigDecimal_$callClinit, ["$_init_40", $rt_wrapFunction1(jm_BigDecimal__init_2), "$_init_41", $rt_wrapFunction2(jm_BigDecimal__init_0), "$multiply", $rt_wrapFunction1(jm_BigDecimal_multiply), "$signum", $rt_wrapFunction0(jm_BigDecimal_signum), "$scale", $rt_wrapFunction0(jm_BigDecimal_scale), "$precision", $rt_wrapFunction0(jm_BigDecimal_precision), "$unscaledValue", $rt_wrapFunction0(jm_BigDecimal_unscaledValue), "$compareTo0", $rt_wrapFunction1(jm_BigDecimal_compareTo)],
+jur_DotSet, "DotSet", 9, jur_JointSet, [], 4, 0, 0, 0, ["$_init_68", $rt_wrapFunction1(jur_DotSet__init_), "$matches", $rt_wrapFunction3(jur_DotSet_matches), "$getName", $rt_wrapFunction0(jur_DotSet_getName), "$setNext", $rt_wrapFunction1(jur_DotSet_setNext), "$getType", $rt_wrapFunction0(jur_DotSet_getType), "$hasConsumed", $rt_wrapFunction1(jur_DotSet_hasConsumed)],
+jur_CharClass$9, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_84", $rt_wrapFunction3(jur_CharClass$9__init_), "$contains", $rt_wrapFunction1(jur_CharClass$9_contains)],
 jl_Character, 0, jl_Object, [jl_Comparable], 0, 3, 0, jl_Character_$callClinit, 0,
-clcu_TreeOperations$deleteMultiple$lambda$_8_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_22", $rt_wrapFunction3(clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteMultiple$lambda$_8_0_run)],
-jur_CICharSet, "CICharSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_60", $rt_wrapFunction1(jur_CICharSet__init_0), "$accepts", $rt_wrapFunction2(jur_CICharSet_accepts), "$getName", $rt_wrapFunction0(jur_CICharSet_getName)],
-jur_SupplCharSet, "SupplCharSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_SupplCharSet__init_), "$accepts", $rt_wrapFunction2(jur_SupplCharSet_accepts), "$find", $rt_wrapFunction3(jur_SupplCharSet_find), "$findBack", $rt_wrapFunction4(jur_SupplCharSet_findBack), "$getName", $rt_wrapFunction0(jur_SupplCharSet_getName), "$getCodePoint", $rt_wrapFunction0(jur_SupplCharSet_getCodePoint), "$first", $rt_wrapFunction1(jur_SupplCharSet_first)],
-clcu_TreeOperations$deleteMultiple$lambda$_8_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_22", $rt_wrapFunction3(clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept)],
-clcii_IDBDatabase$UpgradeCallback, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcs_IndexedDBWrapper$initialize$lambda$_1_0, 0, jl_Object, [clcii_IDBDatabase$UpgradeCallback], 0, 3, 0, 0, ["$_init_117", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_0__init_), "$onUpgrade", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_0_onUpgrade), "$onUpgrade$exported$0", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_0_onUpgrade$exported$0)],
-clcs_IndexedDBWrapper$initialize$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_117", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply0), "$apply2", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_IndexedDBWrapper$initialize$lambda$_1_1_apply$exported$0)],
-jur_AbstractCharClass$LazyCategoryScope, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_13", $rt_wrapFunction2(jur_AbstractCharClass$LazyCategoryScope__init_1), "$_init_14", $rt_wrapFunction3(jur_AbstractCharClass$LazyCategoryScope__init_0), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyCategoryScope_computeValue)],
-jur_AbstractLineTerminator, 0, jl_Object, [], 1, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractLineTerminator__init_)],
-jur_AbstractCharClass$LazyJavaTitleCase$1, "AbstractCharClass$LazyJavaTitleCase$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_102", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1_contains)],
-jur_AbstractCharClass$LazyJavaMirrored$1, "AbstractCharClass$LazyJavaMirrored$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_111", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaMirrored$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaMirrored$1_contains)],
-clcic_Extensions$UpdateCallback, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clce_EditorManager$lambda$new$1$lambda$_11_0, 0, jl_Object, [clcic_Extensions$UpdateCallback], 0, 3, 0, 0, ["$_init_81", $rt_wrapFunction1(clce_EditorManager$lambda$new$1$lambda$_11_0__init_), "$onUpdate", $rt_wrapFunction0(clce_EditorManager$lambda$new$1$lambda$_11_0_onUpdate), "$onUpdate$exported$0", $rt_wrapFunction0(clce_EditorManager$lambda$new$1$lambda$_11_0_onUpdate$exported$0)],
-jur_AbstractCharClass$LazyJavaISOControl$1, "AbstractCharClass$LazyJavaISOControl$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_112", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaISOControl$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaISOControl$1_contains)],
-jur_UEOLSet, "UEOLSet", 7, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UEOLSet__init_), "$matches", $rt_wrapFunction3(jur_UEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UEOLSet_getName)],
-jur_UCICharSet, "UCICharSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_60", $rt_wrapFunction1(jur_UCICharSet__init_), "$accepts", $rt_wrapFunction2(jur_UCICharSet_accepts), "$getName", $rt_wrapFunction0(jur_UCICharSet_getName)],
-jur_AtomicFSet, "AtomicFSet", 7, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_AtomicFSet__init_), "$matches", $rt_wrapFunction3(jur_AtomicFSet_matches), "$getIndex", $rt_wrapFunction0(jur_AtomicFSet_getIndex), "$getName", $rt_wrapFunction0(jur_AtomicFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_AtomicFSet_hasConsumed)],
-jur_LowSurrogateCharSet, "LowSurrogateCharSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_60", $rt_wrapFunction1(jur_LowSurrogateCharSet__init_), "$setNext", $rt_wrapFunction1(jur_LowSurrogateCharSet_setNext), "$matches", $rt_wrapFunction3(jur_LowSurrogateCharSet_matches), "$find", $rt_wrapFunction3(jur_LowSurrogateCharSet_find), "$findBack", $rt_wrapFunction4(jur_LowSurrogateCharSet_findBack), "$getName", $rt_wrapFunction0(jur_LowSurrogateCharSet_getName), "$first", $rt_wrapFunction1(jur_LowSurrogateCharSet_first),
+clcu_TreeOperations$deleteMultiple$lambda$_8_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction3(clcu_TreeOperations$deleteMultiple$lambda$_8_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteMultiple$lambda$_8_0_run)],
+jur_CICharSet, "CICharSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_CICharSet__init_0), "$accepts", $rt_wrapFunction2(jur_CICharSet_accepts), "$getName", $rt_wrapFunction0(jur_CICharSet_getName)],
+jur_SupplCharSet, "SupplCharSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_SupplCharSet__init_), "$accepts", $rt_wrapFunction2(jur_SupplCharSet_accepts), "$find", $rt_wrapFunction3(jur_SupplCharSet_find), "$findBack", $rt_wrapFunction4(jur_SupplCharSet_findBack), "$getName", $rt_wrapFunction0(jur_SupplCharSet_getName), "$getCodePoint", $rt_wrapFunction0(jur_SupplCharSet_getCodePoint), "$first", $rt_wrapFunction1(jur_SupplCharSet_first)],
+clcu_TreeOperations$deleteMultiple$lambda$_8_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction3(clcu_TreeOperations$deleteMultiple$lambda$_8_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$deleteMultiple$lambda$_8_1_accept)],
+jur_AbstractCharClass$LazyCategoryScope, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_14", $rt_wrapFunction2(jur_AbstractCharClass$LazyCategoryScope__init_1), "$_init_15", $rt_wrapFunction3(jur_AbstractCharClass$LazyCategoryScope__init_0), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyCategoryScope_computeValue)],
+clcu_AttachmentPanel$handleDelete$lambda$_6_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_112", $rt_wrapFunction1(clcu_AttachmentPanel$handleDelete$lambda$_6_0__init_), "$run", $rt_wrapFunction0(clcu_AttachmentPanel$handleDelete$lambda$_6_0_run)],
+clcu_AttachmentPanel$handleDelete$lambda$_6_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AttachmentPanel$handleDelete$lambda$_6_1__init_), "$accept0", $rt_wrapFunction1(clcu_AttachmentPanel$handleDelete$lambda$_6_1_accept0), "$accept", $rt_wrapFunction1(clcu_AttachmentPanel$handleDelete$lambda$_6_1_accept)]]);
+$rt_metadata([jur_AbstractLineTerminator, 0, jl_Object, [], 1, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractLineTerminator__init_)],
+jur_AbstractCharClass$LazyJavaTitleCase$1, "AbstractCharClass$LazyJavaTitleCase$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_111", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1_contains)],
+jur_AbstractCharClass$LazyJavaMirrored$1, "AbstractCharClass$LazyJavaMirrored$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_122", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaMirrored$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaMirrored$1_contains)],
+clcu_AttachmentPanel$FileUploadCallback, 0, jl_Object, [otj_JSObject], 3, 0, 0, 0, 0,
+clcu_AttachmentPanel$handleUpload$lambda$_5_0, 0, jl_Object, [clcu_AttachmentPanel$FileUploadCallback], 0, 3, 0, 0, ["$_init_112", $rt_wrapFunction1(clcu_AttachmentPanel$handleUpload$lambda$_5_0__init_), "$onFileSelected", $rt_wrapFunction3(clcu_AttachmentPanel$handleUpload$lambda$_5_0_onFileSelected), "$onFileSelected$exported$0", $rt_wrapFunction3(clcu_AttachmentPanel$handleUpload$lambda$_5_0_onFileSelected$exported$0)],
+clcs_NoteRepository$delete$lambda$_6_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_1_apply$exported$0)],
+clcs_NoteRepository$delete$lambda$_6_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_106", $rt_wrapFunction3(clcs_NoteRepository$delete$lambda$_6_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_6_0_apply$exported$0)],
+jur_AbstractCharClass$LazyJavaISOControl$1, "AbstractCharClass$LazyJavaISOControl$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_123", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaISOControl$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaISOControl$1_contains)],
+jur_UEOLSet, "UEOLSet", 9, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UEOLSet__init_), "$matches", $rt_wrapFunction3(jur_UEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UEOLSet_getName)],
+clc_LemmaNetApp$initializeEditor$lambda$_7_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_7_0__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_7_0_run)],
+jur_UCICharSet, "UCICharSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_UCICharSet__init_), "$accepts", $rt_wrapFunction2(jur_UCICharSet_accepts), "$getName", $rt_wrapFunction0(jur_UCICharSet_getName)],
+clc_LemmaNetApp$initializeEditor$lambda$_7_1, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_7_1__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_7_1_run)],
+jur_AtomicFSet, "AtomicFSet", 9, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_AtomicFSet__init_), "$matches", $rt_wrapFunction3(jur_AtomicFSet_matches), "$getIndex", $rt_wrapFunction0(jur_AtomicFSet_getIndex), "$getName", $rt_wrapFunction0(jur_AtomicFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_AtomicFSet_hasConsumed)],
+jur_LowSurrogateCharSet, "LowSurrogateCharSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_LowSurrogateCharSet__init_), "$setNext", $rt_wrapFunction1(jur_LowSurrogateCharSet_setNext), "$matches", $rt_wrapFunction3(jur_LowSurrogateCharSet_matches), "$find", $rt_wrapFunction3(jur_LowSurrogateCharSet_find), "$findBack", $rt_wrapFunction4(jur_LowSurrogateCharSet_findBack), "$getName", $rt_wrapFunction0(jur_LowSurrogateCharSet_getName), "$first", $rt_wrapFunction1(jur_LowSurrogateCharSet_first),
 "$hasConsumed", $rt_wrapFunction1(jur_LowSurrogateCharSet_hasConsumed)],
-jl_Error, 0, jl_Throwable, [], 0, 3, 0, 0, ["$_init_44", $rt_wrapFunction2(jl_Error__init_)],
-ju_FormatFlagsConversionMismatchException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_114", $rt_wrapFunction2(ju_FormatFlagsConversionMismatchException__init_)],
-jl_AssertionError, 0, jl_Error, [], 0, 3, 0, 0, ["$_init_44", $rt_wrapFunction2(jl_AssertionError__init_)],
-jur_CompositeGroupQuantifierSet, "CompositeGroupQuantifierSet", 7, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_45", function(var_1, var_2, var_3, var_4, var_5) { jur_CompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_CompositeGroupQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_CompositeGroupQuantifierSet_getName)],
-jur_RelCompositeGroupQuantifierSet, "RelCompositeGroupQuantifierSet", 7, jur_CompositeGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_45", function(var_1, var_2, var_3, var_4, var_5) { jur_RelCompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_RelCompositeGroupQuantifierSet_matches)],
+jl_Error, 0, jl_Throwable, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_Error__init_), "$_init_47", $rt_wrapFunction2(jl_Error__init_0)],
+ju_FormatFlagsConversionMismatchException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_125", $rt_wrapFunction2(ju_FormatFlagsConversionMismatchException__init_)],
+jl_AssertionError, 0, jl_Error, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_AssertionError__init_0), "$_init_47", $rt_wrapFunction2(jl_AssertionError__init_)],
+jur_CompositeGroupQuantifierSet, "CompositeGroupQuantifierSet", 9, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_48", function(var_1, var_2, var_3, var_4, var_5) { jur_CompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_CompositeGroupQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_CompositeGroupQuantifierSet_getName)],
+jur_RelCompositeGroupQuantifierSet, "RelCompositeGroupQuantifierSet", 9, jur_CompositeGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_48", function(var_1, var_2, var_3, var_4, var_5) { jur_RelCompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_RelCompositeGroupQuantifierSet_matches)],
 ju_List, 0, jl_Object, [ju_SequencedCollection], 3, 3, 0, 0, 0,
-ju_AbstractList, 0, ju_AbstractCollection, [ju_List], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractList__init_), "$iterator", $rt_wrapFunction0(ju_AbstractList_iterator), "$subList", $rt_wrapFunction2(ju_AbstractList_subList)],
+ju_AbstractList, 0, ju_AbstractCollection, [ju_List], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractList__init_), "$iterator", $rt_wrapFunction0(ju_AbstractList_iterator), "$indexOf3", $rt_wrapFunction1(ju_AbstractList_indexOf), "$subList", $rt_wrapFunction2(ju_AbstractList_subList), "$equals", $rt_wrapFunction1(ju_AbstractList_equals)],
 ju_RandomAccess, 0, jl_Object, [], 3, 3, 0, 0, 0,
-ju_ArrayList, "ArrayList", 6, ju_AbstractList, [jl_Cloneable, ji_Serializable, ju_RandomAccess], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_ArrayList__init_2), "$_init_0", $rt_wrapFunction1(ju_ArrayList__init_0), "$_init_98", $rt_wrapFunction1(ju_ArrayList__init_1), "$ensureCapacity", $rt_wrapFunction1(ju_ArrayList_ensureCapacity), "$get", $rt_wrapFunction1(ju_ArrayList_get), "$size", $rt_wrapFunction0(ju_ArrayList_size), "$add2", $rt_wrapFunction1(ju_ArrayList_add0), "$add1", $rt_wrapFunction2(ju_ArrayList_add),
+ju_ArrayList, "ArrayList", 8, ju_AbstractList, [jl_Cloneable, ji_Serializable, ju_RandomAccess], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_ArrayList__init_2), "$_init_0", $rt_wrapFunction1(ju_ArrayList__init_0), "$_init_107", $rt_wrapFunction1(ju_ArrayList__init_1), "$ensureCapacity", $rt_wrapFunction1(ju_ArrayList_ensureCapacity), "$get", $rt_wrapFunction1(ju_ArrayList_get), "$size", $rt_wrapFunction0(ju_ArrayList_size), "$add2", $rt_wrapFunction1(ju_ArrayList_add0), "$add1", $rt_wrapFunction2(ju_ArrayList_add),
 "$remove", $rt_wrapFunction1(ju_ArrayList_remove), "$toString", $rt_wrapFunction0(ju_ArrayList_toString), "$sort0", $rt_wrapFunction1(ju_ArrayList_sort)],
-clcu_TreeOperations$deleteRecursive$lambda$_7_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_21", $rt_wrapFunction3(clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteRecursive$lambda$_7_0_run)],
-jur_CompositeQuantifierSet, "CompositeQuantifierSet", 7, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_63", $rt_wrapFunction4(jur_CompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_CompositeQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_CompositeQuantifierSet_getName)],
+clcu_CommandPalette$renderCommands$lambda$_7_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_73", $rt_wrapFunction2(clcu_CommandPalette$renderCommands$lambda$_7_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_CommandPalette$renderCommands$lambda$_7_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_CommandPalette$renderCommands$lambda$_7_0_handleEvent$exported$0)],
+clcu_TreeOperations$deleteRecursive$lambda$_7_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_22", $rt_wrapFunction2(clcu_TreeOperations$deleteRecursive$lambda$_7_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteRecursive$lambda$_7_0_run)],
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_113", $rt_wrapFunction2(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0_handleEvent$exported$0)],
+jur_CompositeQuantifierSet, "CompositeQuantifierSet", 9, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_67", $rt_wrapFunction4(jur_CompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_CompositeQuantifierSet_matches), "$getName", $rt_wrapFunction0(jur_CompositeQuantifierSet_getName)],
 jm_Division, 0, jl_Object, [], 0, 0, 0, 0, 0,
-jm_BitLevel, 0, jl_Object, [], 0, 0, 0, 0, 0]);
-$rt_metadata([jur_SupplRangeSet, "SupplRangeSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction1(jur_SupplRangeSet__init_), "$matches", $rt_wrapFunction3(jur_SupplRangeSet_matches), "$getName", $rt_wrapFunction0(jur_SupplRangeSet_getName), "$contains", $rt_wrapFunction1(jur_SupplRangeSet_contains), "$first", $rt_wrapFunction1(jur_SupplRangeSet_first), "$getChars", $rt_wrapFunction0(jur_SupplRangeSet_getChars), "$setNext", $rt_wrapFunction1(jur_SupplRangeSet_setNext), "$hasConsumed", $rt_wrapFunction1(jur_SupplRangeSet_hasConsumed)],
-jur_RelAltGroupQuantifierSet, "RelAltGroupQuantifierSet", 7, jur_AltGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_RelAltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_RelAltGroupQuantifierSet_matches)],
-ju_AbstractList$SubAbstractList, 0, ju_AbstractList, [], 0, 0, 0, 0, ["$_init_47", $rt_wrapFunction3(ju_AbstractList$SubAbstractList__init_), "$get", $rt_wrapFunction1(ju_AbstractList$SubAbstractList_get), "$size", $rt_wrapFunction0(ju_AbstractList$SubAbstractList_size)],
-ju_AbstractList$SubAbstractListRandomAccess, 0, ju_AbstractList$SubAbstractList, [ju_RandomAccess], 4, 0, 0, 0, ["$_init_47", $rt_wrapFunction3(ju_AbstractList$SubAbstractListRandomAccess__init_)],
-jl_String, "String", 9, jl_Object, [ji_Serializable, jl_Comparable, jl_CharSequence], 0, 3, 0, jl_String_$callClinit, ["$_init_", $rt_wrapFunction0(jl_String__init_4), "$_init_26", $rt_wrapFunction1(jl_String__init_0), "$_init_49", $rt_wrapFunction1(jl_String__init_5), "$_init_9", $rt_wrapFunction3(jl_String__init_3), "$charAt", $rt_wrapFunction1(jl_String_charAt), "$length", $rt_wrapFunction0(jl_String_length), "$isEmpty", $rt_wrapFunction0(jl_String_isEmpty), "$compareTo2", $rt_wrapFunction1(jl_String_compareTo0),
+jm_BitLevel, 0, jl_Object, [], 0, 0, 0, 0, 0,
+jur_SupplRangeSet, "SupplRangeSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_70", $rt_wrapFunction1(jur_SupplRangeSet__init_), "$matches", $rt_wrapFunction3(jur_SupplRangeSet_matches), "$getName", $rt_wrapFunction0(jur_SupplRangeSet_getName), "$contains", $rt_wrapFunction1(jur_SupplRangeSet_contains), "$first", $rt_wrapFunction1(jur_SupplRangeSet_first), "$getChars", $rt_wrapFunction0(jur_SupplRangeSet_getChars), "$setNext", $rt_wrapFunction1(jur_SupplRangeSet_setNext), "$hasConsumed", $rt_wrapFunction1(jur_SupplRangeSet_hasConsumed)],
+jur_RelAltGroupQuantifierSet, "RelAltGroupQuantifierSet", 9, jur_AltGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_RelAltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_RelAltGroupQuantifierSet_matches)],
+ju_AbstractList$SubAbstractList, 0, ju_AbstractList, [], 0, 0, 0, 0, ["$_init_50", $rt_wrapFunction3(ju_AbstractList$SubAbstractList__init_), "$get", $rt_wrapFunction1(ju_AbstractList$SubAbstractList_get), "$size", $rt_wrapFunction0(ju_AbstractList$SubAbstractList_size)],
+ju_AbstractList$SubAbstractListRandomAccess, 0, ju_AbstractList$SubAbstractList, [ju_RandomAccess], 4, 0, 0, 0, ["$_init_50", $rt_wrapFunction3(ju_AbstractList$SubAbstractListRandomAccess__init_)],
+jl_String, "String", 11, jl_Object, [ji_Serializable, jl_Comparable, jl_CharSequence], 0, 3, 0, jl_String_$callClinit, ["$_init_", $rt_wrapFunction0(jl_String__init_4), "$_init_28", $rt_wrapFunction1(jl_String__init_0), "$_init_52", $rt_wrapFunction1(jl_String__init_5), "$_init_10", $rt_wrapFunction3(jl_String__init_3), "$charAt", $rt_wrapFunction1(jl_String_charAt), "$length", $rt_wrapFunction0(jl_String_length), "$isEmpty", $rt_wrapFunction0(jl_String_isEmpty), "$compareTo2", $rt_wrapFunction1(jl_String_compareTo0),
 "$startsWith0", $rt_wrapFunction2(jl_String_startsWith0), "$startsWith1", $rt_wrapFunction1(jl_String_startsWith), "$indexOf1", $rt_wrapFunction2(jl_String_indexOf1), "$indexOf2", $rt_wrapFunction1(jl_String_indexOf0), "$lastIndexOf2", $rt_wrapFunction2(jl_String_lastIndexOf), "$lastIndexOf", $rt_wrapFunction1(jl_String_lastIndexOf1), "$indexOf0", $rt_wrapFunction2(jl_String_indexOf), "$lastIndexOf1", $rt_wrapFunction2(jl_String_lastIndexOf0), "$substring0", $rt_wrapFunction2(jl_String_substring), "$substring",
 $rt_wrapFunction1(jl_String_substring0), "$subSequence", $rt_wrapFunction2(jl_String_subSequence), "$replace", $rt_wrapFunction2(jl_String_replace0), "$replace0", $rt_wrapFunction2(jl_String_replace), "$trim", $rt_wrapFunction0(jl_String_trim), "$toString", $rt_wrapFunction0(jl_String_toString), "$toCharArray", $rt_wrapFunction0(jl_String_toCharArray), "$equals", $rt_wrapFunction1(jl_String_equals), "$equalsIgnoreCase", $rt_wrapFunction1(jl_String_equalsIgnoreCase), "$hashCode0", $rt_wrapFunction0(jl_String_hashCode),
-"$toUpperCase1", $rt_wrapFunction0(jl_String_toUpperCase), "$split1", $rt_wrapFunction1(jl_String_split), "$replaceAll0", $rt_wrapFunction2(jl_String_replaceAll), "$compareTo", $rt_wrapFunction1(jl_String_compareTo)],
-jur_FSet$PossessiveFSet, "FSet$PossessiveFSet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_FSet$PossessiveFSet__init_), "$matches", $rt_wrapFunction3(jur_FSet$PossessiveFSet_matches), "$getName", $rt_wrapFunction0(jur_FSet$PossessiveFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_FSet$PossessiveFSet_hasConsumed)],
-jur_PosCompositeGroupQuantifierSet, "PosCompositeGroupQuantifierSet", 7, jur_CompositeGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_45", function(var_1, var_2, var_3, var_4, var_5) { jur_PosCompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_PosCompositeGroupQuantifierSet_matches)],
-jt_DecimalFormat$TextField, "DecimalFormat$TextField", 8, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_1", $rt_wrapFunction1(jt_DecimalFormat$TextField__init_0), "$render", $rt_wrapFunction2(jt_DecimalFormat$TextField_render)],
-jur_MultiLineEOLSet, "MultiLineEOLSet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_MultiLineEOLSet__init_), "$matches", $rt_wrapFunction3(jur_MultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_MultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_MultiLineEOLSet_getName)],
-clcs_NoteRepository$delete$lambda$_5_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_1_apply$exported$0)],
-clc_LemmaNetApp$loadInitialNote$lambda$_6_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$loadInitialNote$lambda$_6_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_6_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_6_1_accept)],
-clcs_NoteRepository$delete$lambda$_5_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_97", $rt_wrapFunction3(clcs_NoteRepository$delete$lambda$_5_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$delete$lambda$_5_0_apply$exported$0)],
-clc_LemmaNetApp$loadInitialNote$lambda$_6_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$loadInitialNote$lambda$_6_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_6_0_accept0), "$accept1", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_6_0_accept)],
-jur_AbstractCharClass$LazyJavaDigit$1, "AbstractCharClass$LazyJavaDigit$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_25", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDigit$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDigit$1_contains)],
-jt_DecimalFormatSymbols, 0, jl_Object, [jl_Cloneable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormatSymbols__init_1), "$_init_35", $rt_wrapFunction1(jt_DecimalFormatSymbols__init_0), "$getZeroDigit", $rt_wrapFunction0(jt_DecimalFormatSymbols_getZeroDigit), "$getGroupingSeparator", $rt_wrapFunction0(jt_DecimalFormatSymbols_getGroupingSeparator), "$getPerMill", $rt_wrapFunction0(jt_DecimalFormatSymbols_getPerMill), "$getPercent", $rt_wrapFunction0(jt_DecimalFormatSymbols_getPercent), "$getLocale",
+"$toLowerCase1", $rt_wrapFunction0(jl_String_toLowerCase), "$toUpperCase1", $rt_wrapFunction0(jl_String_toUpperCase), "$split1", $rt_wrapFunction1(jl_String_split), "$replaceAll0", $rt_wrapFunction2(jl_String_replaceAll), "$compareTo", $rt_wrapFunction1(jl_String_compareTo)],
+clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_113", $rt_wrapFunction2(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1__init_), "$handleEvent", $rt_wrapFunction1(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1_handleEvent$exported$0)],
+jur_FSet$PossessiveFSet, "FSet$PossessiveFSet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_FSet$PossessiveFSet__init_), "$matches", $rt_wrapFunction3(jur_FSet$PossessiveFSet_matches), "$getName", $rt_wrapFunction0(jur_FSet$PossessiveFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_FSet$PossessiveFSet_hasConsumed)],
+jur_PosCompositeGroupQuantifierSet, "PosCompositeGroupQuantifierSet", 9, jur_CompositeGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_48", function(var_1, var_2, var_3, var_4, var_5) { jur_PosCompositeGroupQuantifierSet__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$matches", $rt_wrapFunction3(jur_PosCompositeGroupQuantifierSet_matches)],
+clcm_Attachment, "Attachment", 6, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcm_Attachment__init_), "$getId", $rt_wrapFunction0(clcm_Attachment_getId), "$setId", $rt_wrapFunction1(clcm_Attachment_setId), "$getNoteId", $rt_wrapFunction0(clcm_Attachment_getNoteId), "$setNoteId", $rt_wrapFunction1(clcm_Attachment_setNoteId), "$getName", $rt_wrapFunction0(clcm_Attachment_getName), "$setName", $rt_wrapFunction1(clcm_Attachment_setName), "$getType2", $rt_wrapFunction0(clcm_Attachment_getType), "$setType0",
+$rt_wrapFunction1(clcm_Attachment_setType), "$getMimeType", $rt_wrapFunction0(clcm_Attachment_getMimeType), "$setMimeType", $rt_wrapFunction1(clcm_Attachment_setMimeType), "$getSize", $rt_wrapFunction0(clcm_Attachment_getSize), "$setSize", $rt_wrapFunction1(clcm_Attachment_setSize), "$getBlobData", $rt_wrapFunction0(clcm_Attachment_getBlobData), "$setBlobData", $rt_wrapFunction1(clcm_Attachment_setBlobData), "$setUrl", $rt_wrapFunction1(clcm_Attachment_setUrl), "$setCreatedAt", $rt_wrapFunction1(clcm_Attachment_setCreatedAt),
+"$toJSO", $rt_wrapFunction0(clcm_Attachment_toJSO)],
+jt_DecimalFormat$TextField, "DecimalFormat$TextField", 10, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_1", $rt_wrapFunction1(jt_DecimalFormat$TextField__init_0), "$render", $rt_wrapFunction2(jt_DecimalFormat$TextField_render), "$equals", $rt_wrapFunction1(jt_DecimalFormat$TextField_equals)],
+jnci_UTF8Charset, 0, jnc_Charset, [], 0, 3, 0, jnci_UTF8Charset_$callClinit, 0,
+jur_MultiLineEOLSet, "MultiLineEOLSet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_MultiLineEOLSet__init_), "$matches", $rt_wrapFunction3(jur_MultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_MultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_MultiLineEOLSet_getName)],
+jl_ClassNotFoundException, 0, jl_ReflectiveOperationException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_ClassNotFoundException__init_)],
+jur_AbstractCharClass$LazyJavaDigit$1, "AbstractCharClass$LazyJavaDigit$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDigit$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDigit$1_contains)],
+jt_DecimalFormatSymbols, 0, jl_Object, [jl_Cloneable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormatSymbols__init_1), "$_init_39", $rt_wrapFunction1(jt_DecimalFormatSymbols__init_0), "$getZeroDigit", $rt_wrapFunction0(jt_DecimalFormatSymbols_getZeroDigit), "$getGroupingSeparator", $rt_wrapFunction0(jt_DecimalFormatSymbols_getGroupingSeparator), "$getPerMill", $rt_wrapFunction0(jt_DecimalFormatSymbols_getPerMill), "$getPercent", $rt_wrapFunction0(jt_DecimalFormatSymbols_getPercent), "$getLocale",
 $rt_wrapFunction0(jt_DecimalFormatSymbols_getLocale), "$getDecimalSeparator", $rt_wrapFunction0(jt_DecimalFormatSymbols_getDecimalSeparator), "$getNaN", $rt_wrapFunction0(jt_DecimalFormatSymbols_getNaN), "$getInfinity", $rt_wrapFunction0(jt_DecimalFormatSymbols_getInfinity), "$getMinusSign", $rt_wrapFunction0(jt_DecimalFormatSymbols_getMinusSign), "$getExponentSeparator", $rt_wrapFunction0(jt_DecimalFormatSymbols_getExponentSeparator), "$clone0", $rt_wrapFunction0(jt_DecimalFormatSymbols_clone)],
 jl_NullPointerException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(jl_NullPointerException__init_2), "$_init_", $rt_wrapFunction0(jl_NullPointerException__init_0)],
-jl_AutoCloseable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-ji_Closeable, 0, jl_Object, [jl_AutoCloseable], 3, 3, 0, 0, 0,
-ju_Formatter, 0, jl_Object, [ji_Closeable, ji_Flushable], 4, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_Formatter__init_1), "$_init_35", $rt_wrapFunction1(ju_Formatter__init_0), "$_init_50", $rt_wrapFunction2(ju_Formatter__init_), "$toString", $rt_wrapFunction0(ju_Formatter_toString), "$format4", $rt_wrapFunction2(ju_Formatter_format), "$format5", $rt_wrapFunction3(ju_Formatter_format0)],
-jur_AbstractCharClass$LazyJavaSpaceChar$1, "AbstractCharClass$LazyJavaSpaceChar$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_30", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaSpaceChar$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaSpaceChar$1_contains)],
+ju_Formatter, 0, jl_Object, [ji_Closeable, ji_Flushable], 4, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_Formatter__init_1), "$_init_39", $rt_wrapFunction1(ju_Formatter__init_0), "$_init_54", $rt_wrapFunction2(ju_Formatter__init_), "$toString", $rt_wrapFunction0(ju_Formatter_toString), "$format4", $rt_wrapFunction2(ju_Formatter_format), "$format5", $rt_wrapFunction3(ju_Formatter_format0)],
+jur_AbstractCharClass$LazyJavaSpaceChar$1, "AbstractCharClass$LazyJavaSpaceChar$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_32", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaSpaceChar$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaSpaceChar$1_contains)],
 ju_IllegalFormatPrecisionException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_0", $rt_wrapFunction1(ju_IllegalFormatPrecisionException__init_)],
-clcu_FocusManager$setupKeyboardHandler$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_106", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0)],
 jl_Math, 0, jl_Object, [], 4, 3, 0, 0, 0,
-clcic_Extensions, 0, jl_Object, [], 0, 3, 0, 0, 0,
-jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart_computeValue)],
-jur_PatternSyntaxException, 0, jl_IllegalArgumentException, [], 0, 3, 0, 0, ["$_init_56", $rt_wrapFunction3(jur_PatternSyntaxException__init_0), "$getMessage", $rt_wrapFunction0(jur_PatternSyntaxException_getMessage)],
+clcic_Extensions, 0, jl_Object, [], 0, 3, 0, 0, 0]);
+$rt_metadata([jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart_computeValue)],
+jur_PatternSyntaxException, 0, jl_IllegalArgumentException, [], 0, 3, 0, 0, ["$_init_60", $rt_wrapFunction3(jur_PatternSyntaxException__init_0), "$getMessage", $rt_wrapFunction0(jur_PatternSyntaxException_getMessage)],
 clc_AppUtilities, 0, jl_Object, [], 0, 3, 0, 0, 0,
 ju_AbstractSequentialList, 0, ju_AbstractList, [], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractSequentialList__init_), "$iterator", $rt_wrapFunction0(ju_AbstractSequentialList_iterator)],
 jur_AbstractCharClass$LazyJavaDefined, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDefined__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDefined_computeValue)],
 jt_DecimalFormatParser, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormatParser__init_), "$parse", $rt_wrapFunction1(jt_DecimalFormatParser_parse), "$apply1", $rt_wrapFunction1(jt_DecimalFormatParser_apply), "$parseText", $rt_wrapFunction2(jt_DecimalFormatParser_parseText)],
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$createWelcomeNote$lambda$_10_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_10_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_10_1_accept)],
+clc_LemmaNetApp$createWelcomeNote$lambda$_10_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_10_0__init_)],
 jur_Pattern, 0, jl_Object, [ji_Serializable], 4, 3, 0, 0, ["$matcher", $rt_wrapFunction1(jur_Pattern_matcher), "$split0", $rt_wrapFunction2(jur_Pattern_split0), "$split", $rt_wrapFunction1(jur_Pattern_split), "$pattern", $rt_wrapFunction0(jur_Pattern_pattern), "$groupCount", $rt_wrapFunction0(jur_Pattern_groupCount), "$compCount", $rt_wrapFunction0(jur_Pattern_compCount), "$consCount", $rt_wrapFunction0(jur_Pattern_consCount)],
 ju_Formattable, 0, jl_Object, [], 3, 3, 0, 0, 0,
-jur_PosAltGroupQuantifierSet, "PosAltGroupQuantifierSet", 7, jur_AltGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_PosAltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PosAltGroupQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_PosAltGroupQuantifierSet_setNext)],
-clc_LemmaNetApp$initializeEditor$lambda$_5_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_5_0__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$initializeEditor$lambda$_5_0_run)],
+jur_PosAltGroupQuantifierSet, "PosAltGroupQuantifierSet", 9, jur_AltGroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_PosAltGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PosAltGroupQuantifierSet_matches), "$setNext", $rt_wrapFunction1(jur_PosAltGroupQuantifierSet_setNext)],
+clcu_CommandPalette, 0, clcu_Modal, [], 0, 3, 0, 0, ["$_init_76", $rt_wrapFunction1(clcu_CommandPalette__init_), "$buildContent", $rt_wrapFunction0(clcu_CommandPalette_buildContent), "$onOpen", $rt_wrapFunction0(clcu_CommandPalette_onOpen), "$onClose", $rt_wrapFunction0(clcu_CommandPalette_onClose)],
+clce_UndoTreeManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoTreeManager__init_), "$loadTree", $rt_wrapFunction2(clce_UndoTreeManager_loadTree), "$pushState", $rt_wrapFunction0(clce_UndoTreeManager_pushState)],
+clcu_AttachmentPanel$createPanel$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_112", $rt_wrapFunction1(clcu_AttachmentPanel$createPanel$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_AttachmentPanel$createPanel$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_AttachmentPanel$createPanel$lambda$_1_0_handleEvent$exported$0)],
 clc_LemmaNetApp, 0, jl_Object, [], 0, 3, 0, clc_LemmaNetApp_$callClinit, 0,
 ju_Set, 0, jl_Object, [ju_Collection], 3, 3, 0, 0, 0,
-ju_AbstractSet, 0, ju_AbstractCollection, [ju_Set], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractSet__init_)],
+ju_AbstractSet, 0, ju_AbstractCollection, [ju_Set], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractSet__init_), "$equals", $rt_wrapFunction1(ju_AbstractSet_equals)],
 ju_Queue, 0, jl_Object, [ju_Collection], 3, 3, 0, 0, 0,
 ju_Deque, 0, jl_Object, [ju_Queue, ju_SequencedCollection], 3, 3, 0, 0, 0,
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_8_0__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$createWelcomeNote$lambda$_8_0_run)],
 jur_AbstractCharClass$LazyJavaLetterOrDigit, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetterOrDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLetterOrDigit_computeValue)],
-clc_LemmaNetApp$createWelcomeNote$lambda$_8_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$createWelcomeNote$lambda$_8_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_8_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$createWelcomeNote$lambda$_8_1_accept)],
-otciu_UnicodeHelper$Range, "UnicodeHelper$Range", 16, jl_Object, [], 0, 3, 0, 0, ["$_init_29", $rt_wrapFunction3(otciu_UnicodeHelper$Range__init_0)],
+otciu_UnicodeHelper$Range, "UnicodeHelper$Range", 18, jl_Object, [], 0, 3, 0, 0, ["$_init_31", $rt_wrapFunction3(otciu_UnicodeHelper$Range__init_0)],
+clcu_FocusManager$setupKeyboardHandler$lambda$_2_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_117", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_2_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_2_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_FocusManager$setupKeyboardHandler$lambda$_2_0_handleEvent$exported$0)],
 jur_AbstractLineTerminator$2, 0, jur_AbstractLineTerminator, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractLineTerminator$2__init_), "$isLineTerminator", $rt_wrapFunction1(jur_AbstractLineTerminator$2_isLineTerminator), "$isAfterLineTerminator", $rt_wrapFunction2(jur_AbstractLineTerminator$2_isAfterLineTerminator)],
-otciu_CharMapping, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_28", $rt_wrapFunction2(otciu_CharMapping__init_)],
+otciu_CharMapping, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_30", $rt_wrapFunction2(otciu_CharMapping__init_)],
 jur_AbstractLineTerminator$1, 0, jur_AbstractLineTerminator, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractLineTerminator$1__init_), "$isLineTerminator", $rt_wrapFunction1(jur_AbstractLineTerminator$1_isLineTerminator), "$isAfterLineTerminator", $rt_wrapFunction2(jur_AbstractLineTerminator$1_isAfterLineTerminator)],
 jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart_computeValue)],
-clcu_AutoSaveManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_69", $rt_wrapFunction3(clcu_AutoSaveManager__init_), "$scheduleAutosave", $rt_wrapFunction0(clcu_AutoSaveManager_scheduleAutosave)],
+clcu_AutoSaveManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AutoSaveManager__init_), "$scheduleAutosave", $rt_wrapFunction0(clcu_AutoSaveManager_scheduleAutosave)],
 otjc_JSWeakRef, 0, jl_Object, [otj_JSObject], 1, 3, 0, 0, 0,
-clcs_NoteCache, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_83", $rt_wrapFunction1(clcs_NoteCache__init_), "$get4", $rt_wrapFunction1(clcs_NoteCache_get), "$put1", $rt_wrapFunction2(clcs_NoteCache_put), "$remove3", $rt_wrapFunction1(clcs_NoteCache_remove), "$clear", $rt_wrapFunction0(clcs_NoteCache_clear), "$getAllCached", $rt_wrapFunction0(clcs_NoteCache_getAllCached), "$size", $rt_wrapFunction0(clcs_NoteCache_size), "$getUtilization", $rt_wrapFunction0(clcs_NoteCache_getUtilization), "$getStats", $rt_wrapFunction0(clcs_NoteCache_getStats)]]);
-$rt_metadata([otci_CharFlow, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_26", $rt_wrapFunction1(otci_CharFlow__init_)],
-jur_RangeSet, "RangeSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction1(jur_RangeSet__init_), "$accepts", $rt_wrapFunction2(jur_RangeSet_accepts), "$getName", $rt_wrapFunction0(jur_RangeSet_getName), "$first", $rt_wrapFunction1(jur_RangeSet_first), "$getChars", $rt_wrapFunction0(jur_RangeSet_getChars)],
-jur_UnicodeCategory, "UnicodeCategory", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UnicodeCategory__init_), "$contains", $rt_wrapFunction1(jur_UnicodeCategory_contains)],
-jur_UnicodeCategoryScope, "UnicodeCategoryScope", 7, jur_UnicodeCategory, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UnicodeCategoryScope__init_), "$contains", $rt_wrapFunction1(jur_UnicodeCategoryScope_contains)],
-clc_AppUtilities$refreshTreeView$lambda$_3_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$refreshTreeView$lambda$_3_0__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_0_accept0), "$accept1", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_0_accept)],
+clcs_NoteCache, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_89", $rt_wrapFunction1(clcs_NoteCache__init_), "$get4", $rt_wrapFunction1(clcs_NoteCache_get), "$put1", $rt_wrapFunction2(clcs_NoteCache_put), "$remove3", $rt_wrapFunction1(clcs_NoteCache_remove), "$clear", $rt_wrapFunction0(clcs_NoteCache_clear), "$getAllCached", $rt_wrapFunction0(clcs_NoteCache_getAllCached), "$size", $rt_wrapFunction0(clcs_NoteCache_size), "$getUtilization", $rt_wrapFunction0(clcs_NoteCache_getUtilization), "$getStats", $rt_wrapFunction0(clcs_NoteCache_getStats)],
+otci_CharFlow, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_28", $rt_wrapFunction1(otci_CharFlow__init_)],
+jur_RangeSet, "RangeSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_70", $rt_wrapFunction1(jur_RangeSet__init_), "$accepts", $rt_wrapFunction2(jur_RangeSet_accepts), "$getName", $rt_wrapFunction0(jur_RangeSet_getName), "$first", $rt_wrapFunction1(jur_RangeSet_first), "$getChars", $rt_wrapFunction0(jur_RangeSet_getChars)],
+jur_UnicodeCategory, "UnicodeCategory", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UnicodeCategory__init_), "$contains", $rt_wrapFunction1(jur_UnicodeCategory_contains)],
+jur_UnicodeCategoryScope, "UnicodeCategoryScope", 9, jur_UnicodeCategory, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UnicodeCategoryScope__init_), "$contains", $rt_wrapFunction1(jur_UnicodeCategoryScope_contains)],
+clc_AppUtilities$refreshTreeView$lambda$_3_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$refreshTreeView$lambda$_3_0__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_0_accept0), "$accept2", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_0_accept)],
 clc_AppUtilities$refreshTreeView$lambda$_3_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$refreshTreeView$lambda$_3_1__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_1_accept0), "$accept", $rt_wrapFunction1(clc_AppUtilities$refreshTreeView$lambda$_3_1_accept)],
-jur_CharClass, "CharClass", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_CharClass__init_2), "$_init_57", $rt_wrapFunction2(jur_CharClass__init_0), "$_init_65", $rt_wrapFunction3(jur_CharClass__init_1), "$add", $rt_wrapFunction1(jur_CharClass_add), "$add4", $rt_wrapFunction1(jur_CharClass_add1), "$add0", $rt_wrapFunction2(jur_CharClass_add0), "$union", $rt_wrapFunction1(jur_CharClass_union), "$intersection", $rt_wrapFunction1(jur_CharClass_intersection), "$contains", $rt_wrapFunction1(jur_CharClass_contains),
+jur_CharClass, "CharClass", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_CharClass__init_2), "$_init_61", $rt_wrapFunction2(jur_CharClass__init_0), "$_init_69", $rt_wrapFunction3(jur_CharClass__init_1), "$add", $rt_wrapFunction1(jur_CharClass_add), "$add4", $rt_wrapFunction1(jur_CharClass_add1), "$add0", $rt_wrapFunction2(jur_CharClass_add0), "$union", $rt_wrapFunction1(jur_CharClass_union), "$intersection", $rt_wrapFunction1(jur_CharClass_intersection), "$contains", $rt_wrapFunction1(jur_CharClass_contains),
 "$getBits", $rt_wrapFunction0(jur_CharClass_getBits), "$getLowHighSurrogates", $rt_wrapFunction0(jur_CharClass_getLowHighSurrogates), "$getInstance", $rt_wrapFunction0(jur_CharClass_getInstance), "$toString", $rt_wrapFunction0(jur_CharClass_toString), "$hasUCI", $rt_wrapFunction0(jur_CharClass_hasUCI)],
 otcit_FloatAnalyzer$Result, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(otcit_FloatAnalyzer$Result__init_)],
-jur_UCIDecomposedCharSet, "UCIDecomposedCharSet", 7, jur_DecomposedCharSet, [], 0, 0, 0, 0, ["$_init_16", $rt_wrapFunction2(jur_UCIDecomposedCharSet__init_)],
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_1_accept)],
-clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0_accept0), "$accept2", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$7$lambda$_17_0_accept)],
+jur_UCIDecomposedCharSet, "UCIDecomposedCharSet", 9, jur_DecomposedCharSet, [], 0, 0, 0, 0, ["$_init_17", $rt_wrapFunction2(jur_UCIDecomposedCharSet__init_)],
 jl_String$_clinit_$lambda$_115_0, 0, jl_Object, [ju_Comparator], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_String$_clinit_$lambda$_115_0__init_)],
-clce_EditorManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(clce_EditorManager__init_), "$setOnContentChange", $rt_wrapFunction1(clce_EditorManager_setOnContentChange), "$loadNote", $rt_wrapFunction1(clce_EditorManager_loadNote), "$getCurrentNote", $rt_wrapFunction0(clce_EditorManager_getCurrentNote), "$getContent", $rt_wrapFunction0(clce_EditorManager_getContent)],
+clce_EditorManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(clce_EditorManager__init_), "$setOnContentChange", $rt_wrapFunction1(clce_EditorManager_setOnContentChange), "$setOnNoteLoaded", $rt_wrapFunction1(clce_EditorManager_setOnNoteLoaded), "$loadNote", $rt_wrapFunction1(clce_EditorManager_loadNote), "$getCurrentNote", $rt_wrapFunction0(clce_EditorManager_getCurrentNote), "$getContent", $rt_wrapFunction0(clce_EditorManager_getContent), "$loadContent", $rt_wrapFunction1(clce_EditorManager_loadContent)],
 clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_1_accept)],
-jur_AbstractCharClass$LazyJavaWhitespace$1, "AbstractCharClass$LazyJavaWhitespace$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_109", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaWhitespace$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaWhitespace$1_contains)],
+jur_AbstractCharClass$LazyJavaWhitespace$1, "AbstractCharClass$LazyJavaWhitespace$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_120", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaWhitespace$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaWhitespace$1_contains)],
 jur_AbstractCharClass$LazyJavaJavaIdentifierStart, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaJavaIdentifierStart__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaJavaIdentifierStart_computeValue)],
 clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$lambda$importLibrary$18$lambda$_23_0_run)],
 jl_CloneNotSupportedException, 0, jl_Exception, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_CloneNotSupportedException__init_)],
 clc_LemmaNetApp$main$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$main$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clc_LemmaNetApp$main$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clc_LemmaNetApp$main$lambda$_1_0_handleEvent$exported$0)],
-jl_Long, "Long", 9, jl_Number, [jl_Comparable], 0, 3, 0, jl_Long_$callClinit, ["$_init_83", $rt_wrapFunction1(jl_Long__init_), "$longValue", $rt_wrapFunction0(jl_Long_longValue), "$toString", $rt_wrapFunction0(jl_Long_toString0), "$compareTo3", $rt_wrapFunction1(jl_Long_compareTo), "$compareTo", $rt_wrapFunction1(jl_Long_compareTo0)],
+clce_UndoTreeManager$pushState$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoTreeManager$pushState$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clce_UndoTreeManager$pushState$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clce_UndoTreeManager$pushState$lambda$_2_1_accept)],
+jl_Long, "Long", 11, jl_Number, [jl_Comparable], 0, 3, 0, jl_Long_$callClinit, ["$_init_89", $rt_wrapFunction1(jl_Long__init_), "$longValue", $rt_wrapFunction0(jl_Long_longValue), "$toString", $rt_wrapFunction0(jl_Long_toString0), "$equals", $rt_wrapFunction1(jl_Long_equals), "$compareTo3", $rt_wrapFunction1(jl_Long_compareTo), "$compareTo", $rt_wrapFunction1(jl_Long_compareTo0)],
 ju_Map, 0, jl_Object, [], 3, 3, 0, 0, 0,
-clcii_IDBObjectStore, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clcii_IDBObjectStore, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0]);
+$rt_metadata([clce_UndoTreeManager$pushState$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoTreeManager$pushState$lambda$_2_0__init_), "$run", $rt_wrapFunction0(clce_UndoTreeManager$pushState$lambda$_2_0_run)],
 jur_SequenceSet$IntHash, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_SequenceSet$IntHash__init_), "$put0", $rt_wrapFunction2(jur_SequenceSet$IntHash_put), "$get1", $rt_wrapFunction1(jur_SequenceSet$IntHash_get)],
-jm_BigInteger, 0, jl_Number, [jl_Comparable, ji_Serializable], 0, 3, 0, jm_BigInteger_$callClinit, ["$_init_5", $rt_wrapFunction2(jm_BigInteger__init_4), "$_init_48", $rt_wrapFunction3(jm_BigInteger__init_1), "$_init_84", $rt_wrapFunction2(jm_BigInteger__init_3), "$_init_107", $rt_wrapFunction2(jm_BigInteger__init_5), "$abs2", $rt_wrapFunction0(jm_BigInteger_abs), "$negate", $rt_wrapFunction0(jm_BigInteger_negate), "$add3", $rt_wrapFunction1(jm_BigInteger_add), "$subtract", $rt_wrapFunction1(jm_BigInteger_subtract),
+jm_BigInteger, 0, jl_Number, [jl_Comparable, ji_Serializable], 0, 3, 0, jm_BigInteger_$callClinit, ["$_init_6", $rt_wrapFunction2(jm_BigInteger__init_4), "$_init_51", $rt_wrapFunction3(jm_BigInteger__init_1), "$_init_90", $rt_wrapFunction2(jm_BigInteger__init_3), "$_init_118", $rt_wrapFunction2(jm_BigInteger__init_5), "$abs2", $rt_wrapFunction0(jm_BigInteger_abs), "$negate", $rt_wrapFunction0(jm_BigInteger_negate), "$add3", $rt_wrapFunction1(jm_BigInteger_add), "$subtract", $rt_wrapFunction1(jm_BigInteger_subtract),
 "$signum", $rt_wrapFunction0(jm_BigInteger_signum), "$shiftRight1", $rt_wrapFunction1(jm_BigInteger_shiftRight), "$shiftLeft1", $rt_wrapFunction1(jm_BigInteger_shiftLeft), "$bitLength1", $rt_wrapFunction0(jm_BigInteger_bitLength), "$testBit", $rt_wrapFunction1(jm_BigInteger_testBit), "$intValue", $rt_wrapFunction0(jm_BigInteger_intValue), "$longValue", $rt_wrapFunction0(jm_BigInteger_longValue), "$doubleValue", $rt_wrapFunction0(jm_BigInteger_doubleValue), "$compareTo1", $rt_wrapFunction1(jm_BigInteger_compareTo),
 "$equals", $rt_wrapFunction1(jm_BigInteger_equals), "$equalsArrays", $rt_wrapFunction1(jm_BigInteger_equalsArrays), "$multiply0", $rt_wrapFunction1(jm_BigInteger_multiply), "$pow0", $rt_wrapFunction1(jm_BigInteger_pow), "$divideAndRemainder", $rt_wrapFunction1(jm_BigInteger_divideAndRemainder), "$divide", $rt_wrapFunction1(jm_BigInteger_divide), "$remainder", $rt_wrapFunction1(jm_BigInteger_remainder), "$cutOffLeadingZeroes", $rt_wrapFunction0(jm_BigInteger_cutOffLeadingZeroes), "$isOne", $rt_wrapFunction0(jm_BigInteger_isOne),
 "$getFirstNonzeroDigit", $rt_wrapFunction0(jm_BigInteger_getFirstNonzeroDigit)],
 jl_ArithmeticException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(jl_ArithmeticException__init_0)],
 jur_AbstractCharClass$LazyNonDigit, 0, jur_AbstractCharClass$LazyDigit, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonDigit_computeValue)],
-clcs_SettingsRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_70", $rt_wrapFunction1(clcs_SettingsRepository__init_), "$get3", $rt_wrapFunction3(clcs_SettingsRepository_get), "$set0", $rt_wrapFunction4(clcs_SettingsRepository_set)],
-jur_AbstractCharClass$1, "AbstractCharClass$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_10", $rt_wrapFunction2(jur_AbstractCharClass$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$1_contains)],
-jur_AbstractCharClass$2, "AbstractCharClass$2", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_11", $rt_wrapFunction3(jur_AbstractCharClass$2__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$2_contains)],
+clcs_SettingsRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_77", $rt_wrapFunction1(clcs_SettingsRepository__init_), "$get3", $rt_wrapFunction3(clcs_SettingsRepository_get), "$set0", $rt_wrapFunction4(clcs_SettingsRepository_set)],
+jur_AbstractCharClass$1, "AbstractCharClass$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_11", $rt_wrapFunction2(jur_AbstractCharClass$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$1_contains)],
+jur_AbstractCharClass$2, "AbstractCharClass$2", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_12", $rt_wrapFunction3(jur_AbstractCharClass$2__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$2_contains)],
 jur_AbstractCharClass$LazyJavaLowerCase, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLowerCase__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaLowerCase_computeValue)],
-jur_PossessiveCompositeQuantifierSet, "PossessiveCompositeQuantifierSet", 7, jur_CompositeQuantifierSet, [], 0, 0, 0, 0, ["$_init_63", $rt_wrapFunction4(jur_PossessiveCompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveCompositeQuantifierSet_matches)],
-jt_DecimalFormat$CurrencyField, "DecimalFormat$CurrencyField", 8, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$CurrencyField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$CurrencyField_render)],
-clcu_ContextMenu$MenuItem, "ContextMenu$MenuItem", 3, jl_Object, [], 0, 3, 0, 0, ["$_init_41", $rt_wrapFunction2(clcu_ContextMenu$MenuItem__init_0), "$getLabel", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_getLabel), "$getAction", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_getAction), "$isDisabled", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_isDisabled), "$isDivider", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_isDivider)],
+clce_EditorManager$waitForCodeMirror$lambda$_8_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_24", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_8_0__init_), "$handleEvent", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_8_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_8_0_handleEvent$exported$0)],
+jur_PossessiveCompositeQuantifierSet, "PossessiveCompositeQuantifierSet", 9, jur_CompositeQuantifierSet, [], 0, 0, 0, 0, ["$_init_67", $rt_wrapFunction4(jur_PossessiveCompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveCompositeQuantifierSet_matches)],
+jt_DecimalFormat$CurrencyField, "DecimalFormat$CurrencyField", 10, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$CurrencyField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$CurrencyField_render), "$equals", $rt_wrapFunction1(jt_DecimalFormat$CurrencyField_equals)],
+clcu_ContextMenu$MenuItem, "ContextMenu$MenuItem", 4, jl_Object, [], 0, 3, 0, 0, ["$_init_22", $rt_wrapFunction2(clcu_ContextMenu$MenuItem__init_0), "$getLabel", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_getLabel), "$getAction", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_getAction), "$isDisabled", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_isDisabled), "$isDivider", $rt_wrapFunction0(clcu_ContextMenu$MenuItem_isDivider)],
 clc_JS_Utils, 0, jl_Object, [], 0, 3, 0, 0, 0,
-jur_AbstractCharClass$LazyJavaLetterOrDigit$1, "AbstractCharClass$LazyJavaLetterOrDigit$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_72", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetterOrDigit$1_contains)],
-jur_CharClass$18, "CharClass$18", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_79", $rt_wrapFunction2(jur_CharClass$18__init_), "$contains", $rt_wrapFunction1(jur_CharClass$18_contains), "$toString", $rt_wrapFunction0(jur_CharClass$18_toString)],
-jur_PossessiveGroupQuantifierSet, "PossessiveGroupQuantifierSet", 7, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction3(jur_PossessiveGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveGroupQuantifierSet_matches)],
+jur_AbstractCharClass$LazyJavaLetterOrDigit$1, "AbstractCharClass$LazyJavaLetterOrDigit$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_78", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetterOrDigit$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetterOrDigit$1_contains)],
+clcs_AttachmentRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_77", $rt_wrapFunction1(clcs_AttachmentRepository__init_), "$save1", $rt_wrapFunction3(clcs_AttachmentRepository_save), "$getAllForNote", $rt_wrapFunction3(clcs_AttachmentRepository_getAllForNote), "$delete", $rt_wrapFunction3(clcs_AttachmentRepository_delete)],
+jur_CharClass$18, "CharClass$18", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_85", $rt_wrapFunction2(jur_CharClass$18__init_), "$contains", $rt_wrapFunction1(jur_CharClass$18_contains), "$toString", $rt_wrapFunction0(jur_CharClass$18_toString)],
+clc_LemmaNetApp$lambda$main$2$lambda$_25_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$main$2$lambda$_25_0__init_), "$apply0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply0), "$apply2", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply), "$apply$exported$0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_25_0_apply$exported$0)],
+jur_PossessiveGroupQuantifierSet, "PossessiveGroupQuantifierSet", 9, jur_GroupQuantifierSet, [], 0, 0, 0, 0, ["$_init_7", $rt_wrapFunction3(jur_PossessiveGroupQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveGroupQuantifierSet_matches)],
 otcic_CurrencyHelper, 0, jl_Object, [], 4, 3, 0, 0, 0,
-jur_CharClass$13, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_76", $rt_wrapFunction2(jur_CharClass$13__init_), "$contains", $rt_wrapFunction1(jur_CharClass$13_contains)],
-jur_CharClass$12, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_76", $rt_wrapFunction2(jur_CharClass$12__init_), "$contains", $rt_wrapFunction1(jur_CharClass$12_contains)],
-jur_CharClass$11, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$11__init_), "$contains", $rt_wrapFunction1(jur_CharClass$11_contains)],
+clc_LemmaNetApp$lambda$main$2$lambda$_25_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$main$2$lambda$_25_1__init_), "$apply0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_25_1_apply), "$apply$exported$0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_25_1_apply$exported$0)],
+jur_CharClass$13, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction2(jur_CharClass$13__init_), "$contains", $rt_wrapFunction1(jur_CharClass$13_contains)],
+jur_CharClass$12, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_82", $rt_wrapFunction2(jur_CharClass$12__init_), "$contains", $rt_wrapFunction1(jur_CharClass$12_contains)],
+jur_CharClass$11, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$11__init_), "$contains", $rt_wrapFunction1(jur_CharClass$11_contains)],
 otci_Base46, 0, jl_Object, [], 4, 3, 0, 0, 0,
-jur_CharClass$10, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$10__init_), "$contains", $rt_wrapFunction1(jur_CharClass$10_contains)],
-jur_CharClass$17, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$17__init_), "$contains", $rt_wrapFunction1(jur_CharClass$17_contains)],
-jur_UCISequenceSet, "UCISequenceSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_58", $rt_wrapFunction1(jur_UCISequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_UCISequenceSet_accepts), "$getName", $rt_wrapFunction0(jur_UCISequenceSet_getName)],
-jur_CharClass$16, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_75", $rt_wrapFunction4(jur_CharClass$16__init_), "$contains", $rt_wrapFunction1(jur_CharClass$16_contains)],
-jur_CharClass$15, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_78", $rt_wrapFunction3(jur_CharClass$15__init_), "$contains", $rt_wrapFunction1(jur_CharClass$15_contains)],
-jur_AbstractCharClass$LazyJavaDefined$1, "AbstractCharClass$LazyJavaDefined$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_53", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDefined$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDefined$1_contains)],
-jur_CharClass$14, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_78", $rt_wrapFunction3(jur_CharClass$14__init_), "$contains", $rt_wrapFunction1(jur_CharClass$14_contains)],
-jl_StringBuilder, 0, jl_AbstractStringBuilder, [jl_Appendable], 0, 3, 0, 0, ["$_init_0", $rt_wrapFunction1(jl_StringBuilder__init_2), "$_init_", $rt_wrapFunction0(jl_StringBuilder__init_3), "$_init_1", $rt_wrapFunction1(jl_StringBuilder__init_1), "$append", $rt_wrapFunction1(jl_StringBuilder_append), "$append12", $rt_wrapFunction1(jl_StringBuilder_append4), "$append2", $rt_wrapFunction1(jl_StringBuilder_append0), "$append17", $rt_wrapFunction1(jl_StringBuilder_append2), "$append24", $rt_wrapFunction1(jl_StringBuilder_append6),
-"$append0", $rt_wrapFunction1(jl_StringBuilder_append1), "$append22", $rt_wrapFunction3(jl_StringBuilder_append5), "$append11", $rt_wrapFunction1(jl_StringBuilder_append11), "$append23", $rt_wrapFunction3(jl_StringBuilder_append10), "$append15", $rt_wrapFunction1(jl_StringBuilder_append9), "$insert17", $rt_wrapFunction2(jl_StringBuilder_insert0), "$insert16", $rt_wrapFunction2(jl_StringBuilder_insert1), "$insert13", $rt_wrapFunction4(jl_StringBuilder_insert6), "$insert12", $rt_wrapFunction4(jl_StringBuilder_insert9),
+jur_CharClass$10, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$10__init_), "$contains", $rt_wrapFunction1(jur_CharClass$10_contains)],
+clce_UndoNode, "UndoNode", 3, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoNode__init_), "$_init_1", $rt_wrapFunction1(clce_UndoNode__init_1), "$getId", $rt_wrapFunction0(clce_UndoNode_getId), "$getContent", $rt_wrapFunction0(clce_UndoNode_getContent), "$getParentId", $rt_wrapFunction0(clce_UndoNode_getParentId), "$setParentId", $rt_wrapFunction1(clce_UndoNode_setParentId), "$getChildIds", $rt_wrapFunction0(clce_UndoNode_getChildIds), "$addChild", $rt_wrapFunction1(clce_UndoNode_addChild)],
+jur_CharClass$17, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$17__init_), "$contains", $rt_wrapFunction1(jur_CharClass$17_contains)],
+jur_UCISequenceSet, "UCISequenceSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_62", $rt_wrapFunction1(jur_UCISequenceSet__init_), "$accepts", $rt_wrapFunction2(jur_UCISequenceSet_accepts), "$getName", $rt_wrapFunction0(jur_UCISequenceSet_getName)],
+jur_CharClass$16, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_81", $rt_wrapFunction4(jur_CharClass$16__init_), "$contains", $rt_wrapFunction1(jur_CharClass$16_contains)],
+jur_CharClass$15, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_84", $rt_wrapFunction3(jur_CharClass$15__init_), "$contains", $rt_wrapFunction1(jur_CharClass$15_contains)],
+jur_AbstractCharClass$LazyJavaDefined$1, "AbstractCharClass$LazyJavaDefined$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_57", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDefined$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaDefined$1_contains)],
+jur_CharClass$14, 0, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_84", $rt_wrapFunction3(jur_CharClass$14__init_), "$contains", $rt_wrapFunction1(jur_CharClass$14_contains)],
+jl_StringBuilder, 0, jl_AbstractStringBuilder, [jl_Appendable], 0, 3, 0, 0, ["$_init_0", $rt_wrapFunction1(jl_StringBuilder__init_2), "$_init_", $rt_wrapFunction0(jl_StringBuilder__init_3), "$_init_1", $rt_wrapFunction1(jl_StringBuilder__init_1), "$append", $rt_wrapFunction1(jl_StringBuilder_append), "$append12", $rt_wrapFunction1(jl_StringBuilder_append5), "$append2", $rt_wrapFunction1(jl_StringBuilder_append0), "$append16", $rt_wrapFunction1(jl_StringBuilder_append2), "$append24", $rt_wrapFunction1(jl_StringBuilder_append3),
+"$append0", $rt_wrapFunction1(jl_StringBuilder_append1), "$append22", $rt_wrapFunction3(jl_StringBuilder_append6), "$append11", $rt_wrapFunction1(jl_StringBuilder_append11), "$append23", $rt_wrapFunction3(jl_StringBuilder_append10), "$append15", $rt_wrapFunction1(jl_StringBuilder_append9), "$insert17", $rt_wrapFunction2(jl_StringBuilder_insert0), "$insert16", $rt_wrapFunction2(jl_StringBuilder_insert1), "$insert13", $rt_wrapFunction4(jl_StringBuilder_insert6), "$insert12", $rt_wrapFunction4(jl_StringBuilder_insert9),
 "$insert14", $rt_wrapFunction2(jl_StringBuilder_insert11), "$insert15", $rt_wrapFunction2(jl_StringBuilder_insert7), "$delete1", $rt_wrapFunction2(jl_StringBuilder_delete), "$deleteCharAt", $rt_wrapFunction1(jl_StringBuilder_deleteCharAt), "$insert18", $rt_wrapFunction2(jl_StringBuilder_insert3), "$substring0", $rt_wrapFunction2(jl_StringBuilder_substring), "$setLength", $rt_wrapFunction1(jl_StringBuilder_setLength), "$subSequence", $rt_wrapFunction2(jl_StringBuilder_subSequence), "$insert7", $rt_wrapFunction4(jl_StringBuilder_insert2),
 "$append4", $rt_wrapFunction3(jl_StringBuilder_append8), "$insert6", $rt_wrapFunction4(jl_StringBuilder_insert8), "$append3", $rt_wrapFunction3(jl_StringBuilder_append7), "$charAt", $rt_wrapFunction1(jl_StringBuilder_charAt), "$length", $rt_wrapFunction0(jl_StringBuilder_length), "$toString", $rt_wrapFunction0(jl_StringBuilder_toString), "$ensureCapacity", $rt_wrapFunction1(jl_StringBuilder_ensureCapacity), "$insert", $rt_wrapFunction2(jl_StringBuilder_insert5), "$insert5", $rt_wrapFunction2(jl_StringBuilder_insert4),
-"$insert4", $rt_wrapFunction2(jl_StringBuilder_insert10), "$insert2", $rt_wrapFunction2(jl_StringBuilder_insert), "$insert0", $rt_wrapFunction2(jl_StringBuilder_insert12), "$append26", $rt_wrapFunction1(jl_StringBuilder_append3)]]);
-$rt_metadata([clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0_accept0), "$accept2", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0_accept)],
-jur_CompositeRangeSet, "CompositeRangeSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_67", $rt_wrapFunction2(jur_CompositeRangeSet__init_0), "$matches", $rt_wrapFunction3(jur_CompositeRangeSet_matches), "$setNext", $rt_wrapFunction1(jur_CompositeRangeSet_setNext), "$getName", $rt_wrapFunction0(jur_CompositeRangeSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CompositeRangeSet_hasConsumed), "$first", $rt_wrapFunction1(jur_CompositeRangeSet_first)],
+"$insert4", $rt_wrapFunction2(jl_StringBuilder_insert10), "$insert2", $rt_wrapFunction2(jl_StringBuilder_insert), "$insert0", $rt_wrapFunction2(jl_StringBuilder_insert12), "$append26", $rt_wrapFunction1(jl_StringBuilder_append4)],
+clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0_accept0), "$accept1", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_0_accept)],
+jur_CompositeRangeSet, "CompositeRangeSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_71", $rt_wrapFunction2(jur_CompositeRangeSet__init_0), "$matches", $rt_wrapFunction3(jur_CompositeRangeSet_matches), "$setNext", $rt_wrapFunction1(jur_CompositeRangeSet_setNext), "$getName", $rt_wrapFunction0(jur_CompositeRangeSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CompositeRangeSet_hasConsumed), "$first", $rt_wrapFunction1(jur_CompositeRangeSet_first)],
 ju_ConcurrentModificationException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_ConcurrentModificationException__init_0)],
 clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1_accept0), "$accept", $rt_wrapFunction1(clc_AppUtilities$loadNoteIntoEditor$lambda$_1_1_accept)],
 clcu_TreeView$render$lambda$_6_0, 0, jl_Object, [juf_Function], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeView$render$lambda$_6_0__init_), "$apply0", $rt_wrapFunction1(clcu_TreeView$render$lambda$_6_0_apply0), "$apply3", $rt_wrapFunction1(clcu_TreeView$render$lambda$_6_0_apply)],
-jur_FinalSet, "FinalSet", 7, jur_FSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_FinalSet__init_), "$matches", $rt_wrapFunction3(jur_FinalSet_matches), "$getName", $rt_wrapFunction0(jur_FinalSet_getName)],
-clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction1(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0_run)],
+jur_FinalSet, "FinalSet", 9, jur_FSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_FinalSet__init_), "$matches", $rt_wrapFunction3(jur_FinalSet_matches), "$getName", $rt_wrapFunction0(jur_FinalSet_getName)],
+clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_24", $rt_wrapFunction1(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_0_run)],
 clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$lambda$deleteRecursive$12$lambda$_29_1_accept)],
-jur_EmptySet, "EmptySet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_4", $rt_wrapFunction1(jur_EmptySet__init_0), "$accepts", $rt_wrapFunction2(jur_EmptySet_accepts), "$find", $rt_wrapFunction3(jur_EmptySet_find), "$findBack", $rt_wrapFunction4(jur_EmptySet_findBack), "$getName", $rt_wrapFunction0(jur_EmptySet_getName), "$hasConsumed", $rt_wrapFunction1(jur_EmptySet_hasConsumed)],
+jur_EmptySet, "EmptySet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction1(jur_EmptySet__init_0), "$accepts", $rt_wrapFunction2(jur_EmptySet_accepts), "$find", $rt_wrapFunction3(jur_EmptySet_find), "$findBack", $rt_wrapFunction4(jur_EmptySet_findBack), "$getName", $rt_wrapFunction0(jur_EmptySet_getName), "$hasConsumed", $rt_wrapFunction1(jur_EmptySet_hasConsumed)],
+clcii_IDBDatabase$UpgradeCallback, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 clcii_IDBUpgradeDB, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcu_TreeOperations$renameNote$lambda$_4_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$renameNote$lambda$_4_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$renameNote$lambda$_4_0_run)],
+jl_StackTraceElement, 0, jl_Object, [ji_Serializable], 4, 3, 0, 0, ["$toString", $rt_wrapFunction0(jl_StackTraceElement_toString)],
+clcs_UndoTreeRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_77", $rt_wrapFunction1(clcs_UndoTreeRepository__init_), "$save0", $rt_wrapFunction3(clcs_UndoTreeRepository_save), "$get3", $rt_wrapFunction3(clcs_UndoTreeRepository_get)],
+clcu_TreeOperations$renameNote$lambda$_4_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction1(clcu_TreeOperations$renameNote$lambda$_4_0__init_)],
 clcu_TreeOperations$renameNote$lambda$_4_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$renameNote$lambda$_4_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$renameNote$lambda$_4_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$renameNote$lambda$_4_1_accept)],
-jur_AbstractCharClass$LazyASCII, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyASCII__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyASCII_computeValue)],
-ji_IOException, 0, jl_Exception, [], 0, 3, 0, 0, 0,
-clcs_NoteRepository$save$lambda$_2_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1_apply$exported$0)],
-clcs_NoteRepository$save$lambda$_2_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_94", $rt_wrapFunction3(clcs_NoteRepository$save$lambda$_2_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply$exported$0)],
-clcu_TreeOperations$importLibrary$lambda$_14_0, 0, jl_Object, [clcu_TreeOperations$FileContentCallback], 0, 3, 0, 0, ["$_init_18", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0__init_), "$onFileRead", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead), "$onFileRead$exported$0", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead$exported$0)],
+jur_AbstractCharClass$LazyASCII, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyASCII__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyASCII_computeValue)]]);
+$rt_metadata([ji_IOException, 0, jl_Exception, [], 0, 3, 0, 0, 0,
+clcs_NoteRepository$save$lambda$_2_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_1_apply$exported$0)],
+clcs_NoteRepository$save$lambda$_2_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_102", $rt_wrapFunction2(clcs_NoteRepository$save$lambda$_2_0__init_), "$apply0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply0), "$apply", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_NoteRepository$save$lambda$_2_0_apply$exported$0)],
+clcu_TreeOperations$importLibrary$lambda$_14_0, 0, jl_Object, [clcu_TreeOperations$FileContentCallback], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0__init_), "$onFileRead", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead), "$onFileRead$exported$0", $rt_wrapFunction1(clcu_TreeOperations$importLibrary$lambda$_14_0_onFileRead$exported$0)],
 clcu_ContextMenu, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_ContextMenu__init_), "$show", $rt_wrapFunction3(clcu_ContextMenu_show), "$hide", $rt_wrapFunction0(clcu_ContextMenu_hide)],
-clcu_TreeOperations$deleteNote$lambda$_6_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction4(clcu_TreeOperations$deleteNote$lambda$_6_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteNote$lambda$_6_0_run)],
-ju_AbstractList$1, 0, jl_Object, [ju_Iterator], 0, 0, 0, 0, ["$_init_46", $rt_wrapFunction1(ju_AbstractList$1__init_), "$hasNext", $rt_wrapFunction0(ju_AbstractList$1_hasNext), "$next", $rt_wrapFunction0(ju_AbstractList$1_next)],
-jur_Quantifier, "Quantifier", 7, jur_SpecialToken, [jl_Cloneable], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction2(jur_Quantifier__init_), "$min0", $rt_wrapFunction0(jur_Quantifier_min), "$max0", $rt_wrapFunction0(jur_Quantifier_max), "$toString", $rt_wrapFunction0(jur_Quantifier_toString)],
-jur_AbstractCharClass$LazyJavaUpperCase$1, "AbstractCharClass$LazyJavaUpperCase$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_105", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUpperCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUpperCase$1_contains)],
+clcu_TreeOperations$deleteNote$lambda$_6_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_21", $rt_wrapFunction3(clcu_TreeOperations$deleteNote$lambda$_6_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$deleteNote$lambda$_6_0_run)],
+ju_AbstractList$1, 0, jl_Object, [ju_Iterator], 0, 0, 0, 0, ["$_init_49", $rt_wrapFunction1(ju_AbstractList$1__init_), "$hasNext", $rt_wrapFunction0(ju_AbstractList$1_hasNext), "$next", $rt_wrapFunction0(ju_AbstractList$1_next)],
+jur_Quantifier, "Quantifier", 9, jur_SpecialToken, [jl_Cloneable], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction2(jur_Quantifier__init_), "$min0", $rt_wrapFunction0(jur_Quantifier_min), "$max0", $rt_wrapFunction0(jur_Quantifier_max), "$toString", $rt_wrapFunction0(jur_Quantifier_toString)],
+jur_AbstractCharClass$LazyJavaUpperCase$1, "AbstractCharClass$LazyJavaUpperCase$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_116", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUpperCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaUpperCase$1_contains)],
 ju_ListIterator, 0, jl_Object, [ju_Iterator], 3, 3, 0, 0, 0,
-clcl_LibraryManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_17", $rt_wrapFunction1(clcl_LibraryManager__init_), "$exportLibrary", $rt_wrapFunction3(clcl_LibraryManager_exportLibrary), "$importLibrary", $rt_wrapFunction3(clcl_LibraryManager_importLibrary)],
+clcuc_CommandRegistry, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcuc_CommandRegistry__init_), "$register", $rt_wrapFunction1(clcuc_CommandRegistry_register), "$getEnabledCommands", $rt_wrapFunction0(clcuc_CommandRegistry_getEnabledCommands)],
+clcl_LibraryManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_18", $rt_wrapFunction1(clcl_LibraryManager__init_), "$exportLibrary", $rt_wrapFunction3(clcl_LibraryManager_exportLibrary), "$importLibrary", $rt_wrapFunction3(clcl_LibraryManager_importLibrary)],
 clcii_IDB, 0, jl_Object, [], 0, 3, 0, 0, 0,
 otpp_ResourceAccessor, 0, jl_Object, [], 4, 0, 0, 0, 0,
-jur_PossessiveQuantifierSet, "PossessiveQuantifierSet", 7, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_PossessiveQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveQuantifierSet_matches)],
-ju_Locale, 0, jl_Object, [jl_Cloneable, ji_Serializable], 4, 3, 0, ju_Locale_$callClinit, ["$_init_92", $rt_wrapFunction2(ju_Locale__init_1), "$_init_12", $rt_wrapFunction3(ju_Locale__init_0), "$getCountry", $rt_wrapFunction0(ju_Locale_getCountry), "$getLanguage", $rt_wrapFunction0(ju_Locale_getLanguage)],
+jur_PossessiveQuantifierSet, "PossessiveQuantifierSet", 9, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_PossessiveQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveQuantifierSet_matches)],
+ju_Locale, 0, jl_Object, [jl_Cloneable, ji_Serializable], 4, 3, 0, ju_Locale_$callClinit, ["$_init_100", $rt_wrapFunction2(ju_Locale__init_1), "$_init_13", $rt_wrapFunction3(ju_Locale__init_0), "$getCountry", $rt_wrapFunction0(ju_Locale_getCountry), "$getLanguage", $rt_wrapFunction0(ju_Locale_getLanguage)],
 jl_Short, 0, jl_Number, [jl_Comparable], 0, 3, 0, jl_Short_$callClinit, 0,
-jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1, "AbstractCharClass$LazyJavaIdentifierIgnorable$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_118", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1_contains)],
+jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1, "AbstractCharClass$LazyJavaIdentifierIgnorable$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_129", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaIdentifierIgnorable$1_contains)],
+jl_Thread$UncaughtExceptionHandler, 0, jl_Object, [], 3, 3, 0, 0, 0,
+jl_DefaultUncaughtExceptionHandler, 0, jl_Object, [jl_Thread$UncaughtExceptionHandler], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_DefaultUncaughtExceptionHandler__init_)],
 jt_DecimalFormat$1, 0, jl_Object, [], 32, 0, 0, jt_DecimalFormat$1_$callClinit, 0,
-clcs_NoteRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_71", $rt_wrapFunction2(clcs_NoteRepository__init_0), "$_init_93", $rt_wrapFunction3(clcs_NoteRepository__init_), "$save", $rt_wrapFunction3(clcs_NoteRepository_save), "$get3", $rt_wrapFunction3(clcs_NoteRepository_get), "$getAll", $rt_wrapFunction2(clcs_NoteRepository_getAll), "$delete", $rt_wrapFunction3(clcs_NoteRepository_delete), "$getCachedNotes", $rt_wrapFunction0(clcs_NoteRepository_getCachedNotes)],
-jur_AbstractCharClass$LazyJavaLetter$1, "AbstractCharClass$LazyJavaLetter$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_15", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetter$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetter$1_contains)],
-jur_ReluctantQuantifierSet, "ReluctantQuantifierSet", 7, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_ReluctantQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantQuantifierSet_matches)],
-clce_EditorManager$waitForCodeMirror$lambda$_6_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_6_0__init_), "$handleEvent", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_6_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clce_EditorManager$waitForCodeMirror$lambda$_6_0_handleEvent$exported$0)],
+clcs_NoteRepository, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_77", $rt_wrapFunction1(clcs_NoteRepository__init_0), "$_init_101", $rt_wrapFunction2(clcs_NoteRepository__init_), "$save", $rt_wrapFunction3(clcs_NoteRepository_save), "$saveMultiple", $rt_wrapFunction3(clcs_NoteRepository_saveMultiple), "$get3", $rt_wrapFunction3(clcs_NoteRepository_get), "$getAll", $rt_wrapFunction2(clcs_NoteRepository_getAll), "$delete", $rt_wrapFunction3(clcs_NoteRepository_delete), "$getCachedNotes", $rt_wrapFunction0(clcs_NoteRepository_getCachedNotes)],
+jur_AbstractCharClass$LazyJavaLetter$1, "AbstractCharClass$LazyJavaLetter$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_16", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetter$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLetter$1_contains)],
+jur_ReluctantQuantifierSet, "ReluctantQuantifierSet", 9, jur_LeafQuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_ReluctantQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantQuantifierSet_matches)],
 clcm_Library, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcm_Library__init_), "$getName", $rt_wrapFunction0(clcm_Library_getName), "$setName", $rt_wrapFunction1(clcm_Library_setName), "$setRootNoteId", $rt_wrapFunction1(clcm_Library_setRootNoteId), "$getVersion", $rt_wrapFunction0(clcm_Library_getVersion), "$setVersion", $rt_wrapFunction1(clcm_Library_setVersion), "$getExported", $rt_wrapFunction0(clcm_Library_getExported), "$setExported", $rt_wrapFunction1(clcm_Library_setExported), "$getAuthor",
 $rt_wrapFunction0(clcm_Library_getAuthor), "$setAuthor", $rt_wrapFunction1(clcm_Library_setAuthor), "$getNotes", $rt_wrapFunction0(clcm_Library_getNotes), "$setNotes", $rt_wrapFunction1(clcm_Library_setNotes)],
-ju_Comparator$comparing$lambda$_9_0, 0, jl_Object, [ju_Comparator], 0, 3, 0, 0, ["$_init_31", $rt_wrapFunction1(ju_Comparator$comparing$lambda$_9_0__init_), "$compare", $rt_wrapFunction2(ju_Comparator$comparing$lambda$_9_0_compare)],
+ju_Comparator$comparing$lambda$_9_0, 0, jl_Object, [ju_Comparator], 0, 3, 0, 0, ["$_init_33", $rt_wrapFunction1(ju_Comparator$comparing$lambda$_9_0__init_), "$compare", $rt_wrapFunction2(ju_Comparator$comparing$lambda$_9_0_compare)],
 ju_Map$Entry, 0, jl_Object, [], 3, 3, 0, 0, 0,
-ju_MapEntry, 0, jl_Object, [ju_Map$Entry, jl_Cloneable], 0, 0, 0, 0, ["$_init_99", $rt_wrapFunction2(ju_MapEntry__init_)],
-ju_HashMap$HashEntry, 0, ju_MapEntry, [], 0, 0, 0, 0, ["$_init_120", $rt_wrapFunction2(ju_HashMap$HashEntry__init_)],
+ju_MapEntry, 0, jl_Object, [ju_Map$Entry, jl_Cloneable], 0, 0, 0, 0, ["$_init_108", $rt_wrapFunction2(ju_MapEntry__init_)],
+ju_HashMap$HashEntry, 0, ju_MapEntry, [], 0, 0, 0, 0, ["$_init_131", $rt_wrapFunction2(ju_HashMap$HashEntry__init_)],
 clcu_TreeOperations$appendChild$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$appendChild$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$appendChild$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$appendChild$lambda$_2_1_accept)],
-clcu_TreeOperations$appendChild$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$appendChild$lambda$_2_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$appendChild$lambda$_2_0_run)],
-jur_EOISet, "EOISet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_EOISet__init_), "$matches", $rt_wrapFunction3(jur_EOISet_matches), "$hasConsumed", $rt_wrapFunction1(jur_EOISet_hasConsumed), "$getName", $rt_wrapFunction0(jur_EOISet_getName)],
+clcu_TreeOperations$appendChild$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction1(clcu_TreeOperations$appendChild$lambda$_2_0__init_)],
+jur_EOISet, "EOISet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_EOISet__init_), "$matches", $rt_wrapFunction3(jur_EOISet_matches), "$hasConsumed", $rt_wrapFunction1(jur_EOISet_hasConsumed), "$getName", $rt_wrapFunction0(jur_EOISet_getName)],
+clcic_Extensions$UpdateCallback, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clce_EditorManager$lambda$new$1$lambda$_13_0, 0, jl_Object, [clcic_Extensions$UpdateCallback], 0, 3, 0, 0, ["$_init_87", $rt_wrapFunction1(clce_EditorManager$lambda$new$1$lambda$_13_0__init_), "$onUpdate", $rt_wrapFunction0(clce_EditorManager$lambda$new$1$lambda$_13_0_onUpdate), "$onUpdate$exported$0", $rt_wrapFunction0(clce_EditorManager$lambda$new$1$lambda$_13_0_onUpdate$exported$0)],
 jur_AbstractCharClass$LazyUpper, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyUpper__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyUpper_computeValue)],
-ju_HashMap$KeyIterator, 0, ju_HashMap$AbstractMapIterator, [ju_Iterator], 0, 0, 0, 0, ["$_init_38", $rt_wrapFunction1(ju_HashMap$KeyIterator__init_), "$next", $rt_wrapFunction0(ju_HashMap$KeyIterator_next)],
-otji_JSWrapper, "JSWrapper", 13, jl_Object, [], 4, 3, 0, otji_JSWrapper_$callClinit, ["$toString", $rt_wrapFunction0(otji_JSWrapper_toString)],
-ju_HashSet, "HashSet", 6, ju_AbstractSet, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_HashSet__init_0), "$_init_38", $rt_wrapFunction1(ju_HashSet__init_), "$add2", $rt_wrapFunction1(ju_HashSet_add), "$contains0", $rt_wrapFunction1(ju_HashSet_contains), "$iterator", $rt_wrapFunction0(ju_HashSet_iterator), "$remove1", $rt_wrapFunction1(ju_HashSet_remove)],
-clcu_AutoSaveManager$performSave$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_1_accept)],
-clcu_AutoSaveManager$performSave$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_0__init_), "$run", $rt_wrapFunction0(clcu_AutoSaveManager$performSave$lambda$_2_0_run)],
-clce_EditorManager$_init_$lambda$_0_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_80", $rt_wrapFunction2(clce_EditorManager$_init_$lambda$_0_0__init_), "$run", $rt_wrapFunction0(clce_EditorManager$_init_$lambda$_0_0_run)]]);
-$rt_metadata([jur_MultiLineSOLSet, "MultiLineSOLSet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_MultiLineSOLSet__init_), "$matches", $rt_wrapFunction3(jur_MultiLineSOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_MultiLineSOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_MultiLineSOLSet_getName)],
+ju_HashMap$KeyIterator, 0, ju_HashMap$AbstractMapIterator, [ju_Iterator], 0, 0, 0, 0, ["$_init_42", $rt_wrapFunction1(ju_HashMap$KeyIterator__init_), "$next", $rt_wrapFunction0(ju_HashMap$KeyIterator_next)],
+otji_JSWrapper, "JSWrapper", 15, jl_Object, [], 4, 3, 0, otji_JSWrapper_$callClinit, ["$equals", $rt_wrapFunction1(otji_JSWrapper_equals), "$toString", $rt_wrapFunction0(otji_JSWrapper_toString)],
+ju_HashSet, "HashSet", 8, ju_AbstractSet, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_HashSet__init_0), "$_init_42", $rt_wrapFunction1(ju_HashSet__init_), "$add2", $rt_wrapFunction1(ju_HashSet_add), "$contains0", $rt_wrapFunction1(ju_HashSet_contains), "$iterator", $rt_wrapFunction0(ju_HashSet_iterator), "$remove1", $rt_wrapFunction1(ju_HashSet_remove), "$size", $rt_wrapFunction0(ju_HashSet_size)],
+clcu_AutoSaveManager$performSave$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AutoSaveManager$performSave$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_1_accept)],
+clcs_AttachmentRepository$delete$lambda$_4_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_1__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_1_apply$exported$0)],
+clcu_AutoSaveManager$performSave$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_80", $rt_wrapFunction1(clcu_AutoSaveManager$performSave$lambda$_2_0__init_)],
+clce_EditorManager$_init_$lambda$_0_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction2(clce_EditorManager$_init_$lambda$_0_0__init_), "$run", $rt_wrapFunction0(clce_EditorManager$_init_$lambda$_0_0_run)],
+clcs_AttachmentRepository$delete$lambda$_4_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_22", $rt_wrapFunction2(clcs_AttachmentRepository$delete$lambda$_4_0__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_0_apply0), "$apply", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$delete$lambda$_4_0_apply$exported$0)],
+jur_MultiLineSOLSet, "MultiLineSOLSet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_68", $rt_wrapFunction1(jur_MultiLineSOLSet__init_), "$matches", $rt_wrapFunction3(jur_MultiLineSOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_MultiLineSOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_MultiLineSOLSet_getName)],
 ju_LinkedList, 0, ju_AbstractSequentialList, [ju_Deque], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_LinkedList__init_), "$size", $rt_wrapFunction0(ju_LinkedList_size), "$clear", $rt_wrapFunction0(ju_LinkedList_clear), "$listIterator", $rt_wrapFunction0(ju_LinkedList_listIterator), "$addFirst", $rt_wrapFunction1(ju_LinkedList_addFirst), "$removeLast", $rt_wrapFunction0(ju_LinkedList_removeLast), "$pollLast", $rt_wrapFunction0(ju_LinkedList_pollLast)],
 clcu_ContextMenu$ClickHandler, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
-clcu_ContextMenu$createMenuItem$lambda$_5_0, 0, jl_Object, [clcu_ContextMenu$ClickHandler], 0, 3, 0, 0, ["$_init_89", $rt_wrapFunction2(clcu_ContextMenu$createMenuItem$lambda$_5_0__init_), "$onClick", $rt_wrapFunction0(clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick), "$onClick$exported$0", $rt_wrapFunction0(clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick$exported$0)],
-clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_110", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0)],
+clcu_ContextMenu$createMenuItem$lambda$_5_0, 0, jl_Object, [clcu_ContextMenu$ClickHandler], 0, 3, 0, 0, ["$_init_98", $rt_wrapFunction2(clcu_ContextMenu$createMenuItem$lambda$_5_0__init_), "$onClick", $rt_wrapFunction0(clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick), "$onClick$exported$0", $rt_wrapFunction0(clcu_ContextMenu$createMenuItem$lambda$_5_0_onClick$exported$0)],
+clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_121", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0_handleEvent$exported$0)],
 jur_AbstractCharClass$LazyLower, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyLower__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyLower_computeValue)],
-clc_LemmaNetApp$lambda$main$2$lambda$_22_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$main$2$lambda$_22_0__init_), "$apply0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply0), "$apply4", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply), "$apply$exported$0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_22_0_apply$exported$0)],
-ju_IllegalFormatConversionException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_113", $rt_wrapFunction2(ju_IllegalFormatConversionException__init_0)],
-clc_LemmaNetApp$lambda$main$2$lambda$_22_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$main$2$lambda$_22_1__init_), "$apply0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_22_1_apply), "$apply$exported$0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$main$2$lambda$_22_1_apply$exported$0)],
-jt_DecimalFormat$PercentField, "DecimalFormat$PercentField", 8, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$PercentField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$PercentField_render)],
+ju_IllegalFormatConversionException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_124", $rt_wrapFunction2(ju_IllegalFormatConversionException__init_0)]]);
+$rt_metadata([jt_DecimalFormat$PercentField, "DecimalFormat$PercentField", 10, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$PercentField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$PercentField_render), "$equals", $rt_wrapFunction1(jt_DecimalFormat$PercentField_equals)],
 jur_AbstractCharClass$LazyJavaTitleCase, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaTitleCase__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaTitleCase_computeValue)],
 ju_AbstractMap, 0, jl_Object, [ju_Map], 1, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_AbstractMap__init_)],
-clcm_Note, "Note", 4, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcm_Note__init_0), "$touch", $rt_wrapFunction0(clcm_Note_touch), "$toJSO", $rt_wrapFunction0(clcm_Note_toJSO), "$getId", $rt_wrapFunction0(clcm_Note_getId), "$setId", $rt_wrapFunction1(clcm_Note_setId), "$getTitle", $rt_wrapFunction0(clcm_Note_getTitle), "$setTitle", $rt_wrapFunction1(clcm_Note_setTitle), "$getParentId", $rt_wrapFunction0(clcm_Note_getParentId), "$setParentId", $rt_wrapFunction1(clcm_Note_setParentId), "$getContent",
+clcm_Note, "Note", 6, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcm_Note__init_0), "$touch", $rt_wrapFunction0(clcm_Note_touch), "$toJSO0", $rt_wrapFunction0(clcm_Note_toJSO), "$getId", $rt_wrapFunction0(clcm_Note_getId), "$setId", $rt_wrapFunction1(clcm_Note_setId), "$getTitle", $rt_wrapFunction0(clcm_Note_getTitle), "$setTitle", $rt_wrapFunction1(clcm_Note_setTitle), "$getParentId", $rt_wrapFunction0(clcm_Note_getParentId), "$setParentId", $rt_wrapFunction1(clcm_Note_setParentId), "$getContent",
 $rt_wrapFunction0(clcm_Note_getContent), "$setContent", $rt_wrapFunction1(clcm_Note_setContent), "$getTags", $rt_wrapFunction0(clcm_Note_getTags), "$getDependencies", $rt_wrapFunction0(clcm_Note_getDependencies), "$getCreated", $rt_wrapFunction0(clcm_Note_getCreated), "$setCreated", $rt_wrapFunction1(clcm_Note_setCreated), "$getUpdated", $rt_wrapFunction0(clcm_Note_getUpdated), "$setUpdated", $rt_wrapFunction1(clcm_Note_setUpdated)],
-jur_PreviousMatch, "PreviousMatch", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_PreviousMatch__init_), "$matches", $rt_wrapFunction3(jur_PreviousMatch_matches), "$hasConsumed", $rt_wrapFunction1(jur_PreviousMatch_hasConsumed), "$getName", $rt_wrapFunction0(jur_PreviousMatch_getName)],
-jur_NonCapFSet, "NonCapFSet", 7, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_NonCapFSet__init_), "$matches", $rt_wrapFunction3(jur_NonCapFSet_matches), "$getName", $rt_wrapFunction0(jur_NonCapFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_NonCapFSet_hasConsumed)],
-jur_UCISupplCharSet, "UCISupplCharSet", 7, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UCISupplCharSet__init_), "$accepts", $rt_wrapFunction2(jur_UCISupplCharSet_accepts), "$getName", $rt_wrapFunction0(jur_UCISupplCharSet_getName)],
-clcii_IDBDatabase, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
+clcu_Modal$setupEventHandlers$lambda$_3_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_25", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_0_handleEvent$exported$0)],
+clcu_Modal$setupEventHandlers$lambda$_3_1, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_25", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_1__init_), "$handleEvent", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_1_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_Modal$setupEventHandlers$lambda$_3_1_handleEvent$exported$0)],
+jur_PreviousMatch, "PreviousMatch", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_PreviousMatch__init_), "$matches", $rt_wrapFunction3(jur_PreviousMatch_matches), "$hasConsumed", $rt_wrapFunction1(jur_PreviousMatch_hasConsumed), "$getName", $rt_wrapFunction0(jur_PreviousMatch_getName)],
+clc_LemmaNetApp$loadInitialNote$lambda$_8_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$loadInitialNote$lambda$_8_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_8_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_8_1_accept)],
+clcu_AttachmentPanel, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AttachmentPanel__init_), "$loadAttachments", $rt_wrapFunction1(clcu_AttachmentPanel_loadAttachments)],
+clc_LemmaNetApp$loadInitialNote$lambda$_8_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$loadInitialNote$lambda$_8_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_8_0_accept0), "$accept2", $rt_wrapFunction1(clc_LemmaNetApp$loadInitialNote$lambda$_8_0_accept)],
+jur_NonCapFSet, "NonCapFSet", 9, jur_FSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_NonCapFSet__init_), "$matches", $rt_wrapFunction3(jur_NonCapFSet_matches), "$getName", $rt_wrapFunction0(jur_NonCapFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_NonCapFSet_hasConsumed)],
+clc_AppState, 0, jl_Object, [], 0, 3, 0, 0, 0,
+jur_UCISupplCharSet, "UCISupplCharSet", 9, jur_LeafSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UCISupplCharSet__init_), "$accepts", $rt_wrapFunction2(jur_UCISupplCharSet_accepts), "$getName", $rt_wrapFunction0(jur_UCISupplCharSet_getName)],
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0, 0, jl_Object, [clcii_IDBDatabase$UpgradeCallback], 0, 3, 0, 0, ["$_init_128", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0__init_), "$onUpgrade", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0_onUpgrade), "$onUpgrade$exported$0", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0_onUpgrade$exported$0)],
 jl_System, 0, jl_Object, [], 4, 3, 0, 0, 0,
+clcii_IDBDatabase, 0, jl_Object, [otj_JSObject], 3, 3, 0, 0, 0,
 jm_Conversion, 0, jl_Object, [], 0, 0, 0, jm_Conversion_$callClinit, 0,
-clc_Logger, 0, jl_Object, [], 0, 3, 0, 0, 0,
-jur_AbstractCharClass$LazyRange, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_5", $rt_wrapFunction2(jur_AbstractCharClass$LazyRange__init_0), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyRange_computeValue)],
+clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_128", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1__init_), "$apply0", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply0), "$apply4", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1_apply$exported$0)],
+clc_Logger, 0, jl_Object, [], 0, 3, 0, clc_Logger_$callClinit, 0,
+jur_AbstractCharClass$LazyRange, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_6", $rt_wrapFunction2(jur_AbstractCharClass$LazyRange__init_0), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyRange_computeValue)],
 jur_AbstractCharClass$LazyXDigit, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyXDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyXDigit_computeValue)],
 ju_LinkedList$Entry, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(ju_LinkedList$Entry__init_)],
 jur_Matcher, 0, jl_Object, [jur_MatchResult], 4, 3, 0, 0, ["$appendReplacement", $rt_wrapFunction2(jur_Matcher_appendReplacement), "$reset0", $rt_wrapFunction0(jur_Matcher_reset), "$appendTail", $rt_wrapFunction1(jur_Matcher_appendTail), "$replaceAll", $rt_wrapFunction1(jur_Matcher_replaceAll), "$group", $rt_wrapFunction1(jur_Matcher_group), "$find1", $rt_wrapFunction1(jur_Matcher_find), "$find0", $rt_wrapFunction0(jur_Matcher_find0), "$start", $rt_wrapFunction1(jur_Matcher_start0), "$end", $rt_wrapFunction1(jur_Matcher_end0),
-"$start0", $rt_wrapFunction0(jur_Matcher_start), "$end0", $rt_wrapFunction0(jur_Matcher_end), "$hasTransparentBounds", $rt_wrapFunction0(jur_Matcher_hasTransparentBounds), "$_init_54", $rt_wrapFunction2(jur_Matcher__init_)],
-jur_DotAllSet, "DotAllSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_DotAllSet__init_), "$matches", $rt_wrapFunction3(jur_DotAllSet_matches), "$getName", $rt_wrapFunction0(jur_DotAllSet_getName), "$setNext", $rt_wrapFunction1(jur_DotAllSet_setNext), "$getType", $rt_wrapFunction0(jur_DotAllSet_getType), "$hasConsumed", $rt_wrapFunction1(jur_DotAllSet_hasConsumed)],
+"$start0", $rt_wrapFunction0(jur_Matcher_start), "$end0", $rt_wrapFunction0(jur_Matcher_end), "$hasTransparentBounds", $rt_wrapFunction0(jur_Matcher_hasTransparentBounds), "$_init_58", $rt_wrapFunction2(jur_Matcher__init_)],
+jur_DotAllSet, "DotAllSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_DotAllSet__init_), "$matches", $rt_wrapFunction3(jur_DotAllSet_matches), "$getName", $rt_wrapFunction0(jur_DotAllSet_getName), "$setNext", $rt_wrapFunction1(jur_DotAllSet_setNext), "$getType", $rt_wrapFunction0(jur_DotAllSet_getType), "$hasConsumed", $rt_wrapFunction1(jur_DotAllSet_hasConsumed)],
 jt_FieldPosition, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_0", $rt_wrapFunction1(jt_FieldPosition__init_)],
-jur_AbstractCharClass$LazyJavaLowerCase$1, "AbstractCharClass$LazyJavaLowerCase$1", 7, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_88", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLowerCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLowerCase$1_contains)],
-jur_UCISupplRangeSet, "UCISupplRangeSet", 7, jur_SupplRangeSet, [], 0, 0, 0, 0, ["$_init_66", $rt_wrapFunction1(jur_UCISupplRangeSet__init_), "$contains", $rt_wrapFunction1(jur_UCISupplRangeSet_contains), "$getName", $rt_wrapFunction0(jur_UCISupplRangeSet_getName)],
+jur_AbstractCharClass$LazyJavaLowerCase$1, "AbstractCharClass$LazyJavaLowerCase$1", 9, jur_AbstractCharClass, [], 0, 0, 0, 0, ["$_init_94", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLowerCase$1__init_), "$contains", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaLowerCase$1_contains)],
+jur_UCISupplRangeSet, "UCISupplRangeSet", 9, jur_SupplRangeSet, [], 0, 0, 0, 0, ["$_init_70", $rt_wrapFunction1(jur_UCISupplRangeSet__init_), "$contains", $rt_wrapFunction1(jur_UCISupplRangeSet_contains), "$getName", $rt_wrapFunction0(jur_UCISupplRangeSet_getName)],
 jur_AbstractCharClass$LazyJavaUpperCase, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUpperCase__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaUpperCase_computeValue)],
 ju_DuplicateFormatFlagsException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(ju_DuplicateFormatFlagsException__init_)],
-jur_HangulDecomposedCharSet, "HangulDecomposedCharSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_59", $rt_wrapFunction2(jur_HangulDecomposedCharSet__init_), "$setNext", $rt_wrapFunction1(jur_HangulDecomposedCharSet_setNext), "$getName", $rt_wrapFunction0(jur_HangulDecomposedCharSet_getName), "$matches", $rt_wrapFunction3(jur_HangulDecomposedCharSet_matches), "$first", $rt_wrapFunction1(jur_HangulDecomposedCharSet_first), "$hasConsumed", $rt_wrapFunction1(jur_HangulDecomposedCharSet_hasConsumed)],
+jur_HangulDecomposedCharSet, "HangulDecomposedCharSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_63", $rt_wrapFunction2(jur_HangulDecomposedCharSet__init_), "$setNext", $rt_wrapFunction1(jur_HangulDecomposedCharSet_setNext), "$getName", $rt_wrapFunction0(jur_HangulDecomposedCharSet_getName), "$matches", $rt_wrapFunction3(jur_HangulDecomposedCharSet_matches), "$first", $rt_wrapFunction1(jur_HangulDecomposedCharSet_first), "$hasConsumed", $rt_wrapFunction1(jur_HangulDecomposedCharSet_hasConsumed)],
 jur_AbstractCharClass$LazyPunct, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyPunct__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyPunct_computeValue)],
 ju_MissingFormatWidthException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(ju_MissingFormatWidthException__init_0)],
-clcu_FocusManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_FocusManager__init_)],
-clcu_AutoSaveManager$TimeoutCallback, 0, jl_Object, [otj_JSObject], 3, 0, 0, 0, 0,
-clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0, 0, jl_Object, [clcu_AutoSaveManager$TimeoutCallback], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0__init_), "$call", $rt_wrapFunction0(clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0_call), "$call$exported$0", $rt_wrapFunction0(clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0_call$exported$0)],
+clcu_FocusManager, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_FocusManager__init_), "$setCommandPalette", $rt_wrapFunction1(clcu_FocusManager_setCommandPalette)],
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_1_accept)],
+clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0__init_), "$accept0", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0_accept0), "$accept", $rt_wrapFunction1(clc_LemmaNetApp$lambda$loadInitialNote$10$lambda$_17_0_accept)],
 jm_Multiplication, 0, jl_Object, [], 0, 0, 0, jm_Multiplication_$callClinit, 0,
-clcu_TreeOperations$moveNote$lambda$_5_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$moveNote$lambda$_5_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$moveNote$lambda$_5_0_run)],
-jur_WordBoundary, "WordBoundary", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_32", $rt_wrapFunction1(jur_WordBoundary__init_), "$matches", $rt_wrapFunction3(jur_WordBoundary_matches), "$hasConsumed", $rt_wrapFunction1(jur_WordBoundary_hasConsumed), "$getName", $rt_wrapFunction0(jur_WordBoundary_getName)],
+clcu_TreeOperations$moveNote$lambda$_5_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction1(clcu_TreeOperations$moveNote$lambda$_5_0__init_)],
+jur_WordBoundary, "WordBoundary", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_36", $rt_wrapFunction1(jur_WordBoundary__init_), "$matches", $rt_wrapFunction3(jur_WordBoundary_matches), "$hasConsumed", $rt_wrapFunction1(jur_WordBoundary_hasConsumed), "$getName", $rt_wrapFunction0(jur_WordBoundary_getName)],
 clcu_TreeOperations$moveNote$lambda$_5_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$moveNote$lambda$_5_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$moveNote$lambda$_5_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$moveNote$lambda$_5_1_accept)],
 jur_AbstractCharClass$LazySpace, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazySpace__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazySpace_computeValue)],
-ju_HashMap$1, 0, ju_AbstractSet, [], 0, 0, 0, 0, ["$_init_38", $rt_wrapFunction1(ju_HashMap$1__init_), "$iterator", $rt_wrapFunction0(ju_HashMap$1_iterator)],
-ju_HashMap$2, 0, ju_AbstractCollection, [], 0, 0, 0, 0, ["$_init_38", $rt_wrapFunction1(ju_HashMap$2__init_), "$size", $rt_wrapFunction0(ju_HashMap$2_size), "$iterator", $rt_wrapFunction0(ju_HashMap$2_iterator)],
-jl_Double, "Double", 9, jl_Number, [jl_Comparable], 0, 3, 0, jl_Double_$callClinit, ["$_init_108", $rt_wrapFunction1(jl_Double__init_), "$doubleValue", $rt_wrapFunction0(jl_Double_doubleValue), "$intValue", $rt_wrapFunction0(jl_Double_intValue), "$longValue", $rt_wrapFunction0(jl_Double_longValue), "$toString", $rt_wrapFunction0(jl_Double_toString0), "$hashCode0", $rt_wrapFunction0(jl_Double_hashCode)],
+ju_HashMap$1, 0, ju_AbstractSet, [], 0, 0, 0, 0, ["$_init_42", $rt_wrapFunction1(ju_HashMap$1__init_), "$iterator", $rt_wrapFunction0(ju_HashMap$1_iterator)],
+ju_HashMap$2, 0, ju_AbstractCollection, [], 0, 0, 0, 0, ["$_init_42", $rt_wrapFunction1(ju_HashMap$2__init_), "$size", $rt_wrapFunction0(ju_HashMap$2_size), "$iterator", $rt_wrapFunction0(ju_HashMap$2_iterator)],
+jl_Double, "Double", 11, jl_Number, [jl_Comparable], 0, 3, 0, jl_Double_$callClinit, ["$_init_119", $rt_wrapFunction1(jl_Double__init_), "$doubleValue", $rt_wrapFunction0(jl_Double_doubleValue), "$intValue", $rt_wrapFunction0(jl_Double_intValue), "$longValue", $rt_wrapFunction0(jl_Double_longValue), "$toString", $rt_wrapFunction0(jl_Double_toString0), "$hashCode0", $rt_wrapFunction0(jl_Double_hashCode)],
 jm_Elementary, 0, jl_Object, [], 0, 0, 0, 0, 0,
-clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0, 0, jl_Object, [clcu_AutoSaveManager$TimeoutCallback], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0__init_), "$call", $rt_wrapFunction0(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call), "$call$exported$0", $rt_wrapFunction0(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call$exported$0)],
+clcu_AutoSaveManager$TimeoutCallback, 0, jl_Object, [otj_JSObject], 3, 0, 0, 0, 0,
+clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0, 0, jl_Object, [clcu_AutoSaveManager$TimeoutCallback], 0, 3, 0, 0, ["$_init_80", $rt_wrapFunction1(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0__init_), "$call", $rt_wrapFunction0(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call), "$call$exported$0", $rt_wrapFunction0(clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0_call$exported$0)],
 clcu_TreeOperations$createNewRoot$lambda$_3_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$createNewRoot$lambda$_3_1__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$createNewRoot$lambda$_3_1_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$createNewRoot$lambda$_3_1_accept)],
-clcu_TreeOperations$createNewRoot$lambda$_3_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_19", $rt_wrapFunction1(clcu_TreeOperations$createNewRoot$lambda$_3_0__init_), "$run", $rt_wrapFunction0(clcu_TreeOperations$createNewRoot$lambda$_3_0_run)],
-ju_LinkedList$SequentialListIterator, 0, jl_Object, [ju_ListIterator], 0, 0, 0, 0, ["$_init_101", $rt_wrapFunction4(ju_LinkedList$SequentialListIterator__init_), "$hasNext", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_hasNext), "$next", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_next), "$remove0", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_remove), "$hasPrevious", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_hasPrevious)],
-jur_IntHash, 0, jl_Object, [], 0, 0, 0, 0, 0]);
-$rt_metadata([jur_ReluctantAltQuantifierSet, "ReluctantAltQuantifierSet", 7, jur_AltQuantifierSet, [], 0, 0, 0, 0, ["$_init_27", $rt_wrapFunction3(jur_ReluctantAltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantAltQuantifierSet_matches)],
+clcu_TreeOperations$createNewRoot$lambda$_3_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_20", $rt_wrapFunction1(clcu_TreeOperations$createNewRoot$lambda$_3_0__init_)],
+clcu_CommandPalette$buildContent$lambda$_1_0, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_72", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_0__init_), "$handleEvent", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_0_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_0_handleEvent$exported$0)],
+clcu_CommandPalette$buildContent$lambda$_1_1, 0, jl_Object, [otjde_EventListener], 0, 3, 0, 0, ["$_init_72", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_1__init_), "$handleEvent", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_1_handleEvent), "$handleEvent$exported$0", $rt_wrapFunction1(clcu_CommandPalette$buildContent$lambda$_1_1_handleEvent$exported$0)]]);
+$rt_metadata([ju_LinkedList$SequentialListIterator, 0, jl_Object, [ju_ListIterator], 0, 0, 0, 0, ["$_init_110", $rt_wrapFunction4(ju_LinkedList$SequentialListIterator__init_), "$hasNext", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_hasNext), "$next", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_next), "$remove0", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_remove), "$hasPrevious", $rt_wrapFunction0(ju_LinkedList$SequentialListIterator_hasPrevious)],
+jur_IntHash, 0, jl_Object, [], 0, 0, 0, 0, 0,
 jl_NegativeArraySizeException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_NegativeArraySizeException__init_)],
+jur_ReluctantAltQuantifierSet, "ReluctantAltQuantifierSet", 9, jur_AltQuantifierSet, [], 0, 0, 0, 0, ["$_init_29", $rt_wrapFunction3(jur_ReluctantAltQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantAltQuantifierSet_matches)],
 jur_AbstractCharClass$LazyJavaWhitespace, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaWhitespace__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaWhitespace_computeValue)],
-jur_Matcher$1, "Matcher$1", 7, jl_Object, [], 0, 0, 0, 0, ["$_init_103", $rt_wrapFunction2(jur_Matcher$1__init_), "$toString", $rt_wrapFunction0(jur_Matcher$1_toString)],
+jur_Matcher$1, "Matcher$1", 9, jl_Object, [], 0, 0, 0, 0, ["$_init_114", $rt_wrapFunction2(jur_Matcher$1__init_), "$toString", $rt_wrapFunction0(jur_Matcher$1_toString)],
+clcs_AttachmentRepository$getAllForNote$lambda$_3_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_91", $rt_wrapFunction2(clcs_AttachmentRepository$getAllForNote$lambda$_3_0__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply0), "$apply", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_0_apply$exported$0)],
+clcs_AttachmentRepository$getAllForNote$lambda$_3_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_1__init_), "$apply0", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_AttachmentRepository$getAllForNote$lambda$_3_1_apply$exported$0)],
 jl_IllegalStateException, 0, jl_RuntimeException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_IllegalStateException__init_)],
 ju_FormatterClosedException, 0, jl_IllegalStateException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(ju_FormatterClosedException__init_)],
 jl_NumberFormatException, 0, jl_IllegalArgumentException, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(jl_NumberFormatException__init_1), "$_init_1", $rt_wrapFunction1(jl_NumberFormatException__init_)],
-clcu_TreeNavigator, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_42", $rt_wrapFunction1(clcu_TreeNavigator__init_)],
+clc_LemmaNetApp$initializeTree$lambda$_5_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_LemmaNetApp$initializeTree$lambda$_5_0__init_), "$run", $rt_wrapFunction0(clc_LemmaNetApp$initializeTree$lambda$_5_0_run)],
+clcu_TreeNavigator, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_45", $rt_wrapFunction1(clcu_TreeNavigator__init_)],
 jur_IntArrHash, 0, jl_Object, [], 0, 0, 0, 0, 0,
 jur_AbstractCharClass$LazyJavaMirrored, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaMirrored__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaMirrored_computeValue)],
 jur_AbstractCharClass$LazyJavaISOControl, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaISOControl__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaISOControl_computeValue)],
-ju_Formatter$FormatWriter, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_51", function(var_1, var_2, var_3, var_4, var_5) { ju_Formatter$FormatWriter__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$write", $rt_wrapFunction0(ju_Formatter$FormatWriter_write)],
-jur_HighSurrogateCharSet, "HighSurrogateCharSet", 7, jur_JointSet, [], 0, 0, 0, 0, ["$_init_60", $rt_wrapFunction1(jur_HighSurrogateCharSet__init_0), "$setNext", $rt_wrapFunction1(jur_HighSurrogateCharSet_setNext), "$matches", $rt_wrapFunction3(jur_HighSurrogateCharSet_matches), "$find", $rt_wrapFunction3(jur_HighSurrogateCharSet_find), "$findBack", $rt_wrapFunction4(jur_HighSurrogateCharSet_findBack), "$getName", $rt_wrapFunction0(jur_HighSurrogateCharSet_getName), "$first", $rt_wrapFunction1(jur_HighSurrogateCharSet_first),
+ju_Formatter$FormatWriter, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_55", function(var_1, var_2, var_3, var_4, var_5) { ju_Formatter$FormatWriter__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$write", $rt_wrapFunction0(ju_Formatter$FormatWriter_write)],
+jur_HighSurrogateCharSet, "HighSurrogateCharSet", 9, jur_JointSet, [], 0, 0, 0, 0, ["$_init_64", $rt_wrapFunction1(jur_HighSurrogateCharSet__init_0), "$setNext", $rt_wrapFunction1(jur_HighSurrogateCharSet_setNext), "$matches", $rt_wrapFunction3(jur_HighSurrogateCharSet_matches), "$find", $rt_wrapFunction3(jur_HighSurrogateCharSet_find), "$findBack", $rt_wrapFunction4(jur_HighSurrogateCharSet_findBack), "$getName", $rt_wrapFunction0(jur_HighSurrogateCharSet_getName), "$first", $rt_wrapFunction1(jur_HighSurrogateCharSet_first),
 "$hasConsumed", $rt_wrapFunction1(jur_HighSurrogateCharSet_hasConsumed)],
-jur_ReluctantCompositeQuantifierSet, "ReluctantCompositeQuantifierSet", 7, jur_CompositeQuantifierSet, [], 0, 0, 0, 0, ["$_init_63", $rt_wrapFunction4(jur_ReluctantCompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantCompositeQuantifierSet_matches)],
-jur_SOLSet, "SOLSet", 7, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_SOLSet__init_), "$matches", $rt_wrapFunction3(jur_SOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_SOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_SOLSet_getName)],
-jl_Enum, 0, jl_Object, [jl_Comparable, ji_Serializable], 1, 3, 0, 0, ["$_init_55", $rt_wrapFunction2(jl_Enum__init_), "$ordinal", $rt_wrapFunction0(jl_Enum_ordinal)],
-jl_Byte, 0, jl_Number, [jl_Comparable], 0, 3, 0, jl_Byte_$callClinit, ["$_init_115", $rt_wrapFunction1(jl_Byte__init_)],
+jur_ReluctantCompositeQuantifierSet, "ReluctantCompositeQuantifierSet", 9, jur_CompositeQuantifierSet, [], 0, 0, 0, 0, ["$_init_67", $rt_wrapFunction4(jur_ReluctantCompositeQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_ReluctantCompositeQuantifierSet_matches)],
+clce_UndoTree, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(clce_UndoTree__init_), "$initialize", $rt_wrapFunction1(clce_UndoTree_initialize), "$push", $rt_wrapFunction1(clce_UndoTree_push), "$undo", $rt_wrapFunction0(clce_UndoTree_undo), "$redo", $rt_wrapFunction0(clce_UndoTree_redo), "$temporalUndo", $rt_wrapFunction0(clce_UndoTree_temporalUndo), "$temporalRedo", $rt_wrapFunction0(clce_UndoTree_temporalRedo), "$getCurrentContent", $rt_wrapFunction0(clce_UndoTree_getCurrentContent), "$getNoteId",
+$rt_wrapFunction0(clce_UndoTree_getNoteId)],
+jur_SOLSet, "SOLSet", 9, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_SOLSet__init_), "$matches", $rt_wrapFunction3(jur_SOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_SOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_SOLSet_getName)],
+clce_UndoTreeManager$saveTree$lambda$_7_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoTreeManager$saveTree$lambda$_7_1__init_), "$accept0", $rt_wrapFunction1(clce_UndoTreeManager$saveTree$lambda$_7_1_accept0), "$accept", $rt_wrapFunction1(clce_UndoTreeManager$saveTree$lambda$_7_1_accept)],
+clce_UndoTreeManager$saveTree$lambda$_7_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clce_UndoTreeManager$saveTree$lambda$_7_0__init_), "$run", $rt_wrapFunction0(clce_UndoTreeManager$saveTree$lambda$_7_0_run)],
+jl_Enum, 0, jl_Object, [jl_Comparable, ji_Serializable], 1, 3, 0, 0, ["$_init_59", $rt_wrapFunction2(jl_Enum__init_), "$ordinal", $rt_wrapFunction0(jl_Enum_ordinal)],
+clcu_AttachmentPanel$loadAttachments$lambda$_2_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_112", $rt_wrapFunction1(clcu_AttachmentPanel$loadAttachments$lambda$_2_0__init_), "$accept0", $rt_wrapFunction1(clcu_AttachmentPanel$loadAttachments$lambda$_2_0_accept0), "$accept2", $rt_wrapFunction1(clcu_AttachmentPanel$loadAttachments$lambda$_2_0_accept)],
+clcu_AttachmentPanel$loadAttachments$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_AttachmentPanel$loadAttachments$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clcu_AttachmentPanel$loadAttachments$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clcu_AttachmentPanel$loadAttachments$lambda$_2_1_accept)],
+jl_Byte, 0, jl_Number, [jl_Comparable], 0, 3, 0, jl_Byte_$callClinit, ["$_init_126", $rt_wrapFunction1(jl_Byte__init_)],
 jm_RoundingMode, 0, jl_Enum, [], 12, 3, 0, jm_RoundingMode_$callClinit, 0,
 clc_AppUtilities$setMRUNoteSetting$lambda$_2_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$setMRUNoteSetting$lambda$_2_0__init_), "$run", $rt_wrapFunction0(clc_AppUtilities$setMRUNoteSetting$lambda$_2_0_run)],
 clc_AppUtilities$setMRUNoteSetting$lambda$_2_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clc_AppUtilities$setMRUNoteSetting$lambda$_2_1__init_), "$accept0", $rt_wrapFunction1(clc_AppUtilities$setMRUNoteSetting$lambda$_2_1_accept0), "$accept", $rt_wrapFunction1(clc_AppUtilities$setMRUNoteSetting$lambda$_2_1_accept)],
-clcs_IndexedDBWrapper, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcs_IndexedDBWrapper__init_), "$initialize0", $rt_wrapFunction0(clcs_IndexedDBWrapper_initialize)],
+clcs_IndexedDBWrapper, 0, jl_Object, [], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcs_IndexedDBWrapper__init_), "$resolveDatabase", $rt_wrapFunction0(clcs_IndexedDBWrapper_resolveDatabase)],
 clcic_CM, 0, jl_Object, [], 0, 3, 0, 0, 0,
 jur_AbstractCharClass$LazyJavaIdentifierIgnorable, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaIdentifierIgnorable__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaIdentifierIgnorable_computeValue)],
-ju_HashMap, 0, ju_AbstractMap, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$newElementArray", $rt_wrapFunction1(ju_HashMap_newElementArray), "$_init_", $rt_wrapFunction0(ju_HashMap__init_2), "$_init_0", $rt_wrapFunction1(ju_HashMap__init_0), "$_init_119", $rt_wrapFunction2(ju_HashMap__init_1), "$clear", $rt_wrapFunction0(ju_HashMap_clear), "$containsKey", $rt_wrapFunction1(ju_HashMap_containsKey), "$get0", $rt_wrapFunction1(ju_HashMap_get), "$entryByKey", $rt_wrapFunction1(ju_HashMap_entryByKey), "$findNonNullKeyEntry",
+ju_HashMap, 0, ju_AbstractMap, [jl_Cloneable, ji_Serializable], 0, 3, 0, 0, ["$newElementArray", $rt_wrapFunction1(ju_HashMap_newElementArray), "$_init_", $rt_wrapFunction0(ju_HashMap__init_2), "$_init_0", $rt_wrapFunction1(ju_HashMap__init_0), "$_init_130", $rt_wrapFunction2(ju_HashMap__init_1), "$clear", $rt_wrapFunction0(ju_HashMap_clear), "$containsKey", $rt_wrapFunction1(ju_HashMap_containsKey), "$get0", $rt_wrapFunction1(ju_HashMap_get), "$entryByKey", $rt_wrapFunction1(ju_HashMap_entryByKey), "$findNonNullKeyEntry",
 $rt_wrapFunction3(ju_HashMap_findNonNullKeyEntry), "$findNullKeyEntry", $rt_wrapFunction0(ju_HashMap_findNullKeyEntry), "$keySet", $rt_wrapFunction0(ju_HashMap_keySet), "$put", $rt_wrapFunction2(ju_HashMap_put), "$rehash0", $rt_wrapFunction1(ju_HashMap_rehash), "$rehash", $rt_wrapFunction0(ju_HashMap_rehash0), "$remove2", $rt_wrapFunction1(ju_HashMap_remove), "$removeByKey", $rt_wrapFunction1(ju_HashMap_removeByKey), "$size", $rt_wrapFunction0(ju_HashMap_size), "$values", $rt_wrapFunction0(ju_HashMap_values)],
-clcs_SettingsRepository$set$lambda$_2_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_87", $rt_wrapFunction3(clcs_SettingsRepository$set$lambda$_2_0__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply0), "$apply", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply$exported$0)],
-jt_DecimalFormat$MinusField, "DecimalFormat$MinusField", 8, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$MinusField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$MinusField_render)],
-jur_UMultiLineEOLSet, "UMultiLineEOLSet", 7, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UMultiLineEOLSet__init_), "$matches", $rt_wrapFunction3(jur_UMultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UMultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UMultiLineEOLSet_getName)],
-clcs_SettingsRepository$set$lambda$_2_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_86", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1_apply$exported$0)],
+clcs_SettingsRepository$set$lambda$_2_0, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_93", $rt_wrapFunction3(clcs_SettingsRepository$set$lambda$_2_0__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply0), "$apply", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_0_apply$exported$0)],
+jt_DecimalFormat$MinusField, "DecimalFormat$MinusField", 10, jl_Object, [jt_DecimalFormat$FormatField], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jt_DecimalFormat$MinusField__init_), "$render", $rt_wrapFunction2(jt_DecimalFormat$MinusField_render), "$equals", $rt_wrapFunction1(jt_DecimalFormat$MinusField_equals)],
+jur_UMultiLineEOLSet, "UMultiLineEOLSet", 9, jur_AbstractSet, [], 0, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_UMultiLineEOLSet__init_), "$matches", $rt_wrapFunction3(jur_UMultiLineEOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_UMultiLineEOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_UMultiLineEOLSet_getName)],
+clcs_SettingsRepository$set$lambda$_2_1, 0, jl_Object, [otjf_JSMapping], 0, 3, 0, 0, ["$_init_92", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1__init_), "$apply0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1_apply), "$apply$exported$0", $rt_wrapFunction1(clcs_SettingsRepository$set$lambda$_2_1_apply$exported$0)],
 otcit_DoubleAnalyzer, 0, jl_Object, [], 4, 3, 0, otcit_DoubleAnalyzer_$callClinit, 0,
-clcs_NoteRepository$lambda$save$2$lambda$_18_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction1(clcs_NoteRepository$lambda$save$2$lambda$_18_1__init_), "$accept0", $rt_wrapFunction1(clcs_NoteRepository$lambda$save$2$lambda$_18_1_accept0), "$accept", $rt_wrapFunction1(clcs_NoteRepository$lambda$save$2$lambda$_18_1_accept)],
-jur_EOLSet, "EOLSet", 7, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_EOLSet__init_), "$matches", $rt_wrapFunction3(jur_EOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_EOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_EOLSet_getName)],
-clcs_NoteRepository$lambda$save$2$lambda$_18_0, 0, jl_Object, [jl_Runnable], 0, 3, 0, 0, ["$_init_23", $rt_wrapFunction1(clcs_NoteRepository$lambda$save$2$lambda$_18_0__init_), "$run", $rt_wrapFunction0(clcs_NoteRepository$lambda$save$2$lambda$_18_0_run)],
-jur_Lexer, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_55", $rt_wrapFunction2(jur_Lexer__init_), "$peek", $rt_wrapFunction0(jur_Lexer_peek), "$setMode", $rt_wrapFunction1(jur_Lexer_setMode), "$restoreFlags", $rt_wrapFunction1(jur_Lexer_restoreFlags), "$peekSpecial", $rt_wrapFunction0(jur_Lexer_peekSpecial), "$isSpecial", $rt_wrapFunction0(jur_Lexer_isSpecial), "$isNextSpecial", $rt_wrapFunction0(jur_Lexer_isNextSpecial), "$next0", $rt_wrapFunction0(jur_Lexer_next), "$nextSpecial", $rt_wrapFunction0(jur_Lexer_nextSpecial),
+jur_EOLSet, "EOLSet", 9, jur_AbstractSet, [], 4, 0, 0, 0, ["$_init_0", $rt_wrapFunction1(jur_EOLSet__init_), "$matches", $rt_wrapFunction3(jur_EOLSet_matches), "$hasConsumed", $rt_wrapFunction1(jur_EOLSet_hasConsumed), "$getName", $rt_wrapFunction0(jur_EOLSet_getName)],
+jur_Lexer, 0, jl_Object, [], 0, 0, 0, 0, ["$_init_59", $rt_wrapFunction2(jur_Lexer__init_), "$peek", $rt_wrapFunction0(jur_Lexer_peek), "$setMode", $rt_wrapFunction1(jur_Lexer_setMode), "$restoreFlags", $rt_wrapFunction1(jur_Lexer_restoreFlags), "$peekSpecial", $rt_wrapFunction0(jur_Lexer_peekSpecial), "$isSpecial", $rt_wrapFunction0(jur_Lexer_isSpecial), "$isNextSpecial", $rt_wrapFunction0(jur_Lexer_isNextSpecial), "$next0", $rt_wrapFunction0(jur_Lexer_next), "$nextSpecial", $rt_wrapFunction0(jur_Lexer_nextSpecial),
 "$lookAhead", $rt_wrapFunction0(jur_Lexer_lookAhead), "$back", $rt_wrapFunction0(jur_Lexer_back), "$toString", $rt_wrapFunction0(jur_Lexer_toString), "$isEmpty", $rt_wrapFunction0(jur_Lexer_isEmpty), "$isLetter", $rt_wrapFunction0(jur_Lexer_isLetter0), "$isHighSurrogate0", $rt_wrapFunction0(jur_Lexer_isHighSurrogate0), "$isLowSurrogate0", $rt_wrapFunction0(jur_Lexer_isLowSurrogate0), "$getIndex", $rt_wrapFunction0(jur_Lexer_getIndex)],
 jur_AbstractCharClass$LazySpecialsBlock, 0, jur_AbstractCharClass$LazyCharClass, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazySpecialsBlock__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazySpecialsBlock_computeValue)],
 jur_AbstractCharClass$LazyNonSpace, 0, jur_AbstractCharClass$LazySpace, [], 0, 0, 0, 0, ["$_init_", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonSpace__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyNonSpace_computeValue)],
 ju_IllegalFormatFlagsException, 0, ju_IllegalFormatException, [], 0, 3, 0, 0, ["$_init_1", $rt_wrapFunction1(ju_IllegalFormatFlagsException__init_0)],
-clcu_TreeOperations$exportLibrary$lambda$_13_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$exportLibrary$lambda$_13_0__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$exportLibrary$lambda$_13_0_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$exportLibrary$lambda$_13_0_accept)]]);
+clcu_TreeOperations$exportLibrary$lambda$_13_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_", $rt_wrapFunction0(clcu_TreeOperations$exportLibrary$lambda$_13_0__init_), "$accept0", $rt_wrapFunction1(clcu_TreeOperations$exportLibrary$lambda$_13_0_accept0), "$accept", $rt_wrapFunction1(clcu_TreeOperations$exportLibrary$lambda$_13_0_accept)],
+clce_UndoTreeManager$loadTree$lambda$_1_1, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_75", $rt_wrapFunction3(clce_UndoTreeManager$loadTree$lambda$_1_1__init_), "$accept0", $rt_wrapFunction1(clce_UndoTreeManager$loadTree$lambda$_1_1_accept0), "$accept", $rt_wrapFunction1(clce_UndoTreeManager$loadTree$lambda$_1_1_accept)],
+clce_UndoTreeManager$loadTree$lambda$_1_0, 0, jl_Object, [juf_Consumer], 0, 3, 0, 0, ["$_init_74", $rt_wrapFunction1(clce_UndoTreeManager$loadTree$lambda$_1_0__init_), "$accept0", $rt_wrapFunction1(clce_UndoTreeManager$loadTree$lambda$_1_0_accept0), "$accept3", $rt_wrapFunction1(clce_UndoTreeManager$loadTree$lambda$_1_0_accept)]]);
 let $rt_charArrayCls = $rt_arraycls($rt_charcls),
 $rt_byteArrayCls = $rt_arraycls($rt_bytecls),
 $rt_shortArrayCls = $rt_arraycls($rt_shortcls),
 $rt_intArrayCls = $rt_arraycls($rt_intcls),
 $rt_longArrayCls = $rt_arraycls($rt_longcls);
-$rt_stringPool(["String is null", "String is empty", "String contains invalid digits: ", "String contains digits out of radix ", ": ", "The value is too big for int type: ", "The value is too big for integer type", "Illegal radix: ", "JointSet", "CI sequence: ", "", "CI back reference: ", "UCI back reference: ", "<DotAllQuant>", "fSet", "BehindFSet", " ", "^ ", "range:", "<GroupQuant>", "Currency not found: ", "null", "Lower", "Upper", "ASCII", "Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank", "Cntrl",
-"XDigit", "javaLowerCase", "javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart", "javaUnicodeIdentifierStart", "Space", "w", "W", "s", "S", "d", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions", "SpacingModifierLetters", "CombiningDiacriticalMarks",
+$rt_stringPool(["String is null", "String is empty", "String contains invalid digits: ", "String contains digits out of radix ", ": ", "The value is too big for int type: ", "The value is too big for integer type", "Illegal radix: ", "JointSet", "main", "CI sequence: ", "", "CI back reference: ", "UCI back reference: ", "<DotAllQuant>", "fSet", "BehindFSet", " ", "^ ", "range:", "<GroupQuant>", "Currency not found: ", "null", "Lower", "Upper", "ASCII", "Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank",
+"Cntrl", "XDigit", "javaLowerCase", "javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart", "javaUnicodeIdentifierStart", "Space", "w", "W", "s", "S", "d", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions", "SpacingModifierLetters", "CombiningDiacriticalMarks",
 "Greek", "Cyrillic", "CyrillicSupplement", "Armenian", "Hebrew", "Arabic", "Syriac", "ArabicSupplement", "Thaana", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Thai", "Lao", "Tibetan", "Myanmar", "Georgian", "HangulJamo", "Ethiopic", "EthiopicSupplement", "Cherokee", "UnifiedCanadianAboriginalSyllabics", "Ogham", "Runic", "Tagalog", "Hanunoo", "Buhid", "Tagbanwa", "Khmer", "Mongolian", "Limbu", "TaiLe", "NewTaiLue", "KhmerSymbols", "Buginese",
 "PhoneticExtensions", "PhoneticExtensionsSupplement", "CombiningDiacriticalMarksSupplement", "LatinExtendedAdditional", "GreekExtended", "GeneralPunctuation", "SuperscriptsandSubscripts", "CurrencySymbols", "CombiningMarksforSymbols", "LetterlikeSymbols", "NumberForms", "Arrows", "MathematicalOperators", "MiscellaneousTechnical", "ControlPictures", "OpticalCharacterRecognition", "EnclosedAlphanumerics", "BoxDrawing", "BlockElements", "GeometricShapes", "MiscellaneousSymbols", "Dingbats", "MiscellaneousMathematicalSymbols-A",
 "SupplementalArrows-A", "BraillePatterns", "SupplementalArrows-B", "MiscellaneousMathematicalSymbols-B", "SupplementalMathematicalOperators", "MiscellaneousSymbolsandArrows", "Glagolitic", "Coptic", "GeorgianSupplement", "Tifinagh", "EthiopicExtended", "SupplementalPunctuation", "CJKRadicalsSupplement", "KangxiRadicals", "IdeographicDescriptionCharacters", "CJKSymbolsandPunctuation", "Hiragana", "Katakana", "Bopomofo", "HangulCompatibilityJamo", "Kanbun", "BopomofoExtended", "CJKStrokes", "KatakanaPhoneticExtensions",
 "EnclosedCJKLettersandMonths", "CJKCompatibility", "CJKUnifiedIdeographsExtensionA", "YijingHexagramSymbols", "CJKUnifiedIdeographs", "YiSyllables", "YiRadicals", "ModifierToneLetters", "SylotiNagri", "HangulSyllables", "HighSurrogates", "HighPrivateUseSurrogates", "LowSurrogates", "PrivateUseArea", "CJKCompatibilityIdeographs", "AlphabeticPresentationForms", "ArabicPresentationForms-A", "VariationSelectors", "VerticalForms", "CombiningHalfMarks", "CJKCompatibilityForms", "SmallFormVariants", "ArabicPresentationForms-B",
 "HalfwidthandFullwidthForms", "all", "Specials", "Cn", "IsL", "Lu", "Ll", "Lt", "Lm", "Lo", "IsM", "Mn", "Me", "Mc", "N", "Nd", "Nl", "No", "IsZ", "Zs", "Zl", "Zp", "IsC", "Cc", "Cf", "Co", "Cs", "IsP", "Pd", "Ps", "Pe", "Pc", "Po", "IsS", "Sm", "Sc", "Sk", "So", "Pi", "Pf", "decomposed char:", "TreeOperations", "appendChild", "No note selected", "createNewRoot", "renameNote", "moveNote", "Parent note not found: ", "deleteNote", "Delete \"", " and ", " descendant(s)", "deleteRecursive", "deleteMultiple", "exportLibrary",
-"importLibrary", "Failed to import library: ", "Library imported successfully", "Failed to export library: ", "Failed to delete note: ", "Deleted note and ", " descendants", "Failed to move note: ", "Moved note: ", "Failed to rename note: ", "Renamed note to: ", "Failed to create root note: ", "Failed to create note: ", "Created root note: ", "Failed to create child note: ", "Created child note: ", "E", "I", "M", "a", "r", "AheadFSet", "NonCapJointSet", "PosLookaheadJointSet", "NegLookaheadJointSet", "(this Collection)",
-", ", "0", "<Quant>", "PosBehindJointSet", "sequence: ", "UCI range:", "false", "true", "StatusBar", "initialize", "Status bar element not found", "Title element not found", "Error: ", "NegBehindJointSet", "back reference: ", "<DotQuant>", "Unknown format conversion: ", "-", "Can\'t avoid rounding", "Can\'t convert code point ", " to char", "interface ", "class ", "Tree container element not found!", "TreeView", "render", "Rendering tree with ", " notes", "Tree rendered successfully", "tree-node", " has-children",
-" expanded", " no-children", " active", "handleNodeClick", "Node clicked: ", "New Child Note", "New Root Note", "Rename", "Move", "Delete", "Export as Library", "Import Library", "Overflow", "Underflow", ".", "CI ", "<EOL>", "UCI ", "AtomicFSet", "Illegal format flags ", " for conversion ", "[]", "posFSet", "<MultiLine $>", "This exception should not been thrown", "Illegal precision: ", "AppUtilities", "loadNoteIntoEditor", "setMRUNoteSetting", "mru_note_id", "refreshTreeView", "Failed to refresh tree: ", "Tree refreshed with ",
-"Failed to update MRU setting", "Failed to load note: ", "Loaded note: ", "Positive number pattern not found in ", "Expected \';\' at ", " in ", "Prefix contains special character at ", "Quote opened at ", " was not closed in ", "Two group separators at ", "Unexpected \'#\' at non-optional digit part at ", "Pattern does not specify integer digits at ", "Group separator at the end of number at ", "Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ",
-"Unexpected char at exponent at ", "Pattern does not specify exponent digits at ", "Patter is null", "\\Q", "\\E", "\\\\E\\Q", "LemmaNetApp", "main", "initializeStatusBar", "initializeTreeView", "editor-container", "loadInitialNote", "loadAnyNote", "Welcome to LEMMA NET", "# Welcome to LEMMA NET\n\nA local-first note-taking application with vim keybindings.\n\n## Getting Started\n\n### Editor Controls\n- Press `i` to enter INSERT mode\n- Press `Esc` to return to NORMAL mode\n- Use `h`, `j`, `k`, `l` for navigation in NORMAL mode\n- Your notes are automatically saved to IndexedDB\n\n### Tree Navigation (outside editor)\n- `j` / `k` - Navigate to next/previous sibling\n- `h` - Navigate to parent note\n- `l` - Navigate to first child (and expand)\n- Click on any note in the sidebar to open it\n\n"
+"importLibrary", "Failed to import library: ", "Library imported successfully", "Failed to export library: ", "Failed to delete note: ", "Deleted note and ", " descendants", "Failed to move note: ", "Failed to rename note: ", "Failed to create root note: ", "Failed to create note: ", "Failed to create child note: ", "E", "I", "M", "a", "r", "AheadFSet", "Modal", "createModal", "open", "Opening modal", "close", "Closing modal", "Escape", "NonCapJointSet", "PosLookaheadJointSet", "NegLookaheadJointSet", "(this Collection)",
+", ", "0", "<Quant>", "PosBehindJointSet", "sequence: ", "UCI range:", "\n", "false", "true", "StatusBar", "initialize", "Status bar element not found", "Title element not found", "Error: ", "NegBehindJointSet", "back reference: ", "<DotQuant>", "Unknown format conversion: ", "-", "Can\'t avoid rounding", "Can\'t convert code point ", " to char", "interface ", "class ", "Tree container element not found!", "TreeView", "render", "Rendering tree with ", " notes", "Tree rendered successfully", "tree-node", " has-children",
+" expanded", " no-children", " active", "handleNodeClick", "Node clicked: ", "New Child Note", "New Root Note", "Rename", "Move", "Delete", "Export as Library", "Import Library", "Focus Tree", "Focus the note tree sidebar", "Ctrl+H", "Focus Editor", "Focus the note editor", "Ctrl+L", "Overflow", "Underflow", ".", "CI ", "<EOL>", "UCI ", "AtomicFSet", "Illegal format flags ", " for conversion ", "[]", "posFSet", "att_", "UTF-8", "<MultiLine $>", "This exception should not been thrown", "Illegal precision: ",
+"AppUtilities", "loadNoteIntoEditor", "setMRUNoteSetting", "mru_note_id", "refreshTreeView", "Failed to refresh tree: ", "Tree refreshed with ", "Failed to update MRU setting", "Failed to load note: ", "Loaded note: ", "Positive number pattern not found in ", "Expected \';\' at ", " in ", "Prefix contains special character at ", "Quote opened at ", " was not closed in ", "Two group separators at ", "Unexpected \'#\' at non-optional digit part at ", "Pattern does not specify integer digits at ", "Group separator at the end of number at ",
+"Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ", "Unexpected char at exponent at ", "Pattern does not specify exponent digits at ", "Patter is null", "\\Q", "\\E", "\\\\E\\Q", "CommandPalette", "buildContent", "onOpen", "Opening command palette", "onClose", "Closing command palette", "Enter", "ArrowUp", "ArrowDown", "Executing: ", "executeSelected", "renderCommands", "fuzzySearch", "UndoTreeManager", "loadTree", "undo",
+"Performing undo", "redo", "Performing redo", "temporalUndo", "Performing temporal undo", "temporalRedo", "Performing temporal redo", "z", "t", "Failed: ", "saveTree", "Failed to save: ", "pushState", "Tree saved", "Creating new undo tree", "Loaded existing undo tree", "LemmaNetApp", "initializeStatusBar", "initializeCommandPalette", "initializeTreeView", "editor-container", "loadInitialNote", "loadAnyNote", "Welcome to LEMMA NET", "# Welcome to LEMMA NET\n\nA local-first note-taking application with vim keybindings.\n\n## Getting Started\n\n### Editor Controls\n- Press `i` to enter INSERT mode\n- Press `Esc` to return to NORMAL mode\n- Use `h`, `j`, `k`, `l` for navigation in NORMAL mode\n- Your notes are automatically saved to IndexedDB\n\n### Tree Navigation (outside editor)\n- `j` / `k` - Navigate to next/previous sibling\n- `h` - Navigate to parent note\n- `l` - Navigate to first child (and expand)\n- Click on any note in the sidebar to open it\n\n"
 + "### Tree Operations\n- `a` - Append child to current note\n- `N` - Create new root note\n- `R` - Rename current note\n- `M` - Move note to different parent\n- `D` - Delete note and all descendants (with confirmation)\n- `E` - Export current note and descendants as .lemma file\n- `I` - Import library from .lemma file\n\n## Features\n\n### Phase 1 ✓\n- CodeMirror 6 editor with vim mode\n- Markdown support\n- Autosave (2 second debounce)\n- Local-first storage with IndexedDB\n- Dark theme\n\n### Phase 2 ✓\n- Tree sidebar for not"
 + "e hierarchy\n- Vim-style tree navigation (j/k/h/l)\n- Tree operations (create, rename, move, delete)\n- Library export/import (.lemma files)\n- Parent-child note relationships\n\n### Coming Soon\n- LaTeX rendering with KaTeX\n- Undo/redo tree visualization\n- Attachments (images, PDFs, iframes)\n- Note references and dependencies\n- TODO management\n- PDF export\n- Multi-device sync\n\nStart typing to see the autosave in action!\n", "Failed to create welcome note: ", "createWelcomeNote", "Failed to create initial note. Your browser\'s storage may be full or corrupted.",
-"Welcome note created", "Failed to load notes: ", "Failed to load notes from database. Your browser\'s storage may be corrupted.", "Failed to read MRU: ", "No MRU setting", "MRU note not found: ", "Failed to initialize database: ", "Failed to initialize database. Please ensure your browser supports IndexedDB and try refreshing the page.", "AutoSaveManager", "performSave", "No current note to save", "Save failed", "Save error: ", "Note saved successfully", "Cache evicted LRU note: ", " (", "NoteCache", "put",
-" B", " MB", " KB", "%", "Cache: %d notes, %s / %s (%.1f %s)", "EditorManager", "constructor", "Editor container not found: ", "Fatal error: Editor container not found. Please reach out to aidan@ogradytech.com with details of your crash.", "loadNote", "Untitled", "CodeMirror editor initialized with vim mode", "Negative bit address", "Negative exponent", "BigInteger divide by zero", "SettingsRepository", "get", "set", "Failed to save setting: ", "Setting saved: ", " = ", "Failed to load setting: ", "Setting loaded: ",
-"FATAL ERROR: ", "FATAL: ", "UCI sequence: ", "CompositeRangeSet:  <nonsurrogate> ", " <surrogate> ", "FinalSet", "<Empty set>", "px", "LibraryManager", "Root note not found", "LemmaNet User", ".lemma", "Exported library: ", " notes)", "Library contains no notes", "Imported library: ", "Failed to parse library file: ", "saveMultiple", "{", "\"meta\":{", "\"name\":", ",", "\"version\":", "\"exported\":", "\"author\":", "},", "\"notes\":[", "\"id\":", "\"title\":", "\"parentId\":", "\"content\":", "\"tags\":",
-"\"dependencies\":", "\"created\":", "\"updated\":", "}", "]}", "\\", "\\\\", "\"", "\\\"", "\n", "\\n", "\r", "\\r", "\t", "\\t", "[^a-zA-Z0-9_\\-]", "_", "Failed to save note during import: ", "en", "CA", "fr", "zh", "CN", "FR", "de", "DE", "it", "IT", "ja", "JP", "ko", "KR", "TW", "GB", "US", "NoteRepository", "save", "Cache hit: ", "Cache miss: ", "getAll", "delete", "DB error: ", "Deleted: ", "DB query successful", "Array cast successful, length: ", "Loaded ", " notes | ", "Note not found: ", "Loaded from DB: ",
-"Failed to save note: ", "Note saved: ", "Failed to update MRU: ", "EOI", "object", "function", "string", "number", "undefined", "^", "Can\'t format argument of ", " using ", " conversion", "PreviousMatch", "NonCapFSet", "Either src or dest is null", "→ ENTER: ", "()", "← EXIT: ", "() → ", "ERROR in ", "(): ", "Stack trace:\n", "WARN in ", "INFO: ", "() - ", "DEBUG: ", "DotAll", "Duplicate format flags: ", "decomposed Hangul syllable:", "Missing format with for specifier ", "FocusManager", "focusTree", "Focused tree sidebar",
-"focusEditor", "Focused editor", "h", "l", "power of ten too big", "WordBoundary", "TreeNavigator", "navigateDown", "Navigated to: ", "navigateUp", "collapseOrMoveUp", "Collapsed root node", "Collapsed and moved to parent: ", "expandOrMoveDown", "Expanded node", "Moved to first child: ", "openNote", "Opened note for editing", "j", "k", "Enter", "(", ")", "+", "+ ", "0-", "0x", "--#+ 0,(<", "<SOL>", "UP", "DOWN", "CEILING", "FLOOR", "HALF_UP", "HALF_DOWN", "HALF_EVEN", "UNNECESSARY", "IndexedDBWrapper", "upgradeDatabase",
-"Upgrading database schema...", "Created \'notes\' object store", "Created \'attachments\' object store", "Created \'todos\' object store", "Created \'undoTrees\' object store", "Created \'settings\' object store", "Created \'syncMeta\' object store", "Database schema upgrade complete", "IndexedDB initialized: lemmanet v1", "<Unix MultiLine $>", "Is", "In", "Illegal format flags: "]);
+"Failed to load notes: ", "Failed to load notes from database. Your browser\'s storage may be corrupted.", "Failed to read MRU: ", "No MRU setting", "MRU note not found: ", "Failed to initialize database: ", "Failed to initialize database. Please ensure your browser supports IndexedDB and try refreshing the page.", "AutoSaveManager", "performSave", "No current note to save", "Save failed", "Save error: ", "Cache evicted LRU note: ", " (", "NoteCache", "put", " B", " MB", " KB", "%", "Cache: %d notes, %s / %s (%.1f %s)",
+"EditorManager", "constructor", "Editor container not found: ", "Fatal error: Editor container not found. Please reach out to aidan@ogradytech.com with details of your crash.", "loadNote", "Untitled", "CodeMirror editor initialized with vim mode", "Negative bit address", "Negative exponent", "BigInteger divide by zero", "SettingsRepository", "get", "set", "Failed to save setting: ", "Setting saved: ", " = ", "Failed to load setting: ", "Setting loaded: ", "FATAL ERROR: ", "FATAL: ", "AttachmentRepository", "save",
+"Attachment size exceeds 10MB limit", "getAllForNote", "delete", "Failed to delete attachment: ", "Attachment deleted: ", "Failed to get attachments: ", "Found ", " attachments for note: ", "Failed to save attachment: ", "Attachment saved: ", "undo_", "UCI sequence: ", "CompositeRangeSet:  <nonsurrogate> ", " <surrogate> ", "FinalSet", "<Empty set>", "Unknown Source", ")", "UndoTreeRepository", "{\"content\":\"", "\"}", "\\", "\\\\", "\"", "\\\"", "\\n", "\r", "\\r", "\t", "\\t", "Failed to get undo tree: ",
+"UndoTree not found for note: ", "UndoTree not found", "UndoTree loaded for note: ", "Failed to save undo tree: ", "UndoTree saved for note: ", "px", "Registering command: ", "CommandRegistry", "register", "LibraryManager", "Root note not found", "LemmaNet User", ".lemma", "Exported library: ", " notes)", "Library contains no notes", "Imported library: ", "Failed to parse library file: ", "{", "\"meta\":{", "\"name\":", ",", "\"version\":", "\"exported\":", "\"author\":", "},", "\"notes\":[", "\"id\":", "\"title\":",
+"\"parentId\":", "\"content\":", "\"tags\":", "\"dependencies\":", "\"created\":", "\"updated\":", "}", "]}", "[^a-zA-Z0-9_\\-]", "_", "en", "CA", "fr", "zh", "CN", "FR", "de", "DE", "it", "IT", "ja", "JP", "ko", "KR", "TW", "GB", "US", "NoteRepository", "saveMultiple", "Cache hit: ", "Cache miss: ", "getAll", "DB error: ", "Deleted: ", "DB query successful", "Array cast successful, length: ", "Loaded ", " notes | ", "Note not found: ", "Loaded from DB: ", "Failed to save note during import: ", "Failed to save note: ",
+"Note saved: ", "EOI", "object", "function", "string", "number", "undefined", "^", "Can\'t format argument of ", " using ", " conversion", "note_", "PreviousMatch", "AttachmentPanel", "createPanel", "loadAttachments", "image", "data:", ";base64,", "pdf", "iframe", "handleUpload", "Opening file picker", "Delete attachment \'", "\'?", "Viewing: ", "handleView", "data:application/pdf;base64,", "Failed to delete: ", "handleDelete", "Attachment deleted", "image/", "application/pdf", "Attachment saved", "Failed to load: ",
+"NonCapFSet", "Either src or dest is null", "→ ENTER: ", "()", "← EXIT: ", "() → ", "ERROR in ", "(): ", "Stack trace:\n", "WARN in ", "INFO: ", "() - ", "DEBUG: ", "[TEST] ", "  at ", "DotAll", "Duplicate format flags: ", "decomposed Hangul syllable:", "Missing format with for specifier ", "FocusManager", "focusTree", "Focused tree sidebar", "focusEditor", "Focused editor", "openCommandPalette", "Command palette not initialized", "Opened command palette", "h", "l", "p", "power of ten too big", "WordBoundary",
+"TreeNavigator", "navigateDown", "Navigated to: ", "navigateUp", "collapseOrMoveUp", "Collapsed root node", "Collapsed and moved to parent: ", "expandOrMoveDown", "Expanded node", "Moved to first child: ", "openNote", "Opened note for editing", "j", "k", "(", "+", "+ ", "0-", "0x", "--#+ 0,(<", "<SOL>", "UP", "DOWN", "CEILING", "FLOOR", "HALF_UP", "HALF_DOWN", "HALF_EVEN", "UNNECESSARY", "IndexedDBWrapper", "upgradeDatabase", "Upgrading database schema...", "Created \'notes\' object store", "Created \'attachments\' object store",
+"Created \'todos\' object store", "Created \'undoTrees\' object store", "Created \'settings\' object store", "Created \'syncMeta\' object store", "Database schema upgrade complete", "IndexedDB initialized: lemmanet v1", "<Unix MultiLine $>", "Is", "In", "Illegal format flags: "]);
 jl_String.prototype.toString = function() {
     return $rt_ustr(this);
 };
@@ -23057,21 +25469,48 @@ $rt_export_main.javaException = $rt_javaException;
 let $rt_jso_marker = Symbol('jsoClass');
 (() => {
     let c;
+    c = clcs_NoteRepository$getAll$lambda$_5_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_1.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
+    c = clcs_NoteRepository$getAll$lambda$_5_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcu_ContextMenu$setupGlobalClickHandler$lambda$_6_0.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
+    c = clcs_UndoTreeRepository$get$lambda$_2_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_UndoTreeRepository$get$lambda$_2_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcu_TreeOperations$setupKeyboardHandler$lambda$_1_0.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
-    c = clcs_NoteRepository$getAll$lambda$_4_0.prototype;
+    c = clcs_UndoTreeRepository$save$lambda$_1_1.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
-    c = clcs_NoteRepository$getAll$lambda$_4_1.prototype;
+    c = clcs_UndoTreeRepository$save$lambda$_1_0.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
+    c = clcs_AttachmentRepository$save$lambda$_1_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_AttachmentRepository$save$lambda$_1_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_NoteRepository$get$lambda$_4_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_NoteRepository$get$lambda$_4_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clce_UndoTreeManager$setupKeyboardHandler$lambda$_8_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
     c = otji_JSWrapper$_clinit_$lambda$_33_0.prototype;
     c[$rt_jso_marker] = true;
     c.accept = c.$accept$exported$0;
@@ -23081,12 +25520,6 @@ let $rt_jso_marker = Symbol('jsoClass');
     c = clcu_TreeView$createNodeElement$lambda$_8_1.prototype;
     c[$rt_jso_marker] = true;
     c.onContextMenu = c.$onContextMenu$exported$0;
-    c = clcs_NoteRepository$get$lambda$_3_0.prototype;
-    c[$rt_jso_marker] = true;
-    c.apply = c.$apply$exported$0;
-    c = clcs_NoteRepository$get$lambda$_3_1.prototype;
-    c[$rt_jso_marker] = true;
-    c.apply = c.$apply$exported$0;
     c = clcs_SettingsRepository$get$lambda$_1_1.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
@@ -23096,27 +25529,42 @@ let $rt_jso_marker = Symbol('jsoClass');
     c = otji_JSWrapper$_clinit_$lambda$_33_1.prototype;
     c[$rt_jso_marker] = true;
     c.accept = c.$accept$exported$0;
-    c = clcs_IndexedDBWrapper$initialize$lambda$_1_0.prototype;
+    c = clcu_AttachmentPanel$handleUpload$lambda$_5_0.prototype;
     c[$rt_jso_marker] = true;
-    c.onUpgrade = c.$onUpgrade$exported$0;
-    c = clcs_IndexedDBWrapper$initialize$lambda$_1_1.prototype;
-    c[$rt_jso_marker] = true;
-    c.apply = c.$apply$exported$0;
-    c = clce_EditorManager$lambda$new$1$lambda$_11_0.prototype;
-    c[$rt_jso_marker] = true;
-    c.onUpdate = c.$onUpdate$exported$0;
-    c = clcs_NoteRepository$delete$lambda$_5_1.prototype;
+    c.onFileSelected = c.$onFileSelected$exported$0;
+    c = clcs_NoteRepository$delete$lambda$_6_1.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
-    c = clcs_NoteRepository$delete$lambda$_5_0.prototype;
+    c = clcs_NoteRepository$delete$lambda$_6_0.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
-    c = clcu_FocusManager$setupKeyboardHandler$lambda$_1_0.prototype;
+    c = clcu_CommandPalette$renderCommands$lambda$_7_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_AttachmentPanel$createAttachmentItem$lambda$_4_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_AttachmentPanel$createAttachmentItem$lambda$_4_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_AttachmentPanel$createPanel$lambda$_1_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_FocusManager$setupKeyboardHandler$lambda$_2_0.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
     c = clc_LemmaNetApp$main$lambda$_1_0.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
+    c = clce_EditorManager$waitForCodeMirror$lambda$_8_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clc_LemmaNetApp$lambda$main$2$lambda$_25_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clc_LemmaNetApp$lambda$main$2$lambda$_25_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcs_NoteRepository$save$lambda$_2_1.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
@@ -23126,27 +25574,48 @@ let $rt_jso_marker = Symbol('jsoClass');
     c = clcu_TreeOperations$importLibrary$lambda$_14_0.prototype;
     c[$rt_jso_marker] = true;
     c.onFileRead = c.$onFileRead$exported$0;
-    c = clce_EditorManager$waitForCodeMirror$lambda$_6_0.prototype;
+    c = clce_EditorManager$lambda$new$1$lambda$_13_0.prototype;
     c[$rt_jso_marker] = true;
-    c.handleEvent = c.$handleEvent$exported$0;
+    c.onUpdate = c.$onUpdate$exported$0;
+    c = clcs_AttachmentRepository$delete$lambda$_4_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_AttachmentRepository$delete$lambda$_4_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcu_ContextMenu$createMenuItem$lambda$_5_0.prototype;
     c[$rt_jso_marker] = true;
     c.onClick = c.$onClick$exported$0;
     c = clcu_TreeNavigator$setupKeyboardHandler$lambda$_1_0.prototype;
     c[$rt_jso_marker] = true;
     c.handleEvent = c.$handleEvent$exported$0;
-    c = clc_LemmaNetApp$lambda$main$2$lambda$_22_0.prototype;
+    c = clcu_Modal$setupEventHandlers$lambda$_3_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_Modal$setupEventHandlers$lambda$_3_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.onUpgrade = c.$onUpgrade$exported$0;
+    c = clcs_IndexedDBWrapper$resolveDatabase$lambda$_1_1.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
-    c = clc_LemmaNetApp$lambda$main$2$lambda$_22_1.prototype;
-    c[$rt_jso_marker] = true;
-    c.apply = c.$apply$exported$0;
-    c = clcu_AutoSaveManager$lambda$performSave$2$lambda$_8_0.prototype;
-    c[$rt_jso_marker] = true;
-    c.call = c.$call$exported$0;
     c = clcu_AutoSaveManager$scheduleAutosave$lambda$_1_0.prototype;
     c[$rt_jso_marker] = true;
     c.call = c.$call$exported$0;
+    c = clcu_CommandPalette$buildContent$lambda$_1_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcu_CommandPalette$buildContent$lambda$_1_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.handleEvent = c.$handleEvent$exported$0;
+    c = clcs_AttachmentRepository$getAllForNote$lambda$_3_0.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
+    c = clcs_AttachmentRepository$getAllForNote$lambda$_3_1.prototype;
+    c[$rt_jso_marker] = true;
+    c.apply = c.$apply$exported$0;
     c = clcs_SettingsRepository$set$lambda$_2_0.prototype;
     c[$rt_jso_marker] = true;
     c.apply = c.$apply$exported$0;
@@ -23157,4 +25626,5 @@ let $rt_jso_marker = Symbol('jsoClass');
 $rt_exports.main = $rt_export_main;
 }));
 
+//# sourceMappingURL=classes.js.map
 //# sourceMappingURL=classes.js.map

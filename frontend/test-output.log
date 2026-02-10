@@ -1,0 +1,471 @@
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Test Command
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Disabled Command
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Command 0
+[TEST] INFO: CommandRegistry.register() - Registering command: Command 1
+[TEST] INFO: CommandRegistry.register() - Registering command: Command 2
+[TEST] INFO: CommandRegistry.register() - Registering command: Command 3
+[TEST] INFO: CommandRegistry.register() - Registering command: Command 4
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_0 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_2 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_3 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_4 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_5 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_6 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_7 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_8 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_9 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_10 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_11 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_12 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_13 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_14 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_15 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_16 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_17 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_18 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_19 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_20 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_21 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_22 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_23 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_24 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_25 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_26 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_27 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_28 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_29 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_30 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_31 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_32 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_33 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_34 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_35 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_36 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_37 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_38 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_39 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_40 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_41 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_42 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_43 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_44 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_45 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_46 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_47 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_48 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_49 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_50 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_51 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_52 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_53 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_54 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_55 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_56 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_57 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_58 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_59 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_60 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_61 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_62 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_63 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_64 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_65 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_66 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_67 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_68 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_69 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_70 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_71 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_72 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_73 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_74 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_75 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_76 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_77 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_78 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_79 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_80 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_81 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_82 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_83 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_84 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_85 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_86 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_87 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_88 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_89 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_90 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_91 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_92 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_93 (7 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_2 (210 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_3 (210 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1 (210 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_4 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_5 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_6 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_7 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_8 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_9 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_0 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_2 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_3 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_4 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_5 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_6 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_7 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_8 (992 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_9 (992 B)
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[ERROR] Tests run: 34, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.019 s <<< FAILURE! -- in com.lemmanet.client.e2e.UIStateManagementTest
+[ERROR] com.lemmanet.client.e2e.UIStateManagementTest.testScrollPositionPersistence -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <200> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at com.lemmanet.client.e2e.UIStateManagementTest.testScrollPositionPersistence(UIStateManagementTest.java:393)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Custom
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501563_0.23377932248990674 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501564_0.8090995097674236 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501564_0.8650922799906369 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501565_0.39327447396050685 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501565_0.11426076095338977 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501565_0.2115246393760043 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501566_0.13926393564435957 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501566_0.4412020173510395 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501566_0.3735634793648914 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501567_0.6672826460156766 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501567_0.6857904923791119 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501567_0.1808280352679258 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501568_0.6837056825505122 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501568_0.9837361885967821 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.24870487252287388 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.9159363472687067 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.8516695895160946 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.2859834457484337 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.39772835111467675 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.7671308271361382 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.03919392457562543 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.7014107229724083 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501569_0.29839655435963974 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.9951652616713761 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.8742871872221767 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.4801017822101199 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.04060849392681387 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.5216808967062564 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.6543214170237742 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.17698911713446652 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501570_0.5091497025859915 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.8108343762702969 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.3220110796605383 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.5733898246581888 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.7143108099622268 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.9051815360862507 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.5332777281061444 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.47357678036993 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.09154302937403513 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501571_0.9453154284594072 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.9299456311928973 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.37629346978719025 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.5261628671792687 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.9451395255308521 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.6804094714084529 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.29162902702727345 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.7624379925317334 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501572_0.9432901062486131 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.45786025957926757 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.6504269847026538 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.4159569425328381 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.9061046491161191 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.2883507348743747 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.33641040061531946 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.024005784736817026 (232 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501573_0.9186654936942478 (232 KB)
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Tree
+[TEST] INFO: CommandRegistry.register() - Registering command: Focus Editor
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501590_0.5219372752063005 (296 B)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501590_0.02802320207436637 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501590_0.4729491948857878 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501590_0.31167453949633617 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501590_0.91617907720951 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.8654041638152258 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.31034957061033264 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.29347651748397685 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.7191372455756108 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.7156262713890357 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.023945296804925298 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.6012901555253947 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.6187611616004229 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.5789669305834022 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.789910706671329 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.21329834941773274 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.5411869105228647 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.9244291285565517 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.5612215429533414 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.7033489297338896 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.951526288304804 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.23000215752890907 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.29992680301072727 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.1828558341059815 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.45784513944025396 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.5223473000930782 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.6768706090704639 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.9973284536915169 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.49924524830309547 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.05253551697157732 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.35034513149348234 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.2736288558565658 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.22415937784679563 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.8899723908021108 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.21347521751149956 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.13768988004984695 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.14641458515231942 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.26840309611696356 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.934706366426864 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.052309382242714975 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.804313734410754 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.9758976417573735 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.706587451926525 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.26076886390487075 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.44193112647721033 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.9449756470485665 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.3651103432123052 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.7644077682277958 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.6820127773402789 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.4695359968081614 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.9451886948670379 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.6109171737440151 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.2663178177280403 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.15201608645408426 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.2974282717074257 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.5249998494283116 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501591_0.20193227902459843 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.7672123099732546 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.607162039081241 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.07417591237108212 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.07103214365360377 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.7184514322796459 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.528792914195441 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.6298966906432406 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.8367679578182988 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.6573105698555959 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.17680798390332775 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.35776187307313945 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.20938812863989087 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.13984077056259558 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.3993977498461302 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.3505177866194864 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.524413835830637 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.9002576914874698 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.6014348875184335 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.8036479788733947 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.12862362604601174 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.4373200447559883 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.8806365685103437 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.8257491415972791 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.46980100084209686 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.1291247889912832 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.39405547079626313 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.07451933758466145 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.4426436418187423 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.018805342751763265 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.6816144784793274 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.9140674641895549 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.05592841356187861 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.7466275912243897 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.13922031448382943 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501592_0.20038598716732192 (5 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501620_0.7797890272301042 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.4010474447848912 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6902857544123269 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5477708347827879 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.020688050224494492 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.3746345154200882 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.542804650689898 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6822778784596331 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5094031925986059 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5404126508282584 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8611767369827943 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6016164986857814 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.03175999854435363 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6863675975284367 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8285072146730958 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.2415762193337121 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.9014305577182066 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7158367424592547 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.49124506812709456 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7221272842393527 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.44350544502232747 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8041674855960287 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.1911101934387932 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8706813371567041 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.4218722037415038 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8000930823254363 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.1694189508612297 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.18753377237296887 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8805239924090849 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7503967953190974 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7343420676736724 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.025124601048403528 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8113039970842938 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8766299653172781 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.1521354309709826 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.15607519144327064 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.9092250216156359 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.9390952744391803 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6001435046915189 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.9645283151738198 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.43138562835385963 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6860018124816282 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.10238183062823925 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.21113965428495962 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8366376038196669 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.0046435512522763345 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.35776354622274065 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6941387604195853 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.45054193913684415 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.46664848268452197 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7665422414032516 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.15719797232531785 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.8737835678372634 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.19079080610738575 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7623017048448422 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.47941845492690616 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.23209788495944372 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.33455393345511253 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.7648304184663238 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5235620109045367 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6518947004063739 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.06957733096792951 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.6834770295879188 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.015728584584715266 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5381483523475035 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5963155853770515 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.9210903916953704 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.48299903050648174 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.32975543328268897 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.609683437573161 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.2554055924047134 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.5851331245561076 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.4124440963428664 (8 KB)
+[TEST] INFO: NoteCache.put() - Cache evicted LRU note: note_1770704501621_0.640155569305015 (8 KB)

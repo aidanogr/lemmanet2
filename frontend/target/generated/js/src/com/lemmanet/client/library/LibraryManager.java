@@ -1,5 +1,6 @@
 package com.lemmanet.client.library;
 
+import com.lemmanet.client.AppUtilities;
 import com.lemmanet.client.Logger;
 import com.lemmanet.client.model.Library;
 import com.lemmanet.client.model.Note;
@@ -95,8 +96,7 @@ public class LibraryManager {
                 }
             }
 
-            // Save all notes
-            saveMultiple(library.getNotes(), onSuccess, onError);
+            AppUtilities.saveMultipleToNoteRepo(library.getNotes(), onSuccess, onError);
 
             Logger.info("LibraryManager", "importLibrary", "Imported library: " + library.getName() + " (" + library.getNotes().size() + " notes)");
             Logger.exit("LibraryManager", "importLibrary");
@@ -107,32 +107,7 @@ public class LibraryManager {
         }
     }
 
-    /**
-     * Save multiple notes sequentially
-     */
-    private void saveMultiple(List<Note> notes, Runnable onComplete, Consumer<String> onError) {
-        Logger.enter("LibraryManager", "saveMultiple");
-        if (notes.isEmpty()) {
-            Logger.exit("LibraryManager", "saveMultiple");
-            onComplete.run();
-            return;
-        }
 
-        Note first = notes.get(0);
-        List<Note> remaining = notes.subList(1, notes.size());
-
-        noteRepository.save(
-            first,
-            () -> {
-                saveMultiple(remaining, onComplete, onError);
-            },
-            error -> {
-                Logger.error("LibraryManager", "saveMultiple", "Failed to save note during import: " + error);
-                // Continue with remaining notes
-                saveMultiple(remaining, onComplete, onError);
-            }
-        );
-    }
 
     /**
      * Collect all descendants of a note

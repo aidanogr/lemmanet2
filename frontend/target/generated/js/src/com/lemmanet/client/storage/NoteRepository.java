@@ -1,5 +1,6 @@
 package com.lemmanet.client.storage;
 
+import com.lemmanet.client.AppUtilities;
 import com.lemmanet.client.Logger;
 import com.lemmanet.client.interop.indexeddb.IDBDatabase;
 import com.lemmanet.client.model.Note;
@@ -21,16 +22,14 @@ public class NoteRepository {
     private static final long DEFAULT_CACHE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 
     private final IDBDatabase database;
-    private final SettingsRepository settingsRepository;
     private final NoteCache cache;
 
-    public NoteRepository(IDBDatabase database, SettingsRepository settingsRepository) {
-        this(database, settingsRepository, DEFAULT_CACHE_SIZE_BYTES);
+    public NoteRepository(IDBDatabase database) {
+        this(database, DEFAULT_CACHE_SIZE_BYTES);
     }
 
-    public NoteRepository(IDBDatabase database, SettingsRepository settingsRepository, long cacheSizeBytes) {
+    public NoteRepository(IDBDatabase database, long cacheSizeBytes) {
         this.database = database;
-        this.settingsRepository = settingsRepository;
         this.cache = new NoteCache(cacheSizeBytes);
     }
 
@@ -50,19 +49,7 @@ public class NoteRepository {
             cache.put(note.getId(), note);
 
             // Update MRU note ID in settings
-            settingsRepository.set(
-                SettingsRepository.MRU_NOTE_ID,
-                note.getId(),
-                () -> {
-                    Logger.exit("NoteRepository", "save");
-                    onSuccess.run();
-                },
-                error -> {
-                    Logger.warn("NoteRepository", "save", "Failed to update MRU: " + error);
-                    Logger.exit("NoteRepository", "save");
-                    onSuccess.run();
-                }
-            );
+            AppUtilities.setMRUNoteSetting(note);
 
             return null;
         }).catchError(error -> {
@@ -70,6 +57,34 @@ public class NoteRepository {
             onError.accept("Failed to save note: " + error);
             return null;
         });
+    }
+
+    /**
+     * Saves notes recursively on success, logs and continues when error
+     * TODO should probably do more to handle failure to save
+     */
+    public void saveMultiple(List<Note> notes, Runnable onComplete, Consumer<String> onError) {
+        Logger.enter("LibraryManager", "saveMultiple");
+        if (notes.isEmpty()) {
+            Logger.exit("LibraryManager", "saveMultiple");
+            onComplete.run();
+            return;
+        }
+
+        Note first = notes.get(0);
+        List<Note> remaining = notes.subList(1, notes.size());
+
+        this.save(
+            first,
+            () -> {
+                saveMultiple(remaining, onComplete, onError);
+            },
+            error -> {
+                Logger.error("LibraryManager", "saveMultiple", "Failed to save note during import: " + error);
+                // Continue with remaining notes
+                saveMultiple(remaining, onComplete, onError);
+            }
+        );
     }
 
     /**

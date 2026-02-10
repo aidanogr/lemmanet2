@@ -1,30 +1,24 @@
 package com.lemmanet.client.ui;
 
+import com.lemmanet.client.AppState;
 import com.lemmanet.client.Logger;
-import com.lemmanet.client.editor.EditorManager;
 import com.lemmanet.client.model.Note;
-import com.lemmanet.client.storage.NoteRepository;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSFunctor;
 import org.teavm.jso.JSObject;
 
 /**
  * Manager for debounced autosave functionality
+ * Uses AppState to access editorManager, noteRepository, and statusBar
  */
 public class AutoSaveManager {
     private static final int AUTOSAVE_DELAY_MS = 2000; // 2 seconds
 
-    private final EditorManager editorManager;
-    private final NoteRepository noteRepository;
-    private final StatusBar statusBar;
-
     private int saveTimerId = -1;
     private boolean isDirty = false;
 
-    public AutoSaveManager(EditorManager editorManager, NoteRepository noteRepository, StatusBar statusBar) {
-        this.editorManager = editorManager;
-        this.noteRepository = noteRepository;
-        this.statusBar = statusBar;
+    public AutoSaveManager() {
+        // No constructor parameters needed - uses AppState
     }
 
     /**
@@ -53,7 +47,7 @@ public class AutoSaveManager {
             return;
         }
 
-        Note currentNote = editorManager.getCurrentNote();
+        Note currentNote = AppState.editorManager.getCurrentNote();
         if (currentNote == null) {
             Logger.warn("AutoSaveManager", "performSave", "No current note to save");
             Logger.exit("AutoSaveManager", "performSave");
@@ -61,32 +55,32 @@ public class AutoSaveManager {
         }
 
         // Update note content
-        String content = editorManager.getContent();
+        String content = AppState.editorManager.getContent();
         currentNote.setContent(content);
 
         // Show saving status
-        statusBar.setSaving();
+        AppState.statusBar.setSaving();
 
         // Save to database
-        noteRepository.save(
+        AppState.noteRepository.save(
             currentNote,
             () -> {
                 // Success
                 isDirty = false;
-                statusBar.setSaved();
+                AppState.statusBar.setSaved();
                 Logger.info("AutoSaveManager", "performSave", "Note saved successfully");
 
                 // Reset to "Ready" after 2 seconds
                 setTimeout(() -> {
                     if (!isDirty) {
-                        statusBar.setReady();
+                        AppState.statusBar.setReady();
                     }
                 }, 2000);
                 Logger.exit("AutoSaveManager", "performSave");
             },
             error -> {
                 // Error
-                statusBar.setError("Save failed");
+                AppState.statusBar.setError("Save failed");
                 Logger.error("AutoSaveManager", "performSave", "Save error: " + error);
             }
         );

@@ -1,16 +1,22 @@
 package com.lemmanet.client;
 
 import com.lemmanet.client.editor.EditorManager;
+import com.lemmanet.client.editor.UndoTreeManager;
 import com.lemmanet.client.model.Note;
 import com.lemmanet.client.storage.IndexedDBWrapper;
 import com.lemmanet.client.storage.NoteRepository;
 import com.lemmanet.client.storage.SettingsRepository;
+import com.lemmanet.client.storage.AttachmentRepository;
+import com.lemmanet.client.storage.UndoTreeRepository;
 import com.lemmanet.client.ui.AutoSaveManager;
 import com.lemmanet.client.ui.StatusBar;
 import com.lemmanet.client.ui.TreeView;
 import com.lemmanet.client.ui.TreeNavigator;
 import com.lemmanet.client.ui.TreeOperations;
 import com.lemmanet.client.ui.FocusManager;
+import com.lemmanet.client.ui.CommandPalette;
+import com.lemmanet.client.ui.commands.CommandRegistry;
+import com.lemmanet.client.ui.AttachmentPanel;
 import com.lemmanet.client.interop.indexeddb.IDBDatabase;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.browser.Window;
@@ -23,30 +29,12 @@ import java.util.List;
  * LEMMA NET - Main Application Entry Point
  */
 public class LemmaNetApp {
-	
+
 	/**
-	 * Implications: Utils.log(...) will not do anything in production. 
+	 * Implications: Utils.log(...) will not do anything in production.
 	 * TODO Can this be macro replaced? Probably. Should add prod log vs debug log, or make user enablable
 	 */
-	public final static boolean isProduction = false;  
-	
-	
-    protected static StatusBar statusBar;
-    protected static IndexedDBWrapper indexedDBWrapper;
-    protected static SettingsRepository settingsRepository;
-    protected static NoteRepository noteRepository;
-    protected static EditorManager editorManager;
-    protected static AutoSaveManager autoSaveManager;
-    protected static TreeView treeView;
-    protected static TreeNavigator treeNavigator;
-    protected static TreeOperations treeOperations;
-    protected static FocusManager focusManager;
-
-    /**
-     * Implications: None right now. Currently, If indexedDB doesnt load successfully it should gracefully crash.
-     * TODO I don't know that it's worth having an alternative, maybe just manual saving to cloud?
-     */
-    private static boolean indexedDBLoadedSuccessfully = false;
+	public final static boolean isProduction = false;
 
 
     /**
@@ -59,10 +47,13 @@ public class LemmaNetApp {
 		Window.current().getDocument().addEventListener("DOMContentLoaded", evt -> {
 			initializeStatusBar();
 			initializeDB().then(db -> {
-				indexedDBLoadedSuccessfully = true;
-				settingsRepository = new SettingsRepository(db);
-				noteRepository = new NoteRepository(db, settingsRepository);
-				initializeTreeView();
+				AppState.settingsRepository = new SettingsRepository(db);
+				AppState.noteRepository = new NoteRepository(db);
+				AppState.attachmentRepository = new AttachmentRepository(db);
+				AppState.undoTreeRepository = new UndoTreeRepository(db);
+				initializeCommandPalette();
+				initializeTree();
+				initializeFocusManager();
 				initializeEditor();
 				loadInitialNote();
 				Logger.exit("LemmaNetApp", "main");
@@ -78,80 +69,100 @@ public class LemmaNetApp {
     //INITIALIZATION CHAIN, EXECUTES TOP DOWN
 
     /**
-     * TODO
+     * Initialize the status bar
      */
     private static void initializeStatusBar() {
         Logger.enter("LemmaNetApp", "initializeStatusBar");
-        statusBar = new StatusBar();
-        statusBar.initialize();
-        statusBar.setReady();
+        AppState.statusBar = new StatusBar();
+        AppState.statusBar.setReady();
         Logger.exit("LemmaNetApp", "initializeStatusBar");
     }
-    
+
     /**
      * Initializes indexedDB and returns a promise that resolves to the database.
      * The promise will reject with an error message if initialization fails.
      */
     private static JSPromise<IDBDatabase> initializeDB() {
-        indexedDBWrapper = new IndexedDBWrapper();
-        return indexedDBWrapper.initialize();
+        AppState.indexedDBWrapper = new IndexedDBWrapper();
+        return AppState.indexedDBWrapper.resolveDatabase();
     }
 
-    
-    /**
-     * Initialize the tree view
-     */
-    private static void initializeTreeView() {
+    private static void initializeCommandPalette() {
+        Logger.enter("LemmaNetApp", "initializeCommandPalette");
+        AppState.commandRegistry = new CommandRegistry();
+        AppState.commandPalette = new CommandPalette(AppState.commandRegistry);
+        Logger.exit("LemmaNetApp", "initializeCommandPalette");
+    }
+
+    private static void initializeTree() {
         Logger.enter("LemmaNetApp", "initializeTreeView");
-        treeView = new TreeView();
-        treeView.setOnNoteSelected(() -> {
-            String selectedId = treeView.getSelectedNoteId();
+        AppState.treeView = new TreeView();
+        AppState.treeView.setOnNoteSelected(() -> {
+            String selectedId = AppState.treeView.getSelectedNoteId();
             if (selectedId != null) {
                 AppUtilities.loadNoteIntoEditor(selectedId);
             }
         });
 
-        treeNavigator = new TreeNavigator(treeView);
-        treeOperations = new TreeOperations(treeView, noteRepository);
-        treeView.setTreeOperations(treeOperations);
+        AppState.treeNavigator = new TreeNavigator(AppState.treeView);
+        AppState.treeOperations = new TreeOperations();
+        AppState.treeView.setTreeOperations(AppState.treeOperations);
 
-        focusManager = new FocusManager();
+
         Logger.exit("LemmaNetApp", "initializeTreeView");
+    }
+
+    private static void initializeFocusManager() {
+		AppState.focusManager = new FocusManager();
+        AppState.focusManager.setCommandPalette(AppState.commandPalette);
     }
 
     /**
      * Sets up editor and any special saving mechanism using .setOnContentChange()
      */
     private static void initializeEditor() {
-        editorManager = new EditorManager("editor-container");
-        autoSaveManager = new AutoSaveManager(editorManager, noteRepository, statusBar);
+        AppState.editorManager = new EditorManager("editor-container");
+        AppState.autoSaveManager = new AutoSaveManager();
+        AppState.attachmentPanel = new AttachmentPanel();
+        AppState.undoTreeManager = new UndoTreeManager();
+
         //TODO weigh performance of debouncing like this. Updating timeout every change might
         //be wasteful
-        editorManager.setOnContentChange(() -> {
-			autoSaveManager.scheduleAutosave();
+        AppState.editorManager.setOnContentChange(() -> {
+			AppState.autoSaveManager.scheduleAutosave();
+			AppState.undoTreeManager.pushState();
+        });
+
+        // Load attachments and undo tree when note is loaded
+        AppState.editorManager.setOnNoteLoaded(() -> {
+            Note currentNote = AppState.editorManager.getCurrentNote();
+            if (currentNote != null) {
+                AppState.attachmentPanel.loadAttachments(currentNote.getId());
+                AppState.undoTreeManager.loadTree(currentNote.getId(), currentNote.getContent());
+            }
         });
     }
 
     private static void loadInitialNote() {
         Logger.enter("LemmaNetApp", "loadInitialNote");
 
-        noteRepository.getAll(
+        AppState.noteRepository.getAll(
             notes -> {
-                treeView.render(notes);
+                AppState.treeView.render(notes);
 
-                settingsRepository.get(
+                AppState.settingsRepository.get(
                     SettingsRepository.MRU_NOTE_ID,
                     mruNoteId -> {
                         if (mruNoteId != null) {
-                            noteRepository.get(
+                            AppState.noteRepository.get(
                                 mruNoteId,
                                 note -> {
-                                    List<Note> cachedNotes = noteRepository.getCachedNotes();
-                                    treeView.selectNote(note.getId());
-                                    treeView.expandToNode(cachedNotes, note.getId());
-                                    treeView.render(cachedNotes);
-                                    editorManager.loadNote(note);
-                                    statusBar.setTitle(note.getTitle());
+                                    List<Note> cachedNotes = AppState.noteRepository.getCachedNotes();
+                                    AppState.treeView.selectNote(note.getId());
+                                    AppState.treeView.expandToNode(cachedNotes, note.getId());
+                                    AppState.treeView.render(cachedNotes);
+                                    AppState.editorManager.loadNote(note);
+                                    AppState.statusBar.setTitle(note.getTitle());
                                     Logger.exit("LemmaNetApp", "loadInitialNote");
                                 },
                                 error -> {
@@ -183,16 +194,16 @@ public class LemmaNetApp {
     private static void loadAnyNote() {
         Logger.enter("LemmaNetApp", "loadAnyNote");
 
-        List<Note> cachedNotes = noteRepository.getCachedNotes();
+        List<Note> cachedNotes = AppState.noteRepository.getCachedNotes();
         if (cachedNotes == null || cachedNotes.isEmpty()) {
             createWelcomeNote();
         } else {
             Note any = cachedNotes.get(0);
-            treeView.selectNote(any.getId());
-            treeView.expandToNode(cachedNotes, any.getId());
-            treeView.render(cachedNotes);
-            editorManager.loadNote(any);
-            statusBar.setTitle(any.getTitle());
+            AppState.treeView.selectNote(any.getId());
+            AppState.treeView.expandToNode(cachedNotes, any.getId());
+            AppState.treeView.render(cachedNotes);
+            AppState.editorManager.loadNote(any);
+            AppState.statusBar.setTitle(any.getTitle());
             Logger.info("LemmaNetApp", "loadAnyNote", "Loaded note: " + any.getId());
         }
 
@@ -251,13 +262,13 @@ public class LemmaNetApp {
             "Start typing to see the autosave in action!\n"
         );
 
-        noteRepository.save(
+        AppState.noteRepository.save(
             welcomeNote,
             () -> {
                 AppUtilities.refreshTreeView();
-                treeView.selectNote(welcomeNote.getId());
-                editorManager.loadNote(welcomeNote);
-                statusBar.setTitle(welcomeNote.getTitle());
+                AppState.treeView.selectNote(welcomeNote.getId());
+                AppState.editorManager.loadNote(welcomeNote);
+                AppState.statusBar.setTitle(welcomeNote.getTitle());
                 Logger.info("LemmaNetApp", "createWelcomeNote", "Welcome note created");
             },
             error -> {
@@ -271,21 +282,21 @@ public class LemmaNetApp {
      * Get the cached notes list (returns all notes currently in cache)
      */
     public static List<Note> getCachedNotes() {
-        return noteRepository.getCachedNotes();
+        return AppState.noteRepository.getCachedNotes();
     }
 
     /**
      * Get the tree view instance
      */
     public static TreeView getTreeView() {
-        return treeView;
+        return AppState.treeView;
     }
 
     /**
      * Get the note repository
      */
     public static NoteRepository getNoteRepository() {
-        return noteRepository;
+        return AppState.noteRepository;
     }
 }
 

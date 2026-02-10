@@ -77,7 +77,7 @@ public class TreeNavigator {
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
         if (allNotes == null) {
             Logger.exit("TreeNavigator", "navigateDown", false);
             return false;
@@ -123,7 +123,7 @@ public class TreeNavigator {
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
         if (allNotes == null) {
             Logger.exit("TreeNavigator", "navigateUp", false);
             return false;
@@ -169,7 +169,7 @@ public class TreeNavigator {
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
         if (allNotes == null) {
             Logger.exit("TreeNavigator", "collapseOrMoveUp", false);
             return false;
@@ -218,7 +218,7 @@ public class TreeNavigator {
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
         if (allNotes == null) {
             Logger.exit("TreeNavigator", "expandOrMoveDown", false);
             return false;
@@ -256,7 +256,7 @@ public class TreeNavigator {
      * Select a note and trigger the selection callback
      */
     private void selectNote(Note note) {
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = com.lemmanet.client.AppState.noteRepository.getCachedNotes();
         treeView.selectNote(note.getId());
         treeView.expandToNode(allNotes, note.getId());
         treeView.render(allNotes);

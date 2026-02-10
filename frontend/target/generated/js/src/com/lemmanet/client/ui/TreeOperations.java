@@ -1,11 +1,10 @@
 package com.lemmanet.client.ui;
 
-import com.lemmanet.client.LemmaNetApp;
+import com.lemmanet.client.AppState;
 import com.lemmanet.client.AppUtilities;
 import com.lemmanet.client.Logger;
 import com.lemmanet.client.library.LibraryManager;
 import com.lemmanet.client.model.Note;
-import com.lemmanet.client.storage.NoteRepository;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.browser.Window;
 import org.teavm.jso.dom.events.Event;
@@ -16,17 +15,14 @@ import java.util.List;
 
 /**
  * Handles tree operations: append child (a), new root (N), rename (R), move (M), delete (D), export (E), import (I)
+ * Uses AppState to access treeView, noteRepository, and libraryManager
  */
 public class TreeOperations {
-    private TreeView treeView;
-    private NoteRepository noteRepository;
     private LibraryManager libraryManager;
     private boolean enabled = true;
 
-    public TreeOperations(TreeView treeView, NoteRepository noteRepository) {
-        this.treeView = treeView;
-        this.noteRepository = noteRepository;
-        this.libraryManager = new LibraryManager(noteRepository);
+    public TreeOperations() {
+        this.libraryManager = new LibraryManager(AppState.noteRepository);
         setupKeyboardHandler();
     }
 
@@ -84,7 +80,7 @@ public class TreeOperations {
      */
     public boolean appendChild() {
         Logger.enter("TreeOperations", "appendChild");
-        String currentId = treeView.getSelectedNoteId();
+        String currentId = AppState.treeView.getSelectedNoteId();
         if (currentId == null) {
             Logger.warn("TreeOperations", "appendChild", "No note selected");
             Logger.exit("TreeOperations", "appendChild", false);
@@ -101,7 +97,7 @@ public class TreeOperations {
         childNote.setTitle(title.trim());
         childNote.setParentId(currentId);
 
-        noteRepository.save(
+        AppState.noteRepository.save(
             childNote,
             () -> {
                 Logger.info("TreeOperations", "appendChild", "Created child note: " + childNote.getTitle());
@@ -132,7 +128,7 @@ public class TreeOperations {
         rootNote.setTitle(title.trim());
         rootNote.setParentId(null);
 
-        noteRepository.save(
+        AppState.noteRepository.save(
             rootNote,
             () -> {
                 Logger.info("TreeOperations", "createNewRoot", "Created root note: " + rootNote.getTitle());
@@ -153,15 +149,15 @@ public class TreeOperations {
      */
     public boolean renameNote() {
         Logger.enter("TreeOperations", "renameNote");
-        String currentId = treeView.getSelectedNoteId();
+        String currentId = AppState.treeView.getSelectedNoteId();
         if (currentId == null) {
             Logger.warn("TreeOperations", "renameNote", "No note selected");
             Logger.exit("TreeOperations", "renameNote", false);
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
-        Note currentNote = treeView.findNote(allNotes, currentId);
+        List<Note> allNotes = AppState.noteRepository.getCachedNotes();
+        Note currentNote = AppState.treeView.findNote(allNotes, currentId);
         if (currentNote == null) {
             Logger.exit("TreeOperations", "renameNote", false);
             return false;
@@ -174,7 +170,7 @@ public class TreeOperations {
         }
 
         currentNote.setTitle(newTitle.trim());
-        noteRepository.save(
+        AppState.noteRepository.save(
             currentNote,
             () -> {
                 Logger.info("TreeOperations", "renameNote", "Renamed note to: " + currentNote.getTitle());
@@ -196,15 +192,15 @@ public class TreeOperations {
      */
     public boolean moveNote() {
         Logger.enter("TreeOperations", "moveNote");
-        String currentId = treeView.getSelectedNoteId();
+        String currentId = AppState.treeView.getSelectedNoteId();
         if (currentId == null) {
             Logger.warn("TreeOperations", "moveNote", "No note selected");
             Logger.exit("TreeOperations", "moveNote", false);
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
-        Note currentNote = treeView.findNote(allNotes, currentId);
+        List<Note> allNotes = AppState.noteRepository.getCachedNotes();
+        Note currentNote = AppState.treeView.findNote(allNotes, currentId);
         if (currentNote == null) {
             Logger.exit("TreeOperations", "moveNote", false);
             return false;
@@ -238,7 +234,7 @@ public class TreeOperations {
             currentNote.setParentId(parent.getId());
         }
 
-        noteRepository.save(
+        AppState.noteRepository.save(
             currentNote,
             () -> {
                 Logger.info("TreeOperations", "moveNote", "Moved note: " + currentNote.getTitle());
@@ -259,15 +255,15 @@ public class TreeOperations {
      */
     public boolean deleteNote() {
         Logger.enter("TreeOperations", "deleteNote");
-        String currentId = treeView.getSelectedNoteId();
+        String currentId = AppState.treeView.getSelectedNoteId();
         if (currentId == null) {
             Logger.warn("TreeOperations", "deleteNote", "No note selected");
             Logger.exit("TreeOperations", "deleteNote", false);
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
-        Note currentNote = treeView.findNote(allNotes, currentId);
+        List<Note> allNotes = AppState.noteRepository.getCachedNotes();
+        Note currentNote = AppState.treeView.findNote(allNotes, currentId);
         if (currentNote == null) {
             Logger.exit("TreeOperations", "deleteNote", false);
             return false;
@@ -295,9 +291,9 @@ public class TreeOperations {
 
             // Select parent or first available note
             if (currentNote.getParentId() != null) {
-                Note parent = treeView.findNote(allNotes, currentNote.getParentId());
+                Note parent = AppState.treeView.findNote(allNotes, currentNote.getParentId());
                 if (parent != null) {
-                    treeView.selectNote(parent.getId());
+                    AppState.treeView.selectNote(parent.getId());
                 }
             }
             Logger.exit("TreeOperations", "deleteNote", true);
@@ -316,7 +312,7 @@ public class TreeOperations {
         // Delete descendants first
         deleteMultiple(descendants, () -> {
             // Then delete the note itself
-            noteRepository.delete(
+            AppState.noteRepository.delete(
                 noteId,
                 () -> {
                     Logger.exit("TreeOperations", "deleteRecursive");
@@ -344,7 +340,7 @@ public class TreeOperations {
         String firstId = noteIds.get(0);
         List<String> remaining = noteIds.subList(1, noteIds.size());
 
-        noteRepository.delete(
+        AppState.noteRepository.delete(
             firstId,
             () -> {
                 deleteMultiple(remaining, onComplete);
@@ -412,14 +408,14 @@ public class TreeOperations {
      */
     public boolean exportLibrary() {
         Logger.enter("TreeOperations", "exportLibrary");
-        String currentId = treeView.getSelectedNoteId();
+        String currentId = AppState.treeView.getSelectedNoteId();
         if (currentId == null) {
             Logger.warn("TreeOperations", "exportLibrary", "No note selected");
             Logger.exit("TreeOperations", "exportLibrary", false);
             return false;
         }
 
-        List<Note> allNotes = LemmaNetApp.getCachedNotes();
+        List<Note> allNotes = AppState.noteRepository.getCachedNotes();
         libraryManager.exportLibrary(
             currentId,
             allNotes,

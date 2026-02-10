@@ -6,8 +6,22 @@
     <title>LEMMA NET</title>
     <link rel="stylesheet" href="css/styles.css">
 
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
     <!-- Load idb library for IndexedDB -->
     <script src="https://cdn.jsdelivr.net/npm/idb@8.0.0/build/umd.js"></script>
+
+    <!-- Fuse.js for fuzzy search -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+
+    <!-- PDF.js for PDF preview -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    </script>
 
     <!-- Import map for ES modules -->
     <script type="importmap">
@@ -31,10 +45,81 @@
 
     <!-- Load CodeMirror and extensions -->
     <script type="module">
-        import { EditorView, basicSetup } from "https://esm.sh/codemirror@6.0.1";
+        import { EditorView, basicSetup, Decoration, ViewPlugin, WidgetType } from "https://esm.sh/codemirror@6.0.1";
         import { EditorState } from "https://esm.sh/@codemirror/state@6.4.0";
         import { vim } from "https://esm.sh/@replit/codemirror-vim@6.2.1";
         import { markdown } from "https://esm.sh/@codemirror/lang-markdown@6.2.4";
+
+        // LaTeX Widget for rendering
+        class LaTeXWidget extends WidgetType {
+            constructor(latex) {
+                super();
+                this.latex = latex;
+            }
+
+            toDOM() {
+                const span = document.createElement('span');
+                span.className = 'cm-latex-widget';
+                try {
+                    span.innerHTML = katex.renderToString(this.latex, {
+                        displayMode: false,
+                        throwOnError: false,
+                        output: 'html'
+                    });
+                } catch (e) {
+                    span.textContent = this.latex;
+                    span.style.color = 'red';
+                }
+                return span;
+            }
+
+            ignoreEvent() {
+                return false;
+            }
+        }
+
+        // LaTeX extension
+        function latexExtension() {
+            return ViewPlugin.fromClass(class {
+                constructor(view) {
+                    this.decorations = this.buildDecorations(view);
+                }
+
+                update(update) {
+                    if (update.docChanged || update.viewportChanged) {
+                        this.decorations = this.buildDecorations(update.view);
+                    }
+                }
+
+                buildDecorations(view) {
+                    const widgets = [];
+                    const doc = view.state.doc;
+                    const regex = /\$([^$]+)\$/g;
+
+                    for (let i = 1; i <= doc.lines; i++) {
+                        const line = doc.line(i);
+                        const text = line.text;
+                        let match;
+
+                        while ((match = regex.exec(text)) !== null) {
+                            const from = line.from + match.index;
+                            const to = from + match[0].length;
+                            const latex = match[1];
+
+                            const deco = Decoration.replace({
+                                widget: new LaTeXWidget(latex),
+                            });
+
+                            widgets.push(deco.range(from, to));
+                        }
+                    }
+
+                    return Decoration.set(widgets);
+                }
+            }, {
+                decorations: v => v.decorations
+            });
+        }
 
         // Expose to global scope for TeaVM
         window.CM = {
@@ -42,7 +127,8 @@
             EditorState,
             basicSetup,
             vim,
-            markdown
+            markdown,
+            latexExtension
         };
 
         // Signal that CodeMirror is ready

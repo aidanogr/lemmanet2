@@ -10,11 +10,20 @@ import org.teavm.jso.dom.events.KeyboardEvent;
  * Manages focus switching between tree and editor
  * Ctrl+H - Focus tree
  * Ctrl+L - Focus editor
+ * Ctrl+P - Open command palette
  */
 public class FocusManager {
+    private CommandPalette commandPalette;
 
     public FocusManager() {
         setupKeyboardHandler();
+    }
+
+    /**
+     * Set the command palette (called during initialization)
+     */
+    public void setCommandPalette(CommandPalette palette) {
+        this.commandPalette = palette;
     }
 
     /**
@@ -39,6 +48,9 @@ public class FocusManager {
                     break;
                 case "l":
                     handled = focusEditor();
+                    break;
+                case "p":
+                    handled = openCommandPalette();
                     break;
             }
 
@@ -70,6 +82,22 @@ public class FocusManager {
         Logger.info("FocusManager", "focusEditor", "Focused editor");
         Logger.exit("FocusManager", "focusEditor", true);
         return true;
+    }
+
+    /**
+     * Open the command palette
+     */
+    private boolean openCommandPalette() {
+        Logger.enter("FocusManager", "openCommandPalette");
+        if (commandPalette != null) {
+            commandPalette.open();
+            Logger.info("FocusManager", "openCommandPalette", "Opened command palette");
+            Logger.exit("FocusManager", "openCommandPalette", true);
+            return true;
+        }
+        Logger.warn("FocusManager", "openCommandPalette", "Command palette not initialized");
+        Logger.exit("FocusManager", "openCommandPalette", false);
+        return false;
     }
 
     /**

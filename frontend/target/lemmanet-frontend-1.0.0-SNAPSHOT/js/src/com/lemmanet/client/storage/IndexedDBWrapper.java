@@ -22,7 +22,7 @@ public class IndexedDBWrapper {
      *
      * @return Promise that resolves to the database when ready
      */
-    public JSPromise<IDBDatabase> initialize() {
+    public JSPromise<IDBDatabase> resolveDatabase() {
         Logger.enter("IndexedDBWrapper", "initialize");
         JSPromise<IDBDatabase> promise = IDB.openDB(DB_NAME, DB_VERSION, this::upgradeDatabase);
 
